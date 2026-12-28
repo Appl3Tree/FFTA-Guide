@@ -1,20 +1,28 @@
 import { initializeApp, type FirebaseApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, type Auth } from "firebase/auth";
-import { getFirestore, type Firestore } from "firebase/firestore";
+import {
+  doc,
+  getFirestore,
+  type DocumentReference,
+  type Firestore,
+} from "firebase/firestore";
 
 const env = import.meta.env;
 
+const trimmedEnv = (value: string | undefined): string => value?.trim() ?? "";
+const measurementId = trimmedEnv(env.VITE_FIREBASE_MEASUREMENT_ID);
+
 const firebaseConfig = {
-  apiKey: env.VITE_FIREBASE_API_KEY,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: env.VITE_FIREBASE_APP_ID,
-  measurementId: env.VITE_FIREBASE_MEASUREMENT_ID,
+  apiKey: trimmedEnv(env.VITE_FIREBASE_API_KEY),
+  authDomain: trimmedEnv(env.VITE_FIREBASE_AUTH_DOMAIN),
+  projectId: trimmedEnv(env.VITE_FIREBASE_PROJECT_ID),
+  storageBucket: trimmedEnv(env.VITE_FIREBASE_STORAGE_BUCKET),
+  messagingSenderId: trimmedEnv(env.VITE_FIREBASE_MESSAGING_SENDER_ID),
+  appId: trimmedEnv(env.VITE_FIREBASE_APP_ID),
+  ...(measurementId ? { measurementId } : {}),
 };
 
-export const GUIDE_SLUG = env.VITE_GUIDE_SLUG || "ffta";
+export const GUIDE_SLUG = env.VITE_GUIDE_SLUG?.trim() || "ffta";
 
 const hasFirebaseConfig =
   !!firebaseConfig.apiKey &&
@@ -23,7 +31,6 @@ const hasFirebaseConfig =
   !!firebaseConfig.storageBucket &&
   !!firebaseConfig.messagingSenderId &&
   !!firebaseConfig.appId &&
-  !!firebaseConfig.measurementId &&
   /^[a-z0-9-]+$/.test(GUIDE_SLUG);
 
 export const firebaseEnabled = hasFirebaseConfig;
@@ -39,3 +46,10 @@ export const db: Firestore | null = app ? getFirestore(app) : null;
 export const googleProvider: GoogleAuthProvider | null = app
   ? new GoogleAuthProvider()
   : null;
+
+export function guideDocRef(uid: string): DocumentReference {
+  if (!db) {
+    throw new Error("Firebase is not configured.");
+  }
+  return doc(db, "users", uid, "guides", GUIDE_SLUG);
+}

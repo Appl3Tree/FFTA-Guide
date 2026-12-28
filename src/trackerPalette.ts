@@ -96,7 +96,7 @@ export const TRACKER_PALETTE: Record<TrackerColor, {
     cardBorder: "border-slate-200 dark:border-slate-700",
     button: "bg-slate-700 hover:bg-slate-800",
     progress: "bg-slate-500",
-    panel: "bg-white dark:bg-zinc-800",
+    panel: "bg-slate-50 dark:bg-slate-800/80",
     accent: "accent-slate-600 dark:accent-slate-400",
   },
   violet: {

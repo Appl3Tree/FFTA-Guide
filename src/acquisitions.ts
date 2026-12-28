@@ -8,576 +8,578 @@ export type GlobalMissable = {
 };
 
 export const GLOBAL_MISSABLES: GlobalMissable[] = [
- {
-  id: 1,
-  type: "Recruiting-Related Missions",
-  missable: ["Eldena"],
-  warning: "Do NOT complete Caravan Guard (#168) or discard Elda's Cup before recruiting Eldena.",
-  note: "If you complete this mission before recruiting Eldena, you will lose Elda's Cup and miss the opportunity to recruit Eldena.",
-  mission: [168]
- },
- {
-  id: 2,
-  type: "Recruiting-Related Missions",
-  missable: ["Lini"],
-  warning: "Do NOT discard the Hero Gaol before recruiting Lini.",
-  note: "If you discard the Hero Gaol before recruiting Lini, you will miss the opportunity to recruit Lini.",
-  mission: []
- },
- {
-  id: 3,
-  type: "Recruiting-Related Missions",
-  missable: ["Pallanza"],
-  warning: "Keep Wyrmstone until Pallanza joins; A Dragon's Aid (#066) lists it as unused.",
-  note: "Wyrmstone is listed as UNUSED in A Dragon's Aid. Carry it to a mission that does not consume it to trigger Pallanza's recruitment opportunity.",
-  mission: [66]
- },
- {
-  id: 4,
-  type: "Recruiting-Related Missions",
-  missable: ["Quin"],
-  warning: "Save before starting Missing Professor (#63).",
-  note: "If Quin doesn't offer to join, reset because this is the only chance to recruit Quin.",
-  mission: [63]
- },
- {
-  id: 5,
-  type: "Recruiting-Related Missions",
-  missable: ["Cheney"],
-  warning: "Do NOT discard the Snake Shield before recruiting Cheney.",
-  note: "If you discard the Snake Shield before recruiting Cheney, you will miss the opportunity to recruit Cheney."
- },
- {
-  id: 6,
-  type: "Recruiting-Related Missions",
-  missable: ["Littlevilli"],
-  warning: "Save before starting the Clan League (#043) mission.",
-  note: "Not \"technically\" missable as the mission repeats. Just to save your time, reset if Littlevilli doesn't request to join.",
-  mission: [43],
- },
- {
-  id: 7,
-  type: "Recruiting-Related Missions",
-  missable: ["Ezel"],
-  warning: "Recruit Ezel before the final story battle.",
-  note: "The old combined-mission bug report remains unverified; the documented cutoff is the end of the story.",
- },
- {
-  id: 8,
-  type: "Recruiting-Related Missions",
-  missable: ["Ritz"],
-  warning: "Do NOT complete \"Reconciliation\" alongside \"Left Behind\" or \"A Maiden's Cry\".",
-  note: "Possible bug can cause issues."
- },
- {
-  id: 9,
-  type: "Recruiting-Related Missions",
-  missable: ["Babus"],
-  warning: "Do NOT complete \"Left Behind\" alongside \"A Maiden's Cry\" or \"Reconciliation\" and do NOT move on map before signing up for \"With Babus\".",
-  note: "Possible bug can cause issues."
- },
- {
-  id: 10,
-  type: "Recruiting-Related Missions",
-  missable: ["Shara"],
-  warning: "Do NOT complete \"A Maiden's Cry\" alongside \"Left Behind\" \"Reconciliation\" and do NOT move on map before signing up for \"With Babus\".",
-  note: "Possible bug can cause issues."
- },
- {
-  id: 11,
-  type: "Recruiting-Related Missions",
-  missable: ["Cid"],
-  warning: "Do NOT miss anything anything that can cause you to miss one of the 300 numbered quests.",
-  note: "You must complete all 300 numbered missions to recruit Cid."
- },
- {
-  id: 12,
-  type: "Monster Bank",
-  missable: ["Goblin"],
-  warning: "The blue Goblins disappear later in the game.",
-  note: "Capture ASAP. Available in A Lost Ring (#049), Snow in Lutia (#044), White Flowers (#055), Village Hunt (#037), and Tower Ruins (#032).",
-  mission: [49,44,55,37,32]
- },
- {
-  id: 13,
-  type: "Blue Magic",
-  missable: ["Goblin Punch"],
-  warning: "The blue Goblins disappear later in the game.",
-  note: "Learn ASAP. Available in A Lost Ring (#049), Snow in Lutia (#044), White Flowers (#055), Village Hunt (#037), and Tower Ruins (#032).",
-  mission: [49,44,55,37,32]
- },
- {
-  id: 14,
-  type: "Monster Bank",
-  missable: ["Thundrake"],
-  warning: "Thundrakes disappear later in the game.",
-  note: "Capture ASAP. Can capture in Pale Company (#011), Wyrm's Awaken (#102), A Dragon's Aid (#066), Ruby Red (#031), and To Amberavle (#022).",
-  mission: [11,102,66,31,22]
- },
- {
-  id: 15,
-  type: "Blue Magic",
-  missable: ["Dragon Force"],
-  warning: "Thundrakes disappear later in the game.",
-  note: "Learn ASAP. Can learn in Wind Sigil (#079), Magewrym (#034), The Worldwyrm (#088), Wyrm's Awaken (#102), A Dragon's Aid (#066), Ruby Red (#031), and To Amberavle (#022).",
-  mission: [79,34,88,102,66,31,22]
- },
- {
-  id: 16,
-  type: "Important Steals",
-  missable: ["Steal Weapon ability"],
-  warning: "Target: Thief",
-  note: "Can be obtained in Diaghilev Godeye (#027).",
-  mission: [27]
- },
- {
-  id: 17,
-  type: "Important Steals",
-  missable: ["Chill Rod [Hidden]"],
-  warning: "Target: Nu Mou Black Mage",
-  note: "Can be obtained in Frosty Mage (#045) [Hidden] or Hit Again! (#061) [Not Hidden].",
-  mission: [45, 61]
- },
- {
-  id: 18,
-  type: "Important Steals",
-  missable: ["Madu"],
-  warning: "Target: Red Mage",
-  note: "Can be obtained in Nubswood Base (#071).",
-  mission: [71]
- },
- {
-  id: 19,
-  type: "Important Steals",
-  missable: ["Cinqueda [Hidden]"],
-  warning: "Target: Thief (Zorlin Shape)",
-  note: "Can be obtained in Magic Wood (#009).",
-  mission: [9]
- },
- {
-  id: 20,
-  type: "Important Steals",
-  missable: ["Lotus Mace", "Mirage Vest", "Aegis Shield (Rare)"],
-  warning: "Target: Babus",
-  note: "Can be obatained in Emerald Keep (#010).",
-  mission: [10]
- },
- {
-  id: 21,
-  type: "Important Steals",
-  missable: ["Mandragora", "Cactus Stick (Rare) [Hidden]"],
-  warning: "Target: Alchemist",
-  note: "Can be obtained in Emerald Keep (#010).",
-  mission: [10]
- },
- {
-  id: 22,
-  type: "Important Steals",
-  missable: ["Stopshot Ability"],
-  warning: "Target: Gunner",
-  note: "Can be obtained in Emerald Keep (#010).",
-  mission: [10]
- },
- {
-  id: 23,
-  type: "Important Steals",
-  missable: ["Steal Weapon Ability"],
-  warning: "Target: Moogle Thief",
-  note: "Can be obtained in Fire Sigil (#076).",
-  mission: [76]
- },
- {
-  id: 24,
-  type: "Important Steals",
-  missable: ["Tulwar (Very Rare) [Hidden]", "Mirage Vest"],
-  warning: "Target: Blue Mage",
-  note: "Can be obtained in Jagd Hunt (#012).",
-  mission: [12]
- },
- {
-  id: 25,
-  type: "Important Steals",
-  missable: ["Genji Armlets (Rare)", "Dark Gear", "Petalchaser"],
-  warning: "Target: Ninja",
-  note: "Can be obtained in Jagd Hunt (#012).",
-  mission: [12]
- },
- {
-  id: 26,
-  type: "Important Steals",
-  missable: ["Gupti Aga [Hidden]"],
-  warning: "Target: Red Mage",
-  note: "Can be obtained in The Bounty (#013).",
-  mission: [13]
- },
- {
-  id: 27,
-  type: "Important Steals",
-  missable: ["Vigilante"],
-  warning: "Target: Paladin",
-  note: "Can be obtained in The Bounty (#013).",
-  mission: [13]
- },
- {
-  id: 28,
-  type: "Important Steals",
-  missable: ["Sword Breaker"],
-  warning: "Target: Moogle Thief",
-  note: "Can be obtained in Wanted! Gabbama Brothers (#026).",
-  mission: [26]
- },
- {
-  id: 29,
-  type: "Important Steals",
-  missable: ["Longbarrel"],
-  warning: "Target: Gunner",
-  note: "Can be obtained in Hit Again (#061).",
-  mission: [61]
-},
-{
-  id: 30,
-  type: "Important Steals",
-  missable: ["Zeus Mace [Hidden]"],
-  warning: "Target: Alchemist",
-  note: "Can be obtained in Golden Clock (#014).",
-  mission: [14]
- },
- {
-  id: 31,
-  type: "Important Steals",
-  missable: ["Genji Armor"],
-  warning: "Target: Templar",
-  note: "Can be obtained in Scouring Time (#015).",
-  mission: [15]
- },
- {
-  id: 32,
-  type: "Important Steals",
-  missable: ["Lordly Robe", "Lotus Mace"],
-  warning: "Target: Babus",
-  note: "Can be obtained in Scouring Time (Exodus) (#015). Solo battle - equip Steal on Marche.",
-  mission: [15]
- },
- {
-  id: 33,
-  type: "Important Steals",
-  missable: ["Master Bow", "Cachusha", "Dark Gear"],
-  warning: "Target: Assassin Celia",
-  note: "Can be obtained in Free Muscadet! (#082).",
-  mission: [82]
- },
- {
-  id: 34,
-  type: "Important Steals",
-  missable: ["Masamune", "Genji Shield", "Dark Gear", "Genji Armlets"],
-  warning: "Target: Assassin Redy",
-  note: "Can be obtained in Free Muscadet! (#082).",
-  mission: [82]
- },
- {
-  id: 35,
-  type: "Important Steals",
-  missable: ["Steal Weapon Ability"],
-  warning: "Target: Moogle Thief",
-  note: "Can be obtained in The Big Find (#016).",
-  mission: [16]
- },
- {
-  id: 36,
-  type: "Important Steals",
-  missable: ["Adaman Blade (Rare) [Hidden]"],
-  warning: "Target: Fighter",
-  note: "Can be obtained in The Big Find (#016).",
-  mission: [16]
- },
- {
-  id: 37,
-  type: "Important Steals",
-  missable: ["Genji Armlets"],
-  warning: "Target: Moogle Thief",
-  note: "Can be obtained in the Stolen Scoop (#104).",
-  mission: [104]
- },
- {
-  id: 38,
-  type: "Important Steals",
-  missable: ["Aegis Shield (Rare)"],
-  warning: "Target: Soldier",
-  note: "Can be obtained in the Stolen Scoop (#104).",
-  mission: [104]
- },
- {
-  id: 39,
-  type: "Important Steals",
-  missable: ["Master Bow"],
-  warning: "Target: Hunter",
-  note: "Can be obtained in the Smuggler Bust (#105).",
-  mission: [105]
- },
- {
-  id: 40,
-  type: "Important Steals",
-  missable: ["Outsider", "Calling Gun (Very Rare) [Hidden]"],
-  warning: "Target: Gunner",
-  note: "Can be obtained in Flesh & Bones (#053).",
-  mission: [53]
- },
- {
-  id: 41,
-  type: "Important Steals",
-  missable: ["Cachusha"],
-  warning: "Target: Archer",
-  note: "Can be obtained in Flesh & Bones (#053).",
-  mission: [53]
- },
- {
-  id: 42,
-  type: "Important Steals",
-  missable: ["Mirror Mail"],
-  warning: "Target: Soldier",
-  note: "Can be obtained in Desert Patrol (#017).",
-  mission: [17]
- },
- {
-  id: 43,
-  type: "Important Steals",
-  missable: ["Venus Blade"],
-  warning: "Target: Gladiator",
-  note: "Can be obtained in Desert Patrol (#017).",
-  mission: [17]
- },
- {
-  id: 44,
-  type: "Important Steals",
-  missable: ["Spring Staff", "Cheer Staff [Hidden]"],
-  warning: "Target: Bishop",
-  note: "Can be obtained in Desert Patrol (#017).",
-  mission: [17]
- },
- {
-  id: 45,
-  type: "Important Steals",
-  missable: ["Arch Sword [Hidden]"],
-  warning: "Target: Defender",
-  note: "Can be obtained in Desert Patrol (#017).",
-  mission: [17]
- },
- {
-  id: 46,
-  type: "Important Steals",
-  missable: ["Genji Shield (Rare)", "Genji Armor (Rare)"],
-  warning: "Target: Dragoon",
-  note: "Can be obtained in A Dragon's Aid (#066).",
-  mission: [66]
- },
- {
-  id: 47,
-  type: "Important Steals",
-  missable: ["Save the Queen", "Maximillian", "Bangaa Helm"],
-  warning: "Target: Llednar",
-  note: "Can be obtained in Quiet Sands (#018). Very short battle (two rounds), quickly steal what you can/need.",
-  mission: [18]
- },
- {
-  id: 48,
-  type: "Important Steals",
-  missable: ["Genji Shield (Rare)"],
-  warning: "Target: Assassin",
-  note: "Can be obtained in Showdown! (#060).",
-  mission: [60]
- },
- {
-  id: 49,
-  type: "Important Steals",
-  missable: ["Aegis Shield (Rare)", "Save the Queen [Hidden]"],
-  warning: "Target: Paladin",
-  note: "Can be obtained in Showdown! (#060).",
-  mission: [60]
- },
- {
-  id: 50,
-  type: "Important Steals",
-  missable: ["Masamune", "Genji Armlets"],
-  warning: "Target: Assassin",
-  note: "Can be obtained in Materite Now! (#019).",
-  mission: [19]
- },
- {
-  id: 51,
-  type: "Important Steals",
-  missable: ["Ribbon (Very Rare)"],
-  warning: "Target: Elementalist",
-  note: "Can be obtained in Materite Now! (#019).",
-  mission: [19]
- },
- {
-  id: 52,
-  type: "Important Steals",
-  missable: ["Nike Bow", "Bone Plate"],
-  warning: "Target: Sniper",
-  note: "Can be obtained in Materite Now! (#019).",
-  mission: [19]
- },
- {
-  id: 53,
-  type: "Important Steals",
-  missable: ["Mirage Vest", "Full-Life Ability"],
-  warning: "Target: White Mage",
-  note: "Can be obtained in Materite Now! (#019).",
-  mission: [19]
- },
- {
-  id: 54,
-  type: "Important Steals",
-  missable: ["Cheer Staff"],
-  warning: "Target: Summoner",
-  note: "Can be obtained in Materite Now! (#019).",
-  mission: [19]
- },
- {
-  id: 55,
-  type: "Important Steals",
-  missable: ["Madu", "Brint Set"],
-  warning: "Target: Red Mage",
-  note: "Can be obtained in Materite Now! (#019).",
-  mission: [19]
- },
- {
-  id: 56,
-  type: "Important Steals",
-  missable: ["Materia Blade [Hidden]"],
-  warning: "Target: Mog Knight",
-  note: "Can be obtained in Present Day (#020).",
-  mission: [20]
- },
- {
-  id: 57,
-  type: "Important Steals",
-  missable: ["Life Crosier", "Scorpion Tail [Hidden]"],
-  warning: "Target: Alchemist",
-  note: "Can be obtained in Present Day (#020).",
-  mission: [20]
- },
- {
-  id: 58,
-  type: "Important Steals",
-  missable: ["Save the Queen", "Maximillian", "Bangaa Helm"],
-  warning: "Target: Llednar",
-  note: "Can be obtained in Present Day (Llednar Variant) (#020). Very short solo battle (five rounds) - equip Steal on Marche.",
-  mission: [20]
- },
- {
-  id: 59,
-  type: "Important Steals",
-  missable: ["Mirage Vest"],
-  warning: "Target: Blue Mage",
-  note: "Can be obtained in Hidden Vein (#021).",
-  mission: [21]
- },
- {
-  id: 60,
-  type: "Important Steals",
-  missable: ["Orichalcum", "Bone Plate"],
-  warning: "Target: Juggler",
-  note: "Can be obtained in Hidden Vein (#021).",
-  mission: [21]
- },
- {
-  id: 61,
-  type: "Important Steals",
-  missable: ["Scorpion Tail"],
-  warning: "Target: Sage",
-  note: "Can be obtained in Hidden Vein (#021).",
-  mission: [21]
- },
- {
-  id: 62,
-  type: "Important Steals",
-  missable: ["Femme Fatale (Very Rare)", "Brint Set", "Ribbon"],
-  warning: "Target: Ritz",
-  note: "Can be obtained in Over the Hill (#023).",
-  mission: [23]
- },
- {
-  id: 63,
-  type: "Important Steals",
-  missable: ["Seventh Heaven", "Galmia Set", "Ribbon"],
-  warning: "Target: Shara",
-  note: "Can be obtained in Over the Hill (#023).",
-  mission: [23]
- },
- {
-  id: 64,
-  type: "Important Steals",
-  missable: ["Max's Oathbow"],
-  warning: "Target: Assassin",
-  note: "Can be obtained in Over the Hill (#023).",
-  mission: [23]
- },
- {
-  id: 65,
-  type: "Important Steals",
-  missable: ["Nirvana Staff", "Silver Coat"],
-  warning: "Target: Summoner",
-  note: "Can be obtained in Over the Hill (#023).",
-  mission: [23]
- },
- {
-  id: 66,
-  type: "Important Steals",
-  missable: ["Madu"],
-  warning: "Target: Fencer",
-  note: "Can be obtained in Over the Hill (#023).",
-  mission: [23]
- },
- {
-  id: 67,
-  type: "Important Steals",
-  missable: ["Madu"],
-  warning: "Target: Elementalist",
-  note: "Can be obtained in Over the Hill (#023).",
-  mission: [23]
- },
- {
-  id: 68,
-  type: "Miscellaneous",
-  missable: ["Iceprism Sword (Rare)"],
-  warning: "Can be missed according to decision made.",
-  note: "Successfully negotiate in Snow Fairy (#109)and give Ice Cream (Cyril Ice from (Malboro Hunt #225))",
-  mission: [109]
- },
- {
-  id: 69,
-  type: "Miscellaneous",
-  missable: ["Bracers", "Hades Bows", "Angel Rings"],
-  note: "Lutia Mop-Up (#072) is a one-time listed source. The former repeatable-farming note relied on a flee/reaccept failure loop, which is not treated as a normal single-player alternative.",
-  mission: [72]
- },
- {
-  id: 70,
-  type: "Miscellaneous",
-  missable: ["R4 Anti-Law"],
-  warning: "Failure results in R3 Anti-Law.",
-  note: "Successfully negotiate in Resistance (#106) to receive the R4 Anti-Law.",
-  mission: [106]
- },
- {
-  id: 71,
-  type: "Miscellaneous",
-  missable: ["Free Bervenia (#087)"],
-  warning: "If failed, may not reappear.",
-  note: "SAVE before attempting.",
-  mission: [87]
- },
+  {
+    id: 1,
+    type: "Recruiting-Related Missions",
+    missable: ["Eldena"],
+    warning: "Do NOT complete Caravan Guard (#168) or discard Elda's Cup before recruiting Eldena.",
+    note: "Elda's Cup comes from Hungry Ghost (#123). Eldena offers to join after Viera-eligible missions while holding Elda's Cup. Caravan Guard (#168) consumes the cup, permanently locking out Eldena if she has not joined yet.",
+    mission: [168],
+  },
+  {
+    id: 2,
+    type: "Recruiting-Related Missions",
+    missable: ["Lini"],
+    warning: "Do NOT discard The Hero Gaol (#062 Oasis Frogs) before recruiting Lini.",
+    note: "The Hero Gaol has no replacement source if discarded. Keep it and carry it into any mission that does not consume it until Lini offers to join.",
+    mission: [],
+  },
+  {
+    id: 3,
+    type: "Recruiting-Related Missions",
+    missable: ["Pallanza"],
+    warning: "Keep Wyrmstone (from Ruby Red #031) until Pallanza joins; A Dragon's Aid (#066) lists it as UNUSED.",
+    note: "Wyrmstone is listed as UNUSED in A Dragon's Aid (#066). Carry it into any mission that does not consume it (including fast dispatch missions) to trigger Pallanza's join offer.",
+    mission: [66],
+  },
+  {
+    id: 4,
+    type: "Recruiting-Related Missions",
+    missable: ["Quin"],
+    warning: "Save before starting Missing Prof (#063).",
+    note: "If Quin does not offer to join, reset — Missing Prof (#063) is the only chance to recruit Quin.",
+    mission: [63],
+  },
+  {
+    id: 5,
+    type: "Recruiting-Related Missions",
+    missable: ["Cheney"],
+    warning: "Do NOT discard the Snake Shield (#165 Hundred-Eye) before recruiting Cheney.",
+    note: "Snake Shield has no replacement source if discarded. Keep it and carry it into any mission that does not consume it until Cheney offers to join.",
+  },
+  {
+    id: 6,
+    type: "Recruiting-Related Missions",
+    missable: ["Littlevilli"],
+    warning: "Save before starting Clan League (#043) if you want a quicker retry.",
+    note: "Not permanently missable because Clan League (#043) repeats (in-game name is also seen spelled Littlevili). Resetting only saves time if the random join offer does not appear.",
+    mission: [43],
+  },
+  {
+    id: 7,
+    type: "Recruiting-Related Missions",
+    missable: ["Ezel"],
+    warning: "Recruit Ezel before Royal Valley (#024), the final story battle.",
+    note: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, then clear Reconciliation before the final story battle.",
+  },
+  {
+    id: 8,
+    type: "Recruiting-Related Missions",
+    missable: ["Ritz"],
+    warning: "Postgame: clear Old Friends (#107), keep an open clan slot, and complete Mortal Snow.",
+    note: "Ritz joins after postgame Mortal Snow (requires #107 Old Friends; re-recruitable via Ritz's Offer in Kingmoon). Keep a clan slot open; there is no link to Reconciliation.",
+  },
+  {
+    id: 9,
+    type: "Recruiting-Related Missions",
+    missable: ["Babus"],
+    warning: "Postgame: finish Left Behind, enter a town, and immediately accept With Babus before wandering.",
+    note: "Avoid finishing Left Behind and A Maiden's Cry simultaneously, and keep an open clan slot. With Babus reappears in Madmoon if missed, and Babus is re-recruitable via Doned Here!.",
+  },
+  {
+    id: 10,
+    type: "Recruiting-Related Missions",
+    missable: ["Shara"],
+    warning: "Postgame: finish A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.",
+    note: "Avoid finishing A Maiden's Cry simultaneously with Left Behind. Shara is re-recruitable via recurring A Maiden's Cry in Huntmoon.",
+  },
+  {
+    id: 11,
+    type: "Recruiting-Related Missions",
+    missable: ["Cid"],
+    warning: "Do NOT miss anything that prevents completing all 300 numbered missions.",
+    note: "All 300 numbered missions are solo-completable without linking. After finishing all 300, visit Bervenia Palace and clear Cleanup Time (#J01) to recruit Cid.",
+  },
+  {
+    id: 12,
+    type: "Monster Bank",
+    missable: ["Goblin"],
+    warning: "Blue Goblins disappear once their finite missions are completed.",
+    note: "Capture ASAP in A Lost Ring (#049), Snow in Lutia (#044), White Flowers (#055), Village Hunt (#037), or Tower Ruins (#032). Herb Picking (#001) also has Goblins before Hunter and Blue Mage are available.",
+    mission: [49, 44, 55, 37, 32],
+  },
+  {
+    id: 13,
+    type: "Blue Magic",
+    missable: ["Goblin Punch"],
+    warning: "Blue Goblins disappear once their finite missions are completed.",
+    note: "Learn ASAP in Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), or A Lost Ring (#049). White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, Herb Picking (#001) occurs pre-Blue Mage, and the Paladin in The Dark Blade (#097) is an unreliable one-time edge case.",
+    mission: [49, 44, 37, 32],
+  },
+  {
+    id: 14,
+    type: "Monster Bank",
+    missable: ["Thundrake"],
+    warning: "Thundrakes disappear once their finite missions are completed.",
+    note: "Capture ASAP in Pale Company (#011), Wyrms Awaken (#102), A Dragon's Aid (#066), Ruby Red (#031), or To Ambervale (#022). Thundrakes in Wind Sigil (#079), Magewyrm (#034), and The Worldwyrm (#088) wear class ribbons and cannot be captured.",
+    mission: [11, 102, 66, 31, 22],
+  },
+  {
+    id: 15,
+    type: "Blue Magic",
+    missable: ["Dragon Force"],
+    warning: "Dragon Force teachers disappear once their finite missions are completed.",
+    note: "Learn via Beastmaster Control (Dragon) or Charm from Thundrakes in capturable A Dragon's Aid (#066) and Wyrms Awaken (#102), or class-ribbon (non-capturable) Magewyrm (#034), Wind Sigil (#079), and The Worldwyrm (#088). In Ruby Red (#031), learn from the enemy Human Blue Mage (the Thundrake is capture-only). Thundrakes in Pale Company (#011) and To Ambervale (#022) are capture-only and lack Dragon Force.",
+    mission: [31, 34, 66, 79, 88, 102],
+  },
+  {
+    id: 16,
+    type: "Important Steals",
+    missable: ["Steal Weapon ability"],
+    warning: "Target: Thief",
+    note: "Can be obtained in Diaghilev Godeye (#027).",
+    mission: [27],
+  },
+  {
+    id: 17,
+    type: "Important Steals",
+    missable: ["Chill Rod [Hidden]"],
+    warning: "Target: Nu Mou Black Mage",
+    note: "Can be obtained in Frosty Mage (#045) [Hidden] or Hit Again! (#061) [Not Hidden].",
+    mission: [45, 61],
+  },
+  {
+    id: 18,
+    type: "Important Steals",
+    missable: ["Madu"],
+    warning: "Target: Red Mage",
+    note: "Can be obtained in Nubswood Base (#071).",
+    mission: [71],
+  },
+  {
+    id: 19,
+    type: "Important Steals",
+    missable: ["Cinquedea [Hidden]"],
+    warning: "Target: Thief (Zorlin Shape)",
+    note: "Can be obtained in Magic Wood (#009). Also guaranteed at Negotiation Lv. 30, via 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39).",
+    mission: [9],
+  },
+  {
+    id: 20,
+    type: "Important Steals",
+    missable: ["Lotus Mace", "Mirage Vest", "Aegis Shield (Rare)"],
+    warning: "Target: Babus",
+    note: "Can be obtained in Emerald Keep (#010). All three are also Babus's starting gear (re-recruitable) and appear in repeatable Type 6/7 reward pools.",
+    mission: [10],
+  },
+  {
+    id: 21,
+    type: "Important Steals",
+    missable: ["Mandragora", "Cactus Stick (Rare) [Hidden]"],
+    warning: "Target: Alchemist",
+    note: "Can be obtained in Emerald Keep (#010).",
+    mission: [10],
+  },
+  {
+    id: 22,
+    type: "Important Steals",
+    missable: ["Stopshot Ability"],
+    warning: "Target: Gunner",
+    note: "Can be obtained in Emerald Keep (#010).",
+    mission: [10],
+  },
+  {
+    id: 23,
+    type: "Important Steals",
+    missable: ["Steal Weapon Ability"],
+    warning: "Target: Mog Knight",
+    note: "Can be obtained from a Mog Knight carrying Steal: Weapon as a secondary A-ability in Fire Sigil (#076).",
+    mission: [76],
+  },
+  {
+    id: 24,
+    type: "Important Steals",
+    missable: ["Tulwar (Very Rare) [Hidden]", "Mirage Vest"],
+    warning: "Target: Blue Mage",
+    note: "Can be obtained in Jagd Hunt (#012).",
+    mission: [12],
+  },
+  {
+    id: 25,
+    type: "Important Steals",
+    missable: ["Genji Armlets (Rare)", "Dark Gear", "Petalchaser"],
+    warning: "Target: Ninja",
+    note: "Can be obtained in Jagd Hunt (#012).",
+    mission: [12],
+  },
+  {
+    id: 26,
+    type: "Important Steals",
+    missable: ["Gupti Aga [Hidden]"],
+    warning: "Target: Red Mage",
+    note: "Can be obtained in The Bounty (#013).",
+    mission: [13],
+  },
+  {
+    id: 27,
+    type: "Important Steals",
+    missable: ["Vigilante"],
+    warning: "Target: Paladin",
+    note: "Can be obtained in The Bounty (#013).",
+    mission: [13],
+  },
+  {
+    id: 28,
+    type: "Important Steals",
+    missable: ["Sword Breaker"],
+    warning: "Target: Moogle Thief",
+    note: "Can be obtained in Wanted! (#026, Gabbana Brothers). Also in repeatable Type 6 rewards (#057, #117, #119, #236) and Catch (Lv. 30–34).",
+    mission: [26],
+  },
+  {
+    id: 29,
+    type: "Important Steals",
+    missable: ["Longbarrel"],
+    warning: "Target: Gunner",
+    note: "Can be obtained in Hit Again! (#061).",
+    mission: [61],
+  },
+  {
+    id: 30,
+    type: "Important Steals",
+    missable: ["Zeus Mace [Hidden]"],
+    warning: "Target: Alchemist",
+    note: "Can be obtained in Golden Clock (#014) or postgame Cleanup Time (#J01, Sage with Item, hidden), or via 2 Fields + 2 Mountains Treasure Hunt.",
+    mission: [14],
+  },
+  {
+    id: 31,
+    type: "Important Steals",
+    missable: ["Genji Armor"],
+    warning: "Target: Paladin",
+    note: "Can be obtained in Scouring Time (#015).",
+    mission: [15],
+  },
+  {
+    id: 32,
+    type: "Important Steals",
+    missable: ["Lordly Robe", "Lotus Mace"],
+    warning: "Target: Babus",
+    note: "Can be obtained in Scouring Time (Exodus) (#015). Solo battle — equip Steal on Marche.",
+    mission: [15],
+  },
+  {
+    id: 33,
+    type: "Important Steals",
+    missable: ["Master Bow", "Cachusha", "Dark Gear"],
+    warning: "Target: Assassin Celia",
+    note: "Can be obtained in Free Muscadet! (#082).",
+    mission: [82],
+  },
+  {
+    id: 34,
+    type: "Important Steals",
+    missable: ["Masamune", "Genji Shield", "Dark Gear", "Genji Armlets"],
+    warning: "Target: Assassin Redy",
+    note: "Can be obtained in Free Muscadet! (#082).",
+    mission: [82],
+  },
+  {
+    id: 35,
+    type: "Important Steals",
+    missable: ["Steal Weapon Ability"],
+    warning: "Target: Moogle Thief",
+    note: "Can be obtained in The Big Find (#016).",
+    mission: [16],
+  },
+  {
+    id: 36,
+    type: "Important Steals",
+    missable: ["Adaman Blade (Rare) [Hidden]"],
+    warning: "Target: Fighter",
+    note: "Can be obtained in The Big Find (#016).",
+    mission: [16],
+  },
+  {
+    id: 37,
+    type: "Important Steals",
+    missable: ["Genji Armlets"],
+    warning: "Target: Moogle Thief",
+    note: "Can be obtained in Stolen Scoop (#104).",
+    mission: [104],
+  },
+  {
+    id: 38,
+    type: "Important Steals",
+    missable: ["Aegis Shield (Rare)"],
+    warning: "Target: Soldier",
+    note: "Can be obtained in Stolen Scoop (#104).",
+    mission: [104],
+  },
+  {
+    id: 39,
+    type: "Important Steals",
+    missable: ["Master Bow"],
+    warning: "Target: Hunter",
+    note: "Can be obtained in Smuggle Bust (#105).",
+    mission: [105],
+  },
+  {
+    id: 40,
+    type: "Important Steals",
+    missable: ["Outsider", "Calling Gun (Very Rare) [Hidden]"],
+    warning: "Target: Gunner",
+    note: "Can be obtained in Flesh & Bones (#053).",
+    mission: [53],
+  },
+  {
+    id: 41,
+    type: "Important Steals",
+    missable: ["Cachusha"],
+    warning: "Target: Archer",
+    note: "Can be obtained in Flesh & Bones (#053).",
+    mission: [53],
+  },
+  {
+    id: 42,
+    type: "Important Steals",
+    missable: ["Mirror Mail"],
+    warning: "Target: Soldier",
+    note: "Can be obtained in Desert Patrol (#017).",
+    mission: [17],
+  },
+  {
+    id: 43,
+    type: "Important Steals",
+    missable: ["Venus Blade"],
+    warning: "Target: Gladiator",
+    note: "Can be obtained in Desert Patrol (#017).",
+    mission: [17],
+  },
+  {
+    id: 44,
+    type: "Important Steals",
+    missable: ["Spring Staff", "Cheer Staff [Hidden]"],
+    warning: "Target: Bishop",
+    note: "Can be obtained in Desert Patrol (#017).",
+    mission: [17],
+  },
+  {
+    id: 45,
+    type: "Important Steals",
+    missable: ["Arch Sword [Hidden]"],
+    warning: "Target: Defender",
+    note: "Can be obtained in Desert Patrol (#017).",
+    mission: [17],
+  },
+  {
+    id: 46,
+    type: "Important Steals",
+    missable: ["Genji Shield (Rare)", "Genji Armor (Rare)"],
+    warning: "Target: Dragoon",
+    note: "Can be obtained in A Dragon's Aid (#066).",
+    mission: [66],
+  },
+  {
+    id: 47,
+    type: "Important Steals",
+    missable: ["Save the Queen", "Maximillian", "Bangaa Helm"],
+    warning: "Target: Llednar",
+    note: "Can be obtained in Quiet Sands (#018). Six-unit battle that ends after about two rounds when Cid Red-Cards Llednar — steal quickly. Bangaa Helm is a fixed reward of Sorry, Friend (#094); Maximillian is repeatable Type 7; Save the Queen is repeatable Type 5 and #057.",
+    mission: [18],
+  },
+  {
+    id: 48,
+    type: "Important Steals",
+    missable: ["Genji Shield (Rare)"],
+    warning: "Target: Assassin",
+    note: "Can be obtained in Showdown! (#060).",
+    mission: [60],
+  },
+  {
+    id: 49,
+    type: "Important Steals",
+    missable: ["Aegis Shield (Rare)", "Save the Queen [Hidden]"],
+    warning: "Target: Paladin",
+    note: "Can be obtained in Showdown! (#060).",
+    mission: [60],
+  },
+  {
+    id: 50,
+    type: "Important Steals",
+    missable: ["Masamune", "Genji Armlets"],
+    warning: "Target: Assassin",
+    note: "Can be obtained in Materite Now! (#019).",
+    mission: [19],
+  },
+  {
+    id: 51,
+    type: "Important Steals",
+    missable: ["Ribbon (Very Rare)"],
+    warning: "Target: Elementalist",
+    note: "Can be obtained in Materite Now! (#019).",
+    mission: [19],
+  },
+  {
+    id: 52,
+    type: "Important Steals",
+    missable: ["Nike Bow", "Bone Plate"],
+    warning: "Target: Sniper",
+    note: "Can be obtained in Materite Now! (#019).",
+    mission: [19],
+  },
+  {
+    id: 53,
+    type: "Important Steals",
+    missable: ["Mirage Vest", "Full-Life Ability"],
+    warning: "Target: White Mage",
+    note: "Can be obtained in Materite Now! (#019).",
+    mission: [19],
+  },
+  {
+    id: 54,
+    type: "Important Steals",
+    missable: ["Cheer Staff"],
+    warning: "Target: Summoner",
+    note: "Can be obtained in Materite Now! (#019).",
+    mission: [19],
+  },
+  {
+    id: 55,
+    type: "Important Steals",
+    missable: ["Madu", "Brint Set"],
+    warning: "Target: Red Mage",
+    note: "Can be obtained in Materite Now! (#019).",
+    mission: [19],
+  },
+  {
+    id: 56,
+    type: "Important Steals",
+    missable: ["Materia Blade [Hidden]"],
+    warning: "Target: Mog Knight",
+    note: "Hidden steal from the Mog Knight in Present Day (#020) Battle 1. Only other single-player sources are 2 Towns + 2 Woods Treasure Hunt or Catch (Lv. 40–44).",
+    mission: [20],
+  },
+  {
+    id: 57,
+    type: "Important Steals",
+    missable: ["Life Crosier", "Scorpion Tail [Hidden]"],
+    warning: "Target: Alchemist",
+    note: "Can be obtained in Present Day (#020) Battle 1.",
+    mission: [20],
+  },
+  {
+    id: 58,
+    type: "Important Steals",
+    missable: ["Save the Queen", "Maximillian", "Bangaa Helm"],
+    warning: "Target: Llednar",
+    note: "Can be obtained in Present Day (#020) Battle 2 — Marche solo against invulnerable Llednar (short battle; equip Steal on Marche). Bangaa Helm is a fixed reward of Sorry, Friend (#094); Maximillian is repeatable Type 7; Save the Queen is repeatable Type 5 and #057.",
+    mission: [20],
+  },
+  {
+    id: 59,
+    type: "Important Steals",
+    missable: ["Mirage Vest"],
+    warning: "Target: Blue Mage",
+    note: "Can be obtained in Hidden Vein (#021).",
+    mission: [21],
+  },
+  {
+    id: 60,
+    type: "Important Steals",
+    missable: ["Orichalcum", "Bone Plate"],
+    warning: "Target: Juggler",
+    note: "Can be obtained in Hidden Vein (#021).",
+    mission: [21],
+  },
+  {
+    id: 61,
+    type: "Important Steals",
+    missable: ["Scorpion Tail"],
+    warning: "Target: Sage",
+    note: "Can be obtained in Hidden Vein (#021).",
+    mission: [21],
+  },
+  {
+    id: 62,
+    type: "Important Steals",
+    missable: ["Femme Fatale (Very Rare)", "Brint Set", "Ribbon"],
+    warning: "Target: Ritz",
+    note: "Can be obtained in Over the Hill (#023).",
+    mission: [23],
+  },
+  {
+    id: 63,
+    type: "Important Steals",
+    missable: ["Seventh Heaven", "Galmia Set", "Ribbon"],
+    warning: "Target: Shara",
+    note: "Can be obtained in Over the Hill (#023).",
+    mission: [23],
+  },
+  {
+    id: 64,
+    type: "Important Steals",
+    missable: ["Max's Oathbow"],
+    warning: "Target: Assassin",
+    note: "Can be obtained in Over the Hill (#023).",
+    mission: [23],
+  },
+  {
+    id: 65,
+    type: "Important Steals",
+    missable: ["Nirvana Staff", "Silver Coat"],
+    warning: "Target: Summoner",
+    note: "Can be obtained in Over the Hill (#023).",
+    mission: [23],
+  },
+  {
+    id: 66,
+    type: "Important Steals",
+    missable: ["Madu"],
+    warning: "Target: Fencer",
+    note: "Can be obtained in Over the Hill (#023).",
+    mission: [23],
+  },
+  {
+    id: 67,
+    type: "Important Steals",
+    missable: ["Madu"],
+    warning: "Target: Elementalist",
+    note: "Can be obtained in Over the Hill (#023).",
+    mission: [23],
+  },
+  {
+    id: 68,
+    type: "Miscellaneous",
+    missable: ["Iceprism (Rare)"],
+    warning: "Permanently missable — negotiate with Cyril Ice in Snow Fairy (#109).",
+    note: "Successfully negotiate in Snow Fairy (#109) and trade Cyril Ice (from repeatable Malboro Hunt #225) to receive the Iceprism Greatsword. Sole single-player source.",
+    mission: [109],
+  },
+  {
+    id: 69,
+    type: "Miscellaneous",
+    missable: ["Bracers", "Hades Bow", "Angel Ring"],
+    note: "Lutia Mop-Up (#072) is a one-time mission (the old flee/reaccept loop is not treated as a normal single-player alternative), but all three have later sources: Bracers at Sprohm Shop (20+ turfs) and recurring battles, Hades Bow in repeatable Type 5 rewards (#203, #239) and #029/#J03, and Angel Ring at Craft Lv. 20 and postgame Immunity Pass (#J04).",
+    mission: [72],
+  },
+  {
+    id: 70,
+    type: "Miscellaneous",
+    missable: ["R4 Antilaw"],
+    warning: "Winning by combat yields R3 Antilaw instead.",
+    note: "Successfully negotiate in Resistance (#106) by trading a Phoenix Down to receive the consumable R4 Antilaw card (winning by combat yields R3 Antilaw).",
+    mission: [106],
+  },
+  {
+    id: 71,
+    type: "Miscellaneous",
+    missable: ["Free Bervenia! (#087)"],
+    warning: "Save before attempting; failure has been reported to keep it from returning.",
+    note: "SAVE before attempting Free Bervenia! (#087).",
+    mission: [87],
+  },
 ];
 
-export type Missability = "permanent" | "recoverable" | "unverified";
+export type Missability = "permanent" | "conditional" | "recoverable" | "unverified";
 export type AcquisitionPriority = "essential" | "strongly-recommended" | "recommended" | "optional";
 export type AcquisitionGroup = "permanent" | "recommended" | "conditional" | "optional";
 export type VerificationStatus = "verified" | "partial" | "unresolved";
 export type AcquisitionSource = {
-  recordId: number;
+  recordId?: number;
   missions: number[];
+  placements?: readonly string[];
+  locationLabel?: string;
   target?: string;
   rarity?: "Rare" | "Very Rare";
   hidden?: boolean;
@@ -588,12 +590,14 @@ export type AcquisitionSource = {
 };
 export type AcquisitionGoal = {
   id: string;
+  checkedKey: string;
   item: string;
   kind: "recruit" | "capture" | "blue-magic" | "steal" | "mission" | "reward";
   group: AcquisitionGroup;
   missability: Missability;
   priority: AcquisitionPriority;
   verification: VerificationStatus;
+  placements?: readonly string[];
   sources: AcquisitionSource[];
   extraMissionSources: AcquisitionSource[];
   recordIds: number[];
@@ -619,110 +623,296 @@ type EditorialGuidance = {
   details?: string[];
 };
 
-// Player copy is kept separate from the evidence and audit fields below. Add
-// item-specific instructions here when the route involves choices or timing.
+// Player copy is kept separate from internal evidence fields below.
+// Never expose internal research or review jargon in player-facing copy.
 const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
+  "adaman-blade": {
+    note: "Great early steal; also a guaranteed fixed reward from mission #285 or Lv. 50 Catch.",
+  },
+  "aegis-shield": {
+    note: "Great early grab; also Babus's starting gear (re-recruitable), in repeatable Type 7 rewards, and in recurring battles.",
+    details: ["Repeatable Type 7 rewards include Clan League (#043), Gulug Ghost (#116), and Mirage Tower (#118).", "Also stealable in recurring Prison Break (#057) and equipped on Babus."],
+  },
   "angel-rings": {
-    instruction: "Steal Angel Rings from the Black Mage during Lutia Mop-Up (#072).",
-    note: "One normal clear gives you one chance; do not rely on repeating the mission to stock up.",
+    instruction: "Steal Angel Ring from the Black Mage during Lutia Mop-Up (#072).",
+    note: "Lutia Mop-Up (#072) is one-time, so grab this early shortcut — you also earn a guaranteed Angel Ring at Craft Lv. 20 or in postgame Immunity Pass (#J04).",
+    details: ["Guaranteed reward when your clan reaches Craft Lv. 20.", "Also stealable during postgame Immunity Pass (#J04)."],
+  },
+  "arch-sword": {
+    note: "Handy early steal; later available from repeatable Type 6 rewards (#057, #117, #119, #236) and roaming clans.",
   },
   babus: {
-    instruction: "After the story, complete Left Behind, then go straight to the pub and accept With Babus.",
-    note: "To be safe, do not travel around the map or complete A Maiden's Cry with Left Behind before accepting With Babus.",
+    instruction: "After the story, finish Left Behind, enter a town for the cutscene, then go straight to the pub and accept With Babus before wandering.",
+    note: "Avoid completing Left Behind and A Maiden's Cry at the same time, and keep an open clan slot. With Babus returns in Madmoon if missed, and Babus can be re-recruited via Doned Here!.",
+  },
+  "bangaa-helm": {
+    note: "Quiet Sands (#018) is a 6-unit battle that ends after about 2 rounds when Cid Red-Cards Llednar; Present Day (#020) Battle 2 is Marche solo against invulnerable Llednar.",
+    details: ["Also a guaranteed fixed reward of Sorry, Friend (#094) and stealable in postgame Favoritism (#J07)."],
+  },
+  "bone-plate": {
+    note: "Useful early steal; later available from repeatable Type 7 rewards (#043, #116, #118) and recurring Clan League (#043).",
   },
   bracers: {
     instruction: "Steal Bracers from the Sniper during Lutia Mop-Up (#072).",
-    note: "One normal clear gives you one chance; do not rely on repeating the mission to stock up.",
+    note: "Convenient early bonus during one-time Lutia Mop-Up (#072), and easily replaced later: Sprohm Shop sells Bracers infinitely after 20+ turfs.",
+    details: ["Buyable infinitely in Sprohm Shop once you liberate 20 or more turfs.", "Also stealable in recurring missions (#040, #042, #043, #057) and equipped on Cid."],
+  },
+  "brint-set": {
+    note: "Great mid-game steal; Ritz also joins wearing Brint Set in postgame and can be re-recruited via Ritz's Offer.",
+  },
+  cachusha: {
+    note: "Strong Viera headgear early; also a guaranteed reward at Craft Lv. 30 and stealable in postgame No Answers (#J08).",
+  },
+  "cactus-stick": {
+    note: "Strong early hidden steal; also guaranteed at Magic Lv. 40, via 2 Woods + 2 Fields Treasure Hunt, or Lv. 50 Catch.",
+  },
+  "calling-gun": {
+    note: "Rare early hidden steal; also a guaranteed fixed reward from mission #284.",
+  },
+  "cheer-staff": {
+    note: "Useful early steal; later available in repeatable Type 6 rewards (#057, #117, #119, #236) and recurring Clan League (#043).",
   },
   cheney: {
-    instruction: "Get Snake Shield in Hundred-Eye (#165). Keep it, then carry it into a mission that does not use it to recruit Cheney.",
-    note: "If you lose Snake Shield before Cheney joins, no reliable replacement is known.",
+    instruction: "Get Snake Shield in Hundred-Eye (#165), never discard it, and carry it into any mission that does not use it until Cheney offers to join.",
+    note: "Snake Shield has no replacement if discarded — losing it permanently prevents recruiting Cheney.",
+  },
+  "chill-rod": {
+    note: "Worth grabbing early; later copies appear in repeatable Type 6 random mission rewards (#057, #117, #119, #236).",
+    details: ["Repeatable Type 6 missions include Prison Break (#057), Water City (#117), A Barren Land (#119), and One More Tail (#236)."],
   },
   cid: {
-    instruction: "Complete all 300 numbered missions. Then visit Bervenia Palace and finish Cleanup Time to recruit Cid.",
-    note: "Some missed quests may be difficult to recover, so keep working through the numbered mission list.",
+    instruction: "Complete all 300 numbered missions, then visit Bervenia Palace and finish Cleanup Time (#J01) to recruit Cid.",
+    note: "All 300 numbered missions can be completed solo without linking; keep key mission items and save before risky battles.",
+    details: ["If dismissed later, Cid can be re-recruited via Cid's Mission."],
+  },
+  cinqueda: {
+    note: "Teaches Steal: Ability early! Also guaranteed at Negotiation Lv. 30, via 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39).",
+  },
+  "dark-gear": {
+    note: "Nice early steal; also appears in recurring Clan League (#043), late-game missions, and roaming clans.",
   },
   "dragon-force": {
-    instruction: "Have a Blue Mage learn Dragon Force from a Thundrake before its encounters are gone.",
-    note: "The Thundrake must cast Dragon Force while a Blue Mage is able to learn it.",
-    details: ["Control or Charm can help make the Thundrake use Dragon Force."],
+    instruction: "Have a Blue Mage (with Learning) learn Dragon Force before its finite missions (#031, #034, #066, #079, #088, #102) are finished.",
+    note: "Use Beastmaster Control (Dragon) or Charm on Thundrakes — they only buff allies on their own. The Thundrakes in Pale Company (#011), To Ambervale (#022), and Ruby Red (#031) do not know Dragon Force.",
+    details: [
+      "Capturable + teaches Dragon Force: A Dragon's Aid (#066), Wyrms Awaken (#102).",
+      "Learnable from enemy Human Blue Mage (Thundrake is capture-only): Ruby Red (#031).",
+      "Capturable-only Thundrakes (no Dragon Force): Pale Company (#011), To Ambervale (#022).",
+      "Learnable-only Thundrakes (class ribbon blocks capture): Magewyrm (#034), Wind Sigil (#079), The Worldwyrm (#088).",
+    ],
   },
   eldena: {
-    instruction: "Get Elda's Cup in Hungry Ghost (#123), then recruit Eldena before Caravan Guard (#168).",
-    note: "Caravan Guard consumes the cup.",
+    instruction: "Get Elda's Cup in Hungry Ghost (#123), then recruit Eldena by completing Viera-eligible missions while holding Elda's Cup before Caravan Guard (#168).",
+    note: "Eldena offers to join after Viera-eligible missions while holding Elda's Cup. Caravan Guard (#168) consumes Elda's Cup and permanently ends your chance to recruit her.",
   },
   ezel: {
-    instruction: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056). Choose Gossip at Cadoan's Card Shop, then complete Reconciliation to recruit Ezel.",
-    note: "Recruit Ezel before Royal Valley (#024), the final story battle.",
+    instruction: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation to recruit Ezel.",
+    note: "Must be completed before Royal Valley (#024), the final story battle.",
+  },
+  "femme-fatale": {
+    note: "Great late-story steal; Ritz also joins wearing Femme Fatale in postgame and can be re-recruited via Ritz's Offer.",
   },
   "free-bervenia-087": {
     instruction: "Save before Free Bervenia! (#087), then complete the mission.",
-    note: "Failure may keep this mission from returning.",
+    note: "Some players report that failing this mission keeps it from returning; keeping a backup save avoids any risk.",
+  },
+  "full-life-ability": {
+    note: "Convenient early steal; also learnable from Nirvana Staff in repeatable Type 7 rewards (#043, #116, #118).",
+  },
+  "galmia-set": {
+    note: "Nice late-story steal; Shara also joins wearing Galmia Set in postgame and can be re-recruited via A Maiden's Cry.",
+  },
+  "galmia-shoes": {
+    instruction: "Plan your world map so three Sands surround one spot (Gotor Sands #2 in Perfect Ivalice), then collect Galmia Shoes via Treasure Hunt.",
+    note: "In single-player, the 3-Sands World Map Treasure Hunt is the only way to obtain Galmia Shoes.",
+    details: ["If your map layout lacks a 3-Sands placement, Galmia Shoes cannot be obtained in single-player."],
+  },
+  "gastra-bow": {
+    instruction: "Place three Fields around one spot on the world map (Ozmonfield #23 in Perfect Ivalice) for a Treasure Hunt, or Catch it at Lv. 50.",
+    note: "World Map Treasure Hunt (3 Fields) conflicts with Tulwar or Zeus Mace on some layouts; Lv. 50 Catch from a throwing Ninja/Juggler is the other single-player route.",
+  },
+  "genji-armlets": {
+    note: "Strong accessory early; also stealable in recurring Clan League (#043), late-game missions (#096, #098, #099), and postgame battles.",
+  },
+  "genji-armor": {
+    note: "Limited steals only — no random reward pool. Later chances are The Hero Blade (#098), postgame Favoritism (#J07), or 2 Woods + 2 Caves Treasure Hunt.",
+  },
+  "genji-helm": {
+    note: "Finite steal with no random reward pool. Other single-player chances are postgame Favoritism (#J07) or a 2 Fields + 2 Caves Treasure Hunt.",
+    details: ["Plan a 2 Fields + 2 Caves spot if you want a Treasure Hunt backup."],
+  },
+  "genji-shield": {
+    note: "Limited steals only — no random reward pool. Later chances include Shadow Clan (#096), postgame Favoritism (#J07), or 2 Towns + 2 Caves Treasure Hunt.",
   },
   goblin: {
-    instruction: "Capture a Goblin in any of the listed encounters before Goblins disappear from regular missions.",
-    note: "Capture one before finishing the remaining Goblin encounters if you want to complete the Monster Bank.",
+    instruction: "Capture a blue Goblin in one of its finite missions before they disappear from the game.",
+    note: "Herb Picking (#001) also has Goblins before Hunter is available, so capture one in #032, #037, #044, #049, or #055.",
   },
   "goblin-punch": {
-    instruction: "Have a Blue Mage learn Goblin Punch from a Goblin before its regular-mission encounters are gone.",
-    note: "The Goblin must use Goblin Punch while your Blue Mage can learn it.",
-    details: ["Control or Charm can help prompt an enemy to use an ability. The listed Paladin source is difficult to rely on, so use one of the Goblin encounters when possible."],
+    instruction: "Have a Blue Mage (with Learning) learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are gone.",
+    note: "Use Beastmaster Control (Goblin) or Charm to prompt Goblin Punch reliably. The Lv. 7 Goblin in White Flowers (#055) has no A-abilities and is capture-only.",
+    details: [
+      "Learnable + capturable: Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), A Lost Ring (#049).",
+      "Capture-only (no Goblin Punch): Herb Picking (#001, pre-Blue Mage) and White Flowers (#055, Lv. 7 Goblin has no A-abilities).",
+      "The Paladin in The Dark Blade (#097) knows Goblin Punch, but that is a one-time No-Flee fight and hard to rely on.",
+    ],
+  },
+  "gupti-aga": {
+    note: "Useful early hidden steal; later available in repeatable Type 6 rewards (#057, #117, #119, #236), recurring Clan League (#043), and roaming clans.",
   },
   "hades-bows": {
     instruction: "Steal Hades Bow from the Sniper during Lutia Mop-Up (#072).",
-    note: "One normal clear gives you one chance; do not rely on repeating the mission to stock up.",
+    note: "Lutia Mop-Up (#072) is one-time, so grab it early if you want it now; later copies appear in repeatable Type 5 rewards (#203, #239), #029, and postgame #J03.",
+    details: ["Repeatable Type 5 missions: Dig Dig Dig (#203) and For a Flower (#239)."],
   },
   "iceprism-sword": {
-    instruction: "In Snow Fairy (#109), negotiate successfully and bring Ice Cream from Malboro Hunt (#225).",
-    note: "The reward depends on both the negotiation and having Ice Cream; no reliable alternate route is known.",
+    instruction: "Bring Cyril Ice (from repeatable Malboro Hunt #225) to Snow Fairy (#109) and negotiate successfully to receive the Iceprism Greatsword.",
+    note: "This negotiation in Snow Fairy (#109) is the only single-player way to obtain Iceprism — fighting instead permanently misses it.",
+    details: ["Malboro Hunt (#225) repeats, so stock Cyril Ice before taking Snow Fairy (#109)."],
+  },
+  "life-crosier": {
+    note: "Handy late-story steal; also in repeatable Type 5 rewards (#203, #239), recurring Mythril Rush (#103), and postgame Cleanup Time (#J01).",
   },
   lini: {
-    instruction: "Get Hero Gaol in Oasis Frogs (#062). Keep it, then take it to a mission that does not use it to recruit Lini.",
-    note: "If Hero Gaol is lost, no reliable replacement is known.",
+    instruction: "Get The Hero Gaol in Oasis Frogs (#062), never discard it, and carry it into any mission that does not use it until Lini offers to join.",
+    note: "The Hero Gaol has no replacement if discarded — losing it permanently prevents recruiting Lini.",
   },
   littlevilli: {
-    instruction: "Recruit Littlevilli during Clan League (#043). If the offer does not appear, replay the mission.",
+    instruction: "Recruit Littlevilli during Clan League (#043). If the random join offer does not appear, replay the mission.",
+    details: ["In-game name is also seen spelled Littlevili."],
+  },
+  longbarrel: {
+    note: "Great early gun; also guaranteed at Appraise Lv. 25 and in repeatable Type 6 rewards (#057, #117, #119, #236).",
+  },
+  "lordly-robe": {
+    note: "Equip Steal on Marche for the solo Babus fight; later available in repeatable Type 7 rewards (#043, #116, #118) and postgame No Jumping (#J09).",
+  },
+  "lotus-mace": {
+    note: "Great early steal; also Babus's starting gear (re-recruitable) and in repeatable Type 6 rewards (#057, #117, #119, #236).",
+  },
+  "lv3-def-less": {
+    instruction: "Have each Human Blue Mage (with Learning) learn LV3 Def-Less from an Antlion or Jawbreaker while their level is a multiple of 3 (Lv. 48 or lower).",
+    note: "Permanently missable on any Human who levels past Lv. 48 (the level cap is 50, so Lv. 48 is the last multiple of 3).",
+    details: [
+      "Antlions and Jawbreakers appear infinitely in the roaming Antlions clan and in early/mid missions including Desert Peril (#004), Jagd Hunt (#012), S.O.S. (#048), and Old Friends (#107).",
+      "Use Beastmaster Control (Bug) so the Antlion or Jawbreaker casts LV3 Def-Less on your Blue Mage.",
+    ],
+  },
+  madu: {
+    note: "Teaches Doublecast! Also guaranteed at Negotiation Lv. 40, via 2 Woods + 2 Bogs Treasure Hunt, or Catch (Lv. 35–39).",
+  },
+  mandragora: {
+    note: "Useful early steal; later available in repeatable Type 4 rewards (#120, #202, #226, #231) and recurring Clan League (#043).",
+  },
+  masamune: {
+    note: "Great early katana; later buyable infinitely in Muscadet Shop (24+ turfs) and available in repeatable Type 7 rewards (#043, #116, #118).",
+  },
+  "master-bow": {
+    note: "Strong bow early; later available in repeatable Type 7 rewards (#043, #116, #118) and from roaming clans.",
+  },
+  "materia-blade": {
+    note: "Steal from the Mog Knight in Present Day (#020) Battle 1 — the only other single-player routes are a 2 Towns + 2 Woods Treasure Hunt or Catch (Lv. 40–44).",
+    details: ["Teaches Ultima Sword (Gladiator) and Ultima Charge (Mog Knight).", "Without a 2 Towns + 2 Woods layout or Catch window, missing this steal permanently locks out Materia Blade."],
+  },
+  "max-s-oathbow": {
+    note: "Great bow steal; also stealable in recurring Clan League (#043) and postgame No Jumping (#J09).",
+  },
+  maximillian: {
+    note: "Quiet Sands (#018) ends after ~2 rounds when Cid Red-Cards Llednar; Present Day (#020) Battle 2 is Marche solo vs invulnerable Llednar.",
+    details: ["Later available in repeatable Type 7 mission rewards (#043, #116, #118)."],
+  },
+  "mindu-gem": {
+    instruction: "Obtain Mindu Gem via World Map Treasure Hunt (4 Sands at Delia Dunes #6 in Perfect Ivalice, or 2 Bogs + 2 Caves) or steal it in postgame No Literacy (#J06).",
+    note: "No random reward pool; either plan a qualifying Treasure Hunt layout or steal it during postgame No Literacy (#J06).",
+  },
+  "mirage-vest": {
+    note: "Great early grab; also Babus's starting gear (re-recruitable), in repeatable Type 6 rewards (#057, #117, #119, #236), and recurring Clan League (#043).",
+  },
+  "mirror-mail": {
+    note: "Good armor steal; later available in repeatable Type 5 rewards (#203, #239) and postgame missions (#J04, #J10).",
+  },
+  "nike-bow": {
+    note: "Good early bow; later available in repeatable Type 6 rewards (#057, #117, #119, #236), Shadow Clan (#096), and roaming clans.",
+  },
+  "nirvana-staff": {
+    note: "Teaches Full-Life; later available in repeatable Type 7 rewards (#043, #116, #118) or 2 Caves + 2 Jagds Treasure Hunt.",
+  },
+  orichalcum: {
+    note: "Strong knife steal; later available in repeatable Type 7 rewards (#043, #116, #118), Moogle Bride (#089), and roaming clans.",
+  },
+  outsider: {
+    note: "Teaches Stopshot; later available in repeatable Type 7 rewards (#043, #116, #118) and recurring Clan League (#043).",
   },
   pallanza: {
-    instruction: "Get Wyrmstone in Ruby Red (#031), then carry it into A Dragon's Aid (#066) to recruit Pallanza.",
-    note: "A Dragon's Aid does not use Wyrmstone, so keep it until Pallanza joins.",
+    instruction: "Get Wyrmstone in Ruby Red (#031), keep it, and carry it into any mission that does not consume it (including fast dispatch missions) until Pallanza offers to join.",
+    note: "A Dragon's Aid (#066) marks Wyrmstone unused, so #066 will not consume it — just do not discard Wyrmstone before Pallanza joins.",
+  },
+  petalchaser: {
+    note: "Teaches Last Breath; later available in repeatable Type 5 rewards (#203, #239), Hit Again! (#061), #029, and roaming clans.",
   },
   quin: {
-    instruction: "Save before Missing Professor (#063). Recruit Quin if the offer appears; otherwise reset and try again before leaving the mission.",
-    note: "This is Quin's only listed recruitment chance, and the offer is random.",
+    instruction: "Save before Missing Prof (#063). Recruit Quin if the random offer appears; otherwise reset and try again.",
+    note: "Missing Prof (#063) is Quin's only recruitment opportunity.",
   },
   "r4-anti-law": {
-    instruction: "Negotiate successfully in Resistance (#106) to receive R4 Anti-Law.",
-    note: "Failing the negotiation gives R3 Anti-Law instead; no reliable way to recover R4 is known.",
+    instruction: "Negotiate successfully in Resistance (#106) by trading a Phoenix Down to receive the consumable R4 Antilaw card.",
+    note: "Winning by combat gives R3 Antilaw instead.",
+  },
+  ribbon: {
+    note: "Huge early pickup for Viera status immunity; Ritz and Shara also bring Ribbons in postgame (both re-recruitable), plus 4 Towns Treasure Hunt and #J09.",
   },
   ritz: {
-    instruction: "After the story, complete Mortal Snow. Ritz offers to join when the mission ends; Old Friends (#107) must be complete first.",
-    note: "To be safe, finish Mortal Snow before completing Reconciliation with Left Behind or A Maiden's Cry. If you decline, Ritz's Offer gives you another chance.",
+    instruction: "After the story, clear Old Friends (#107) if you have not already, keep an open clan slot, and complete Mortal Snow to recruit Ritz.",
+    note: "If missed or dismissed, Ritz can be re-recruited via Ritz's Offer in Kingmoon (no connection to Reconciliation).",
+  },
+  "rubber-suit": {
+    note: "Finite steals with no random reward pool; also available via postgame Kissing Rule (#J03) or a 3 Towns Treasure Hunt (Cadoan #24 in Perfect Ivalice).",
+  },
+  "save-the-queen": {
+    note: "Quiet Sands (#018) ends after ~2 rounds (Cid Red-Cards Llednar); Present Day (#020) Battle 2 is Marche solo vs invulnerable Llednar.",
+    details: ["Also available in repeatable Type 5 rewards (#203, #239), recurring Prison Break (#057), and postgame Favoritism (#J07)."],
+  },
+  "scorpion-tail": {
+    note: "Strong late-story steal; also available in repeatable Type 7 rewards (#043, #116, #118) or Catch (Lv. 40–44).",
+  },
+  "seventh-heaven": {
+    note: "Strong early bow; later buyable infinitely in Baguba Port Shop (28+ turfs) and equipped on Shara (re-recruitable).",
   },
   shara: {
-    instruction: "After the story, complete A Maiden's Cry during Huntmoon, then visit a town to recruit Shara.",
-    note: "If you are also recruiting Babus, accept With Babus after Left Behind before travelling around the map.",
-  },
-  thundrake: {
-    instruction: "Capture a Thundrake in any listed encounter before its regular-mission appearances are gone.",
-    note: "Capture one before finishing the remaining Thundrake encounters if you want to complete the Monster Bank.",
-  },
-  tulwar: {
-    note: "Worth stealing now: a later treasure hunt depends on your map layout.",
-  },
-  "zeus-mace": {
-    note: "Worth stealing now: later treasure hunts depend on your map layout.",
+    instruction: "After the story, complete the Huntmoon dispatch A Maiden's Cry, then enter a town with an open clan slot to recruit Shara.",
+    note: "Avoid finishing A Maiden's Cry simultaneously with Left Behind. Shara can be re-recruited via recurring A Maiden's Cry in Huntmoon.",
   },
   "silver-coat": {
-    note: "Worth taking now if you want one; no reliable later route is known.",
+    note: "Do not skip this steal unless your world map has a 4-Woods Treasure Hunt spot — those are the only two single-player sources.",
   },
-  "chill-rod": {
-    note: "Worth getting now: a later Type 6 mission reward is random.",
-    details: ["Chill Rod can also appear in a Type 6 random mission reward. Do not rely on that reward being available when you need it."],
+  "spring-staff": {
+    note: "Nice mid-game staff; later available in repeatable Type 5 rewards (#203, #239), at Magic Lv. 10, and in Clan Law (#090).",
   },
   "steal-weapon-ability": {
-    note: "Learning it early gives your Thief access to another useful stealing technique.",
-    details: ["Sword Breaker can also appear in a Type 6 random mission reward; that reward is not a dependable alternative."],
+    note: "Stealing it early speeds up all future gear steals; also learnable from Sword Breaker via repeatable Type 6 rewards (#057, #117, #119, #236).",
+    details: ["In Fire Sigil (#076), the target is a Mog Knight carrying Steal: Weapon as a secondary A-ability."],
+  },
+  "stopshot-ability": {
+    note: "Useful early steal; also learnable from Outsider (repeatable Type 7 rewards and recurring Clan League #043).",
+  },
+  "sword-breaker": {
+    note: "Teaches Steal: Weapon; also available in repeatable Type 6 rewards (#057, #117, #119, #236) and Catch (Lv. 30–34).",
+  },
+  thundrake: {
+    instruction: "Capture a Thundrake in one of its five capturable missions before they are all completed.",
+    note: "Thundrakes in Wind Sigil (#079), Magewyrm (#034), and The Worldwyrm (#088) wear class ribbons and cannot be captured.",
+  },
+  tulwar: {
+    note: "Steal it now: the only other single-player routes are a 2 Towns + 2 Fields Treasure Hunt (conflicts with Zeus Mace/Gastra Bow on some layouts) or Catch (Lv. 40–44).",
+  },
+  "venus-blade": {
+    note: "Great early blade; later available in repeatable Type 7 rewards (#043, #116, #118) and late-game battles (#020, #089, #J03, #J09).",
+  },
+  vigilante: {
+    note: "Nice early blade; later available in repeatable Type 5 rewards (#203, #239), Showdown! (#060), #097, and roaming clans.",
+  },
+  "zeus-mace": {
+    note: "Worth stealing now: the only other single-player chances are a hidden steal from the Sage in postgame Cleanup Time (#J01) or a 2 Fields + 2 Mountains Treasure Hunt.",
   },
 };
 
@@ -740,13 +930,14 @@ const formatPlayerOpportunity = (
   missionName: (mission: number) => string,
 ) => {
   const missions = [...source.missions].sort((a, b) => a - b).map(missionName).join(", ");
+  const location = missions || source.locationLabel || "this opportunity";
   const target = source.target ? ` from ${source.target}` : "";
   const method = goal.kind === "steal" ? "Steal" : "Available";
   const qualifiers = [source.rarity, source.hidden ? "hidden" : undefined].filter(Boolean).join(" · ");
-  return `${method}${target} during ${missions || "this opportunity"}${qualifiers ? ` (${qualifiers})` : ""}.`;
+  return `${method}${target} during ${location}${qualifiers ? ` (${qualifiers})` : ""}.`;
 };
 
-/** Build concise gameplay copy without exposing audit, confidence, or migration fields. */
+/** Build concise gameplay copy without exposing internal review or migration fields. */
 export const getAcquisitionPlayerCopy = (
   goal: AcquisitionGoal,
   missionName: (mission: number) => string = (mission) => `Mission #${String(mission).padStart(3, "0")}`,
@@ -784,57 +975,398 @@ export const getAcquisitionPlayerCopy = (
 };
 
 const refs = {
-  quest: { label: "Quest Guide (Terence)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27277" },
+  quest: { label: "Quest Guide (Terence Fergusson)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27277" },
+  mech: { label: "Mechanics Guide (Terence Fergusson)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26262" },
   steal: { label: "Stealing Guide (Nyst)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/25875" },
-  guild: { label: "Thieves' Guild Guide", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27821" },
+  guild: { label: "Thieves' Guild Guide (jmirk)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27821" },
   play: { label: "Gameplay Guide (Crono09)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/62342" },
-  chars: { label: "Secret Character FAQ", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26023" },
-  prizes: { label: "Mission Prizes FAQ", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26849" },
+  chars: { label: "Secret Character FAQ (_deframer_)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26023" },
+  prizes: { label: "Mission Prizes FAQ (GlaziusFalconar)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26849" },
+  shop: { label: "Shop Guide (The_Lost_Gamer)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26352" },
+  blue: { label: "Blue Mage Guide (Kikuichimonji3)", url: "https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/25929" },
+  wiki: { label: "Final Fantasy Wiki (FFTA)", url: "https://finalfantasy.fandom.com/wiki/Final_Fantasy_Tactics_Advance" },
 };
 
 const canonicalLabel = (value: string) => {
-  const cleaned = value.replace(/\s*\[Hidden\]/gi, "").replace(/\s*\((?:Very Rare|Rare)\)/gi, "").replace(/\s+/g, " ").trim();
-  return /^steal weapon ability$/i.test(cleaned) ? "Steal: Weapon Ability" : cleaned;
+  const cleaned = value
+    .replace(/\s*\[Hidden\]/gi, "")
+    .replace(/\s*\((?:Very Rare|Rare)\)/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (/^steal:? weapon ability$/i.test(cleaned)) return "Steal: Weapon Ability";
+  if (/^cinquede?a$/i.test(cleaned)) return "Cinquedea";
+  if (/^iceprism(?:\s+sword)?$/i.test(cleaned)) return "Iceprism";
+  if (/^hades bows?$/i.test(cleaned)) return "Hades Bow";
+  if (/^angel rings?$/i.test(cleaned)) return "Angel Ring";
+  if (/^r4 anti-?law$/i.test(cleaned)) return "R4 Antilaw";
+  return cleaned;
 };
-export const canonicalAcquisitionId = (value: string) => canonicalLabel(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Pin legacy IDs so existing localStorage / Firestore / save-file keys never break
+// even when display spellings are corrected to canonical in-game names.
+const LEGACY_CANONICAL_IDS: Record<string, string> = {
+  cinquedea: "cinqueda",
+  iceprism: "iceprism-sword",
+  "hades-bow": "hades-bows",
+  "angel-ring": "angel-rings",
+  "r4-antilaw": "r4-anti-law",
+};
+
+export const canonicalAcquisitionId = (value: string) => {
+  const slug = canonicalLabel(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return LEGACY_CANONICAL_IDS[slug] ?? slug;
+};
 
 const extraMissionSources: Record<string, AcquisitionSource[]> = {
-  eldena: [{ recordId: 1, missions: [123], target: "Mission reward", method: "Obtain Elda's Cup as a mission item", availability: "Repeatability not verified", note: "Hungry Ghost (#123) is the listed source; recruit Eldena before Caravan Guard (#168) consumes the cup." }],
-  lini: [{ recordId: 2, missions: [62], target: "Mission reward", method: "Obtain Hero Gaol as a mission item", availability: "Repeatability not verified", note: "Hero Gaol (#062) is the listed source. Keep it and carry it to a mission that does not consume it." }],
-  pallanza: [{ recordId: 3, missions: [31], target: "Mission reward", method: "Obtain Wyrmstone as a mission item", availability: "Repeatability not verified", note: "Ruby Red (#031) is listed as a Wyrmstone source. Quest Guide marks it UNUSED in A Dragon's Aid (#066)." }],
-  cheney: [{ recordId: 5, missions: [165], target: "Mission reward", method: "Obtain Snake Shield as a mission item", availability: "Repeatability not verified", note: "Snake Shield is listed at Hundred-Eye (#165). Keep it and carry it to a mission that does not consume it." }],
+  eldena: [{ recordId: 1, missions: [123], target: "Mission reward", method: "Obtain Elda's Cup as a mission item", availability: "One-time mission; #168 Caravan Guard consumes the cup", note: "Hungry Ghost (#123) awards Elda's Cup; recruit Eldena before Caravan Guard (#168) consumes it." }],
+  lini: [{ recordId: 2, missions: [62], target: "Mission reward", method: "Obtain The Hero Gaol as a mission item", availability: "One-time mission; no replacement if discarded", note: "Oasis Frogs (#062) awards The Hero Gaol. Never discard it; carry it into any mission that does not consume it." }],
+  pallanza: [{ recordId: 3, missions: [31], target: "Mission reward", method: "Obtain Wyrmstone as a mission item", availability: "One-time mission; #066 A Dragon's Aid does not consume Wyrmstone", note: "Ruby Red (#031) awards Wyrmstone. Quest Guide marks it UNUSED in A Dragon's Aid (#066); carry it into any non-consuming mission." }],
+  cheney: [{ recordId: 5, missions: [165], target: "Mission reward", method: "Obtain Snake Shield as a mission item", availability: "One-time mission; no replacement if discarded", note: "Hundred-Eye (#165) awards Snake Shield. Never discard it; carry it into any mission that does not consume it." }],
 };
 
-type Assessment = Partial<Omit<AcquisitionGoal, "id" | "item" | "kind" | "sources" | "extraMissionSources" | "recordIds" | "references">> & { references?: (keyof typeof refs)[] };
-const assessment = (group: AcquisitionGroup, missability: Missability, priority: AcquisitionPriority, verification: VerificationStatus, summary: string, details: string[] = [], alternatives: string[] = [], rationale = "", references: (keyof typeof refs)[] = ["quest"]) => ({ group, missability, priority, verification, summary, details, alternatives, rationale, references });
-const assessments: Record<string, Assessment> = {
-  eldena: assessment("permanent", "permanent", "essential", "verified", "Recruit before Caravan Guard (#168) uses Elda's Cup.", ["Elda's Cup comes from Hungry Ghost (#123).", "Caravan Guard (#168) consumes the cup if Eldena has not joined."], ["No later source for Elda's Cup was found in the cited recruitment references."], "The cup is a one-time recruitment item and the later mission consumes it.", ["play", "chars", "quest"]),
-  lini: assessment("conditional", "unverified", "recommended", "partial", "Keep Hero Gaol; recovery after losing it is unverified.", ["Hero Gaol is listed at #062 Oasis Frogs.", "Carry it to a mission that does not consume it to trigger Lini's offer."], ["No repeatable replacement for Hero Gaol was verified."], "Recruitment depends on retaining a mission item; safe recovery after losing it is not established.", ["chars", "quest"]),
-  pallanza: assessment("conditional", "recoverable", "recommended", "verified", "Carry Wyrmstone to an unrelated mission; #066 does not consume it.", ["Wyrmstone is listed at Ruby Red (#031).", "Quest Guide marks Wyrmstone UNUSED in A Dragon's Aid (#066)."], ["Carry the item to another mission that does not require it; the recruitment guide documents this recruitment pattern."], "Corrects the old warning that A Dragon's Aid consumes Wyrmstone.", ["quest", "chars", "play"]),
-  quin: assessment("permanent", "permanent", "essential", "verified", "Recruit during Missing Professor (#063); this is Quin's sole listed offer.", ["The offer is random; reset if Quin does not request to join."], ["No later recruitment mission is documented."], "The cited recruitment guide identifies one recruitment opportunity.", ["chars", "quest"]),
-  cheney: assessment("conditional", "unverified", "recommended", "partial", "Keep Snake Shield; recovery after losing it is unverified.", ["Snake Shield is listed at #165 Hundred-Eye.", "Carry it to a mission that does not consume it to trigger Cheney's offer."], ["No repeatable replacement for Snake Shield was verified."], "No safe replacement path for the mission item was established.", ["chars", "quest"]),
-  littlevilli: assessment("optional", "recoverable", "recommended", "verified", "Clan League (#043) repeats; retry the random join offer.", ["The offer is random. Saving and resetting is a convenience, not protection from permanent loss."], ["Repeat Clan League (#043) until the offer appears."], "A missed offer can be retried because the mission repeats.", ["quest", "chars"]),
-  ezel: assessment("permanent", "permanent", "essential", "verified", "Complete Reconciliation before the final story battle.", ["The character FAQ says Ezel is the only secret character recruitable before finishing the game.", "It places the card-shop Gossip and Reconciliation steps just before the endgame."], ["No postgame Ezel recruitment path is documented."], "The main cutoff is the end of the story; the old warning focused on a reported mission-order bug.", ["chars"]),
-  ritz: assessment("conditional", "unverified", "recommended", "partial", "Postgame recruitment is available; reported mission-order bugs remain unresolved.", ["The secret-character guide lists Ritz among postgame recruits and describes recurring mission availability.", "The old linked-mission warning is retained as conditional, not treated as proven permanent loss."], ["Recurring postgame mission appearances are documented; order-related bug reports were not reproduced."], "The usual path appears recoverable, but a reported ordering edge case remains uncertain.", ["chars", "quest"]),
-  babus: assessment("conditional", "unverified", "recommended", "partial", "Postgame recruitment is available; retain the old order warning as unresolved.", ["The secret-character guide lists Babus among postgame recruits and describes timed mission availability.", "The With Babus sign-up warning has not been independently reproduced."], ["Recurring postgame appearances are documented; the order-related bug report remains unverified."], "The usual path appears recoverable while a reported edge case remains unresolved.", ["chars", "quest"]),
-  shara: assessment("conditional", "unverified", "recommended", "partial", "Postgame recruitment is available; the linked-mission warning remains unresolved.", ["The secret-character guide lists Shara among postgame recruits and describes timed mission availability.", "The old combined-mission warning has not been independently reproduced."], ["Recurring postgame appearances are documented; the order-related bug report remains unverified."], "The usual path appears recoverable while a reported edge case remains unresolved.", ["chars", "quest"]),
-  cid: assessment("conditional", "unverified", "recommended", "partial", "Recruitment depends on all 300 numbered missions; missed-quest recovery is unresolved.", ["The existing guide says Cid joins after all numbered missions.", "This audit did not establish whether every quest can be recovered after failure or a missed prerequisite."], ["No blanket safe-recovery claim is made for missed quests."], "The full-quest requirement is retained conservatively.", ["quest"]),
-  goblin: assessment("permanent", "permanent", "essential", "verified", "Capture a Goblin before the listed regular-mission encounters are exhausted.", ["The gameplay guide says Goblins occur in regular missions and may be missed after those encounters are completed."], ["No later repeatable source was documented."], "The capture opportunity is tied to a finite set of encounters.", ["play", "quest"]),
-  "goblin-punch": assessment("permanent", "permanent", "essential", "verified", "Learn Goblin Punch before the listed Goblin encounters are exhausted.", ["A Goblin must use the ability while a Blue Mage is eligible to learn it.", "A difficult Paladin source is also listed but is not a verified renewable safeguard."], ["Listed Goblin encounters; the difficult Paladin source is not established as repeatable."], "Known sources are encounter-limited; do not count the alternate as renewable.", ["play"]),
-  thundrake: assessment("permanent", "permanent", "essential", "verified", "Capture a Thundrake before its listed regular-mission encounters are exhausted.", ["The gameplay guide says Thundrakes can be missed if not captured before those missions are completed."], ["No later repeatable capture source was documented."], "The capture opportunities are encounter-limited.", ["play", "quest"]),
-  "dragon-force": assessment("permanent", "permanent", "essential", "verified", "Learn Dragon Force from a Thundrake before its listed encounters are exhausted.", ["A Thundrake must use Dragon Force while a Blue Mage can learn it.", "The gameplay guide recommends Control or Charm to make the enemy cast."], ["No later repeatable source was documented."], "Sources are encounter-limited and require the enemy to cast the ability.", ["play"]),
-  tulwar: assessment("conditional", "unverified", "strongly-recommended", "partial", "Steal now; treasure-hunt availability depends on map layout and limited special-item placements.", ["The treasure-hunt path has region requirements; the guide says only five of six special treasure items fit a layout.", "Exact layout guarantees for Tulwar remain unresolved."], ["Conditional treasure hunt; exhaustive map-layout coverage was not established."], "The Thieves' Guild guide flags Tulwar as easy to miss.", ["guild", "play"]),
-  "zeus-mace": assessment("conditional", "unverified", "strongly-recommended", "partial", "Steal now; treasure-hunt availability depends on map layout and limited special-item placements.", ["The treasure-hunt path requires Fields and Mountains; the chosen layout limits special treasure placement.", "Exact layout guarantees remain unresolved."], ["Conditional treasure hunt; exhaustive map-layout coverage was not established."], "The later treasure path is conditional and the item is flagged as easy to miss.", ["guild", "play"]),
-  "silver-coat": assessment("conditional", "unverified", "strongly-recommended", "partial", "Steal now; a later source has not been verified.", ["The Thieves' Guild guide flags Silver Coat among items a player can miss by endgame.", "Shops, mission prizes, and all other steal sources were not independently cross-checked."], ["No later guaranteed or repeatable alternative is established here."], "The source guide warns of risk, so no safe status is assigned without a verified replacement.", ["guild", "steal"]),
-  "steal-weapon-ability": assessment("recommended", "unverified", "strongly-recommended", "partial", "Steal from the listed encounters; the later Type 6 reward is random and repeatability is unresolved.", ["The legacy guide lists fixed Moogle Thief encounters #016, #027, and #076.", "Sword Breaker teaches Steal: Weapon and appears in the Type 6 random mission reward pool; no repeatable Type 6 mission was verified."], ["Other fixed encounters #016, #027, #076; Sword Breaker from Type 6 random rewards (repeatability unverified)."], "Early access adds stealing opportunities; do not count the random reward as a safe renewable path.", ["steal", "prizes", "quest"]),
-  "chill-rod": assessment("recommended", "unverified", "strongly-recommended", "partial", "Take either listed steal; Type 6 reward availability is not counted as safely repeatable.", ["The legacy guide lists Frosty Mage (#045) and Hit Again (#061).", "Chill Rod appears in the Type 6 random reward pool, but no named repeatable source was verified."], ["A later Type 6 random reward is documented; mission-by-mission repeatability remains unresolved."], "The alternative is random and its repeatable availability is not established.", ["guild", "quest", "prizes"]),
-  "iceprism-sword": assessment("conditional", "unverified", "recommended", "partial", "The #109 negotiation and Ice Cream condition affect this reward; alternate recovery is unverified.", ["Snow Fairy (#109) is tied to Ice Cream from Malboro Hunt (#225).", "Recovery after the relevant decision was not established."], ["No alternate source was verified."], "Keep the warning while the decision path is unresolved.", ["quest"]),
-  "r4-anti-law": assessment("conditional", "unverified", "recommended", "partial", "Negotiate successfully in Resistance (#106); recovery after failure is unverified.", ["The legacy guide states failure gives R3 Anti-Law instead."], ["No alternate R4 source was verified."], "Reward depends on a conditional outcome and no safe retry path is documented.", ["quest"]),
-  "free-bervenia-087": assessment("conditional", "unverified", "recommended", "partial", "The report that failed Free Bervenia (#087) may not return remains unverified.", ["The old guide recommends saving before attempting the mission.", "Failure behavior has not been verified across versions and prerequisites."], ["No guaranteed reappearance after failure is established."], "Keep the conservative warning while availability remains uncertain.", ["quest", "play"]),
-  "angel-rings": assessment("conditional", "unverified", "optional", "partial", "Lutia Mop-Up (#072) is one listed source; the repeatable-farming claim is incorrect.", ["The quest listing marks the mission non-repeatable.", "The flee-and-reaccept approach is an exploit/failure loop and is not counted as a normal source."], ["No normal repeatable alternative was verified."], "The old note treated a failure exploit as repeatable farming.", ["quest", "guild"]),
-  bracers: assessment("conditional", "unverified", "optional", "partial", "Steal from the Sniper during Lutia Mop-Up (#072); no later route is established.", ["The Sniper carries Bracers during the one-time mission.", "Do not count the flee-and-reaccept loop as a normal repeatable source."], ["No normal repeatable alternative was verified."], "Keep the single listed opportunity available to players without presenting the flee loop as safe farming.", ["quest", "guild"]),
-  "hades-bows": assessment("conditional", "unverified", "optional", "partial", "Steal Hades Bow from the Sniper during Lutia Mop-Up (#072); no later route is established.", ["The Sniper carries Hades Bow during the one-time mission.", "Do not count the flee-and-reaccept loop as a normal repeatable source."], ["No normal repeatable alternative was verified."], "Keep the single listed opportunity available to players without presenting the flee loop as safe farming.", ["quest", "guild"]),
+const extraDirectSources: Record<string, AcquisitionSource[]> = {
+  "genji-armor": [{
+    missions: [98],
+    target: "Templar (Buckles)",
+    method: "Steal",
+    availability: "One-time listed encounter",
+    note: "Steal Genji Armor from Templar (Buckles) in The Hero Blade (#098).",
+  }],
+  "genji-shield": [{
+    missions: [96],
+    target: "Ninja (Hanzou)",
+    method: "Steal",
+    availability: "One-time listed encounter",
+    note: "Steal Genji Shield from Ninja (Hanzou) in Shadow Clan (#096).",
+  }],
+  "zeus-mace": [{
+    missions: [],
+    locationLabel: "Cleanup Time (#J01)",
+    target: "Sage (Item)",
+    hidden: true,
+    method: "Steal",
+    availability: "One-time postgame Corrupt Judge mission",
+    note: "Hidden steal from the Sage (with Item) during postgame Cleanup Time (#J01).",
+  }],
 };
+
+type Assessment = Partial<Omit<AcquisitionGoal, "id" | "checkedKey" | "item" | "kind" | "sources" | "extraMissionSources" | "recordIds" | "references">> & { references?: (keyof typeof refs)[] };
+const assessment = (
+  group: AcquisitionGroup,
+  missability: Missability,
+  priority: AcquisitionPriority,
+  verification: VerificationStatus,
+  summary: string,
+  details: string[] = [],
+  alternatives: string[] = [],
+  rationale = "",
+  references: (keyof typeof refs)[] = ["quest", "guild"],
+): Assessment => ({ group, missability, priority, verification, summary, details, alternatives, rationale, references });
+
+const assessments: Record<string, Assessment> = {
+  // --- Permanent Missables (Legacy) ---
+  eldena: assessment("permanent", "permanent", "essential", "verified", "Recruit before Caravan Guard (#168) consumes Elda's Cup.", ["Elda's Cup comes from Hungry Ghost (#123).", "Eldena offers to join after Viera-eligible missions while holding Elda's Cup.", "Caravan Guard (#168) consumes the cup if Eldena has not joined."], ["No replacement source exists for Elda's Cup."], "One-time recruitment item consumed by a later mission.", ["quest", "chars", "guild"]),
+  lini: assessment("permanent", "permanent", "essential", "verified", "Never discard The Hero Gaol (#062); no replacement exists.", ["The Hero Gaol is awarded by Oasis Frogs (#062).", "Carry it into any mission that does not consume it (including dispatch missions) to trigger Lini's join offer."], ["No replacement source exists if The Hero Gaol is discarded."], "Mission item has no second source in single-player; discarding it permanently blocks Lini.", ["quest", "chars", "guild"]),
+  cheney: assessment("permanent", "permanent", "essential", "verified", "Never discard Snake Shield (#165); no replacement exists.", ["Snake Shield is awarded by Hundred-Eye (#165).", "Carry it into any mission that does not consume it (including dispatch missions) to trigger Cheney's join offer."], ["No replacement source exists if Snake Shield is discarded."], "Mission item has no second source in single-player; discarding it permanently blocks Cheney.", ["quest", "chars", "guild"]),
+  quin: assessment("permanent", "permanent", "essential", "verified", "Recruit during Missing Prof (#063); sole recruitment chance.", ["The join offer is random; save before #063 and reset if Quin does not offer to join."], ["No later recruitment mission exists."], "Single non-repeatable recruitment opportunity.", ["quest", "chars", "guild"]),
+  ezel: assessment("permanent", "permanent", "essential", "verified", "Complete Reconciliation before Royal Valley (#024), the final story battle.", ["After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation.", "Ezel is the only secret character recruited prior to finishing the story."], ["No postgame recruitment path exists."], "Cutoff is the final story battle.", ["chars", "quest", "guild"]),
+  goblin: assessment("permanent", "permanent", "essential", "verified", "Capture a blue Goblin before its finite missions are exhausted.", ["Capturable in #032, #037, #044, #049, and #055.", "Herb Picking (#001) also has Goblins before Hunter is unlocked."], ["No repeatable single-player Goblin encounter exists after those missions."], "Goblins go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
+  "goblin-punch": assessment("permanent", "permanent", "essential", "verified", "Learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are exhausted.", ["Available in #032, #037, #044, and #049. White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, and Herb Picking (#001) is pre-Blue Mage.", "The Paladin in The Dark Blade (#097) knows it, but that is a one-time No-Flee fight and unreliable."], ["Finite Goblin missions (#032, #037, #044, #049); #097 Paladin is not a dependable safeguard."], "Blue Goblins with Goblin Punch go extinct once #032, #037, #044, and #049 are cleared.", ["guild", "blue", "wiki"]),
+  thundrake: assessment("permanent", "permanent", "essential", "verified", "Capture a Thundrake in one of its 5 capturable missions before they are exhausted.", ["Capturable in #011 Pale Company, #022 To Ambervale, #031 Ruby Red, #066 A Dragon's Aid, and #102 Wyrms Awaken.", "Thundrakes in #034 Magewyrm, #079 Wind Sigil, and #088 The Worldwyrm wear class ribbons and cannot be captured."], ["No repeatable single-player Thundrake encounter exists."], "Thundrakes go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
+  "dragon-force": assessment("permanent", "permanent", "essential", "verified", "Learn Dragon Force before its finite missions (#031, #034, #066, #079, #088, #102) are exhausted.", ["Capturable + teaches Dragon Force: A Dragon's Aid (#066) and Wyrms Awaken (#102).", "Learnable from enemy Human Blue Mage (Thundrake is capture-only): Ruby Red (#031).", "Capturable-only Thundrakes (no Dragon Force): Pale Company (#011) and To Ambervale (#022).", "Learnable-only Thundrakes (class ribbon blocks capture): Magewyrm (#034), Wind Sigil (#079), The Worldwyrm (#088)."], ["Finite Dragon Force missions only."], "Dragon Force teachers disappear once their finite missions are cleared.", ["guild", "blue", "wiki"]),
+  "iceprism-sword": assessment("permanent", "permanent", "essential", "verified", "Negotiate in Snow Fairy (#109) with Cyril Ice from repeatable Malboro Hunt (#225) to receive Iceprism.", ["Iceprism is a Greatsword (ATK 45, Ice element, nulls Fire & Silence).", "Requires trading Cyril Ice (NOT 'Ice Cream'), obtained from repeatable dispatch #225 Malboro Hunt."], ["No other single-player source exists."], "Single-player exclusive to the #109 Snow Fairy negotiation.", ["quest", "guild", "wiki"]),
+
+  // --- Conditional / Caution (Legacy + Upgraded Finite Map-Layout Steals) ---
+  pallanza: assessment("conditional", "recoverable", "recommended", "verified", "Carry Wyrmstone (from #031 Ruby Red) into any mission that does not consume it.", ["A Dragon's Aid (#066) marks Wyrmstone UNUSED, so #066 does not consume it.", "Fast dispatch missions are the quickest way to trigger Pallanza's join offer; just do not discard Wyrmstone."], ["Carry Wyrmstone into any non-consuming mission until Pallanza offers to join."], "Corrects the old warning that #066 consumes Wyrmstone; still retain Wyrmstone until recruited.", ["quest", "chars", "guild"]),
+  ritz: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Mortal Snow (requires #107 Old Friends); re-recruitable via Ritz's Offer in Kingmoon.", ["Keep at least one open clan slot (< 24 members) when finishing Mortal Snow.", "No verified link exists between Ritz's recruitment and Reconciliation."], ["Re-recruitable in Kingmoon via Ritz's Offer (re-joining also gives fresh copies of her gear)."], "Recoverable postgame recruit; main failure mode is a full 24-member clan.", ["chars", "quest", "guild"]),
+  babus: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Left Behind -> enter a town -> immediately accept With Babus before wandering.", ["Avoid finishing Left Behind and A Maiden's Cry simultaneously, and keep an open clan slot.", "If With Babus disappears from the pub, it reappears every Madmoon (Nu Mou month)."], ["With Babus recurs in Madmoon; once recruited, Babus is re-recruitable via Doned Here!."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
+  shara: assessment("conditional", "recoverable", "recommended", "verified", "Postgame A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.", ["Avoid finishing A Maiden's Cry simultaneously with Left Behind.", "Fixes old copy-pasted Babus/Reconciliation warning text."], ["Recurring Huntmoon mission A Maiden's Cry also re-recruits Shara if missed or dismissed."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
+  cid: assessment("conditional", "conditional", "recommended", "verified", "Complete all 300 numbered missions, visit Bervenia Palace, and finish Cleanup Time (#J01).", ["All 300 numbered missions are solo-completable without linking.", "Avoid discarding required mission items needed to unlock numbered quests."], ["Once recruited, Cid is re-recruitable via Cid's Mission."], "Depends on finishing all 300 numbered missions.", ["quest", "chars", "guild"]),
+  "r4-anti-law": assessment("conditional", "conditional", "recommended", "verified", "Trade a Phoenix Down during Resistance (#106) negotiation to receive R4 Antilaw.", ["Winning Resistance (#106) by combat yields R3 Antilaw instead.", "R4 Antilaw is a consumable card (not unique permanent equipment)."], ["One-time negotiation reward in #106; higher-rank Antilaw cards exist in later missions and Ezel's shop."], "Depends on choosing negotiation over combat in #106.", ["quest", "wiki"]),
+  "free-bervenia-087": assessment("conditional", "conditional", "recommended", "verified", "Save before attempting Free Bervenia! (#087).", ["Some players report that failing #087 prevents it from reappearing, though not reproduced on every copy.", "Keeping a save before attempting guarantees safe completion toward 300 missions."], ["Backup save before #087 eliminates failure risk."], "Conservative save-before-attempting warning for a late-game turf mission.", ["quest", "guild"]),
+  tulwar: assessment("conditional", "conditional", "strongly-recommended", "verified", "Steal hidden Tulwar in Jagd Hunt (#012); other routes are map-layout or Catch dependent.", ["World Map Treasure Hunt requires 2 Towns + 2 Fields (+TTPP), which conflicts with Zeus Mace/Gastra Bow on some layouts.", "Catch requires a Lv. 40–44 Ninja/Juggler throwing it."], ["2 Towns + 2 Fields Treasure Hunt (+TTPP) or Catch (Lv. 40–44 Ninja/Juggler)."], "Map-layout conflict makes the #012 steal strongly recommended.", ["guild", "mech", "steal"]),
+  "zeus-mace": assessment("conditional", "conditional", "strongly-recommended", "verified", "Steal hidden Zeus Mace in Golden Clock (#014) or postgame Cleanup Time (#J01, Sage with Item).", ["Two hidden steal chances: Alchemist in #014 Golden Clock and Sage (with Item) in postgame #J01 Cleanup Time.", "World Map Treasure Hunt requires 2 Fields + 2 Mountains (+PPMM), which can conflict with Tulwar/Gastra Bow."], ["Postgame Cleanup Time (#J01) Sage hidden steal, or 2 Fields + 2 Mountains Treasure Hunt (+PPMM)."], "Finite steals plus layout-dependent Treasure Hunt.", ["guild", "mech", "steal"]),
+  "silver-coat": assessment("conditional", "conditional", "strongly-recommended", "verified", "Steal from Summoner in Over the Hill (#023); sole backup is 4 Woods Treasure Hunt.", ["No random reward pool and no other combat steals.", "If missed in #023 without a 4-Woods (+FFFF) map spot, Silver Coat is permanently missed in single-player."], ["4 Woods World Map Treasure Hunt (+FFFF)."], "Only two single-player sources: #023 steal or 4-Woods Treasure Hunt.", ["guild", "steal", "wiki"]),
+  "materia-blade": assessment("conditional", "permanent", "strongly-recommended", "verified", "Hidden steal from Mog Knight in Present Day (#020) Battle 1; only backups are Treasure Hunt or Catch.", ["Teaches Ultima Sword (Gladiator) and Ultima Charge (Mog Knight).", "If missed in #020 Battle 1 without a 2 Towns + 2 Woods (+TTFF) layout or Catch window, permanently missed in single-player."], ["2 Towns + 2 Woods Treasure Hunt (+TTFF) or Catch (Lv. 40–44 Ninja/Juggler)."], "Permanent loss is possible; the availability of a backup depends on layout and enemy levels.", ["guild", "mech", "wiki"]),
+  "genji-armor": assessment("conditional", "conditional", "strongly-recommended", "verified", "Finite steals (#015, #066, #098, #J07) or 2 Woods + 2 Caves Treasure Hunt; no random reward pool.", ["Stealable in Scouring Time (#015), A Dragon's Aid (#066), The Hero Blade (#098), and postgame Favoritism (#J07)."], ["The Hero Blade (#098), postgame Favoritism (#J07), or 2 Woods + 2 Caves Treasure Hunt (+FFCC)."], "Finite non-repeatable steals and layout-dependent Treasure Hunt.", ["guild", "steal", "wiki"]),
+  "genji-shield": assessment("conditional", "conditional", "strongly-recommended", "verified", "Finite steals (#082, #066, #060, #096, #J07) or 2 Towns + 2 Caves Treasure Hunt; no random reward pool.", ["Stealable in Free Muscadet! (#082), A Dragon's Aid (#066), Showdown! (#060), Shadow Clan (#096), and postgame Favoritism (#J07)."], ["Shadow Clan (#096), postgame Favoritism (#J07), or 2 Towns + 2 Caves Treasure Hunt (+TTCC)."], "Finite non-repeatable steals and layout-dependent Treasure Hunt.", ["guild", "steal", "wiki"]),
+
+  // --- Optional / Infinitely Shop-Buyable or Repeating Recruits ---
+  littlevilli: assessment("optional", "recoverable", "optional", "verified", "Clan League (#043) repeats every 20 days; retry the random join offer anytime.", ["In-game name is also seen spelled Littlevili.", "Saving before #043 only saves time; it is not permanently missable."], ["Replay Clan League (#043) until Littlevilli offers to join."], "Infinitely repeatable mission.", ["quest", "chars", "guild"]),
+  bracers: assessment("optional", "recoverable", "optional", "verified", "Infinitely buyable in Sprohm Shop (20+ turfs) and common in recurring battles.", ["Lutia Mop-Up (#072) is a one-time early steal, not the sole source.", "Sprohm Shop stocks Bracers infinitely at 20+ turfs (Shop Upgrade 5+), plus recurring #040/#042/#043/#057 and Cid's starting gear."], ["Sprohm Shop (20+ turfs), recurring #040/#042/#043/#057 steals, and Cid's starting gear."], "Shop-buyable and widely available in recurring missions.", ["shop", "guild", "quest"]),
+
+  // --- Recommended Steals (All Verified Recoverable) ---
+  "adaman-blade": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #016; guaranteed fixed reward from #285.", ["Also obtainable via Lv. 50 Catch from a throwing Ninja/Juggler."], ["Guaranteed fixed mission reward from #285; Lv. 50 Catch."], "Recoverable via guaranteed fixed mission reward.", ["guild", "quest", "prizes"]),
+  "aegis-shield": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #010/#060/#104; also Babus's starting gear and repeatable Type 7 rewards.", ["Repeatable Type 7 missions: Clan League (#043), Gulug Ghost (#116), Mirage Tower (#118).", "Also Babus's starting gear (re-recruitable via Doned Here!) and recurring #043D/#057."], ["Babus's starting gear (re-recruitable), repeatable Type 7 (#043, #116, #118), recurring #057/#043D, #090, #J01, #J09."], "Multiple verified renewable sources.", ["guild", "prizes", "quest"]),
+  "angel-rings": assessment("recommended", "recoverable", "strongly-recommended", "verified", "Steal early in one-time Lutia Mop-Up (#072); guaranteed at Craft Lv. 20 and stealable in #J04.", ["Lutia Mop-Up (#072) is one-time (flee/reaccept exploit excluded).", "Guaranteed Clan Skill prize at Craft Lv. 20 plus postgame Immunity Pass (#J04) steal."], ["Guaranteed Craft Lv. 20 reward and postgame Immunity Pass (#J04) steal."], "Verified recoverable via Craft Lv. 20 and #J04 while remaining a top early steal.", ["guild", "mech", "quest"]),
+  "arch-sword": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #017; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also appears in #006, #081, and roaming clans."], ["Repeatable Type 6 rewards (#057, #117, #119, #236) and roaming clans."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
+  "bangaa-helm": assessment("recommended", "recoverable", "recommended", "verified", "Short Llednar steals in #018 and #020 Battle 2; guaranteed fixed reward of Sorry, Friend (#094).", ["#018 Quiet Sands is a 6-unit battle ending after ~2 rounds when Cid Red-Cards Llednar.", "#020 Present Day Battle 2 is Marche solo against invulnerable Llednar."], ["Guaranteed fixed reward of Sorry, Friend (#094) and postgame Favoritism (#J07) steal."], "Verified guaranteed fixed mission reward.", ["guild", "quest", "prizes"]),
+  "bone-plate": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #019 and #021; repeatable Type 7 rewards (#043, #116, #118).", ["Also stealable in recurring Clan League (#043C), #091, #099, #J03, and #J09."], ["Repeatable Type 7 rewards (#043, #116, #118) and recurring Clan League (#043C)."], "Verified in repeatable Type 7 pool and recurring battles.", ["guild", "prizes", "quest"]),
+  "brint-set": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #019 and #023; Ritz's starting gear (infinitely re-recruitable).", ["Dismissing and re-recruiting Ritz via Ritz's Offer yields fresh copies."], ["Ritz's starting gear (re-recruitable via Ritz's Offer)."], "Infinitely recoverable via Ritz.", ["guild", "chars"]),
+  cachusha: assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #082 and #053; guaranteed Craft Lv. 30 prize.", ["Also stealable in #104 and postgame No Answers (#J08)."], ["Guaranteed Craft Lv. 30 reward, #104, and postgame No Answers (#J08)."], "Guaranteed Clan Skill prize.", ["guild", "mech", "quest"]),
+  "cactus-stick": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #010; guaranteed Magic Lv. 40 prize.", ["Also via 2 Woods + 2 Fields Treasure Hunt (+FFPP) or Lv. 50 Catch."], ["Guaranteed Magic Lv. 40 reward, 2 Woods + 2 Fields Treasure Hunt, or Lv. 50 Catch."], "Guaranteed Clan Skill prize.", ["guild", "mech", "steal"]),
+  "calling-gun": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #053; guaranteed fixed reward from #284.", ["Very Rare early steal on the Gunner in Flesh & Bones (#053)."], ["Guaranteed fixed mission reward from #284."], "Guaranteed fixed mission reward.", ["guild", "quest", "prizes"]),
+  "cheer-staff": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #017 and #019; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also stealable in recurring Clan League (#043B/C) and Clan Law (#090)."], ["Repeatable Type 6 rewards (#057, #117, #119, #236) and recurring Clan League (#043)."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
+  "chill-rod": assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early steals in #045 (hidden) and #061; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Stealing in #045 or #061 avoids random-pool grinding."], ["Repeatable Type 6 mission rewards (#057 Prison Break, #117 Water City, #119 A Barren Land, #236 One More Tail)."], "Verified repeatable Type 6 pool; early steal remains strongly recommended.", ["guild", "prizes", "quest"]),
+  cinqueda: assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early hidden steal in #009; guaranteed at Negotiation Lv. 30.", ["Canonical in-game name is Cinquedea (teaches Steal: Ability).", "Also via 2 Woods + 2 Sands Treasure Hunt (+FFDD) or Catch (Lv. 35–39)."], ["Guaranteed Negotiation Lv. 30 prize, 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39)."], "Guaranteed Clan Skill prize; early steal gives Steal: Ability much sooner.", ["guild", "mech", "wiki"]),
+  "dark-gear": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #012 and #082; recurring Clan League (#043D) and roaming clans.", ["Also stealable in #059, #096, #J03, and #J06."], ["Recurring Clan League (#043D), roaming clans, #059, #096, #J03, #J06."], "Verified renewable via recurring battles and roaming clans.", ["guild", "quest"]),
+  "femme-fatale": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal from Ritz in #023; Ritz's starting gear (re-recruitable).", ["Dismissing and re-recruiting Ritz via Ritz's Offer yields fresh copies."], ["Ritz's starting gear (re-recruitable via Ritz's Offer)."], "Infinitely recoverable via Ritz.", ["guild", "chars"]),
+  "full-life-ability": assessment("recommended", "recoverable", "recommended", "verified", "Early steal from White Mage in #019; learnable from Nirvana Staff (repeatable Type 7).", ["Nirvana Staff teaches Full-Life and appears in repeatable Type 7 mission rewards (#043, #116, #118)."], ["Learn from Nirvana Staff (repeatable Type 7: #043, #116, #118)."], "Verified renewable via Nirvana Staff.", ["guild", "prizes", "mech"]),
+  "galmia-set": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal from Shara in #023; Shara's starting gear (re-recruitable).", ["Dismissing and re-recruiting Shara via A Maiden's Cry yields fresh copies."], ["Shara's starting gear (re-recruitable via A Maiden's Cry)."], "Infinitely recoverable via Shara.", ["guild", "chars"]),
+  "genji-armlets": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #012, #082, #104, #019; recurring Clan League (#043A/D) and late steals.", ["Also stealable in #096, #098, #099, #J03, and #J06."], ["Recurring Clan League (#043A/D), #096, #098, #099, #J03, #J06."], "Verified renewable via recurring Clan League.", ["guild", "quest"]),
+  "gupti-aga": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #013; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also stealable in recurring Clan League (#043C) and roaming clans."], ["Repeatable Type 6 rewards (#057, #117, #119, #236), recurring #043C, and roaming clans."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
+  "hades-bows": assessment("recommended", "recoverable", "recommended", "verified", "Early steal in one-time Lutia Mop-Up (#072); repeatable Type 5 rewards (#203, #239).", ["Also available in #029, roaming clans, and postgame Kissing Rule (#J03)."], ["Repeatable Type 5 rewards (#203 Dig Dig Dig, #239 For a Flower), #029, #J03, and roaming clans."], "Verified in repeatable Type 5 pool.", ["guild", "prizes", "quest"]),
+  "life-crosier": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #020; repeatable Type 5 rewards (#203, #239) and recurring #103.", ["Also stealable in recurring Mythril Rush (#103) and postgame Cleanup Time (#J01)."], ["Repeatable Type 5 rewards (#203, #239), recurring Mythril Rush (#103), and #J01."], "Verified renewable via Type 5 pool and #103.", ["guild", "prizes", "quest"]),
+  longbarrel: assessment("recommended", "recoverable", "recommended", "verified", "Early steal in #061; guaranteed Appraise Lv. 25 prize and repeatable Type 6 rewards.", ["Repeatable Type 6 missions: #057, #117, #119, #236."], ["Guaranteed Appraise Lv. 25 prize and repeatable Type 6 rewards (#057, #117, #119, #236)."], "Guaranteed Clan Skill prize plus repeatable Type 6 pool.", ["guild", "mech", "prizes"]),
+  "lordly-robe": assessment("recommended", "recoverable", "recommended", "verified", "Solo Babus steal in #015; repeatable Type 7 rewards (#043, #116, #118).", ["Also stealable in postgame No Jumping (#J09)."], ["Repeatable Type 7 rewards (#043, #116, #118) and postgame No Jumping (#J09)."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  "lotus-mace": assessment("recommended", "recoverable", "recommended", "verified", "Early steals from Babus in #010 and #015; Babus's starting gear and repeatable Type 6 rewards.", ["Babus joins equipped with Lotus Mace and is re-recruitable via Doned Here!."], ["Babus's starting gear (re-recruitable), repeatable Type 6 (#057, #117, #119, #236), #090, #J04."], "Multiple verified renewable sources.", ["guild", "chars", "prizes"]),
+  madu: assessment("recommended", "recoverable", "recommended", "verified", "Multiple steals (#071, #019, #023); guaranteed Negotiation Lv. 40 prize.", ["Teaches Red Mage Doublecast.", "Also via 2 Woods + 2 Bogs Treasure Hunt (+FFSS) or Catch (Lv. 35–39)."], ["Guaranteed Negotiation Lv. 40 prize, 2 Woods + 2 Bogs Treasure Hunt, or Catch (Lv. 35–39)."], "Guaranteed Clan Skill prize plus multiple steals.", ["guild", "mech", "steal"]),
+  mandragora: assessment("recommended", "recoverable", "recommended", "verified", "Early steal in #010; repeatable Type 4 rewards (#120, #202, #226, #231).", ["Also stealable in recurring Clan League (#043B)."], ["Repeatable Type 4 rewards (#120, #202, #226, #231) and recurring Clan League (#043B)."], "Verified in repeatable Type 4 pool.", ["guild", "prizes", "quest"]),
+  masamune: assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #082 and #019; buyable infinitely in Muscadet Shop (24+ turfs).", ["Also in repeatable Type 7 rewards (#043, #116, #118) and postgame No Answers (#J08)."], ["Muscadet Shop (24+ turfs, Shop Upgrade 9+), repeatable Type 7 (#043, #116, #118), and #J08."], "Infinitely shop-buyable late game.", ["shop", "guild", "prizes"]),
+  "master-bow": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #082 and #105; repeatable Type 7 rewards (#043, #116, #118).", ["Also available from high-level roaming clans."], ["Repeatable Type 7 rewards (#043, #116, #118) and roaming clans."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  "max-s-oathbow": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #023; recurring Clan League (#043C) and #J09.", ["Stealable from Brown Rabbits in recurring Clan League (#043C)."], ["Recurring Clan League (#043C) and postgame No Jumping (#J09)."], "Verified renewable via recurring Clan League.", ["guild", "quest"]),
+  maximillian: assessment("recommended", "recoverable", "recommended", "verified", "Short Llednar steals in #018 and #020 Battle 2; repeatable Type 7 rewards (#043, #116, #118).", ["#018 Quiet Sands ends after ~2 rounds when Cid Red-Cards Llednar; #020 Battle 2 is Marche solo."], ["Repeatable Type 7 rewards (#043, #116, #118) and late-game steals."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  "mirage-vest": assessment("recommended", "recoverable", "recommended", "verified", "Early steals (#010, #012, #019, #021); Babus's starting gear and repeatable Type 6 rewards.", ["Also stealable in recurring Clan League (#043C) and Mythril Rush (#103)."], ["Babus's starting gear (re-recruitable), repeatable Type 6 (#057, #117, #119, #236), recurring #043C/#103."], "Multiple verified renewable sources.", ["guild", "chars", "prizes"]),
+  "mirror-mail": assessment("recommended", "recoverable", "recommended", "verified", "Mid-game steal in #017; repeatable Type 5 rewards (#203, #239).", ["Also stealable in postgame #J04 and #J10."], ["Repeatable Type 5 rewards (#203, #239) and postgame #J04/#J10."], "Verified in repeatable Type 5 pool.", ["guild", "prizes", "quest"]),
+  "nike-bow": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #019; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also stealable in Shadow Clan (#096), postgame #J03, and roaming clans."], ["Repeatable Type 6 rewards (#057, #117, #119, #236), #096, #J03, and roaming clans."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
+  "nirvana-staff": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #023; repeatable Type 7 rewards (#043, #116, #118).", ["Also available via 2 Caves + 2 Jagds Treasure Hunt (+CCJJ)."], ["Repeatable Type 7 rewards (#043, #116, #118) and 2 Caves + 2 Jagds Treasure Hunt."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  orichalcum: assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #021; repeatable Type 7 rewards (#043, #116, #118).", ["Also stealable in Moogle Bride (#089) and roaming clans."], ["Repeatable Type 7 rewards (#043, #116, #118), #089, and roaming clans."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  outsider: assessment("recommended", "recoverable", "recommended", "verified", "Mid-game steal in #053; repeatable Type 7 rewards (#043, #116, #118) and recurring #043D.", ["Teaches Stopshot."], ["Repeatable Type 7 rewards (#043, #116, #118) and recurring Clan League (#043D)."], "Verified in repeatable Type 7 pool and recurring battles.", ["guild", "prizes", "quest"]),
+  petalchaser: assessment("recommended", "recoverable", "recommended", "verified", "Early steal in #012; repeatable Type 5 rewards (#203, #239).", ["Also stealable in Hit Again! (#061), #029, and roaming clans."], ["Repeatable Type 5 rewards (#203, #239), #061, #029, and roaming clans."], "Verified in repeatable Type 5 pool.", ["guild", "prizes", "quest"]),
+  ribbon: assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early steals in #019 and #023; Ritz & Shara starting gear (both re-recruitable).", ["Grants full status immunity to Viera.", "Also available via 4 Towns Treasure Hunt (+TTTT) and postgame No Jumping (#J09)."], ["Ritz & Shara's starting gear (infinitely re-recruitable), 4 Towns Treasure Hunt, and #J09."], "Infinitely recoverable via Ritz/Shara while hugely valuable early.", ["guild", "chars", "wiki"]),
+  "save-the-queen": assessment("recommended", "recoverable", "recommended", "verified", "Steals in #018, #060, #020 Battle 2; repeatable Type 5 rewards and recurring Prison Break (#057).", ["Also stealable in postgame Favoritism (#J07)."], ["Repeatable Type 5 rewards (#203, #239), recurring Prison Break (#057), and #J07."], "Verified renewable via Type 5 pool and recurring #057.", ["guild", "prizes", "quest"]),
+  "scorpion-tail": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steals in #020 and #021; repeatable Type 7 rewards (#043, #116, #118).", ["Also obtainable via Catch (Lv. 40–44 Ninja/Juggler)."], ["Repeatable Type 7 rewards (#043, #116, #118) and Catch (Lv. 40–44)."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  "seventh-heaven": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal from Shara in #023; buyable infinitely in Baguba Port Shop (28+ turfs).", ["Also Shara's starting gear (re-recruitable via A Maiden's Cry) and stealable in #J08."], ["Baguba Port Shop (28+ turfs, Shop Upgrade 12+), Shara's starting gear (re-recruitable), and #J08."], "Infinitely shop-buyable late game and on Shara.", ["shop", "guild", "chars"]),
+  "spring-staff": assessment("recommended", "recoverable", "recommended", "verified", "Mid-game steal in #017; repeatable Type 5 rewards (#203, #239) and Magic Lv. 10 prize.", ["Also stealable in Clan Law (#090)."], ["Repeatable Type 5 rewards (#203, #239), guaranteed Magic Lv. 10 prize, and #090."], "Verified via Type 5 pool and Magic Lv. 10.", ["guild", "prizes", "mech"]),
+  "steal-weapon-ability": assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early steals in #027, #076 (Mog Knight), and #016; learnable from Sword Breaker (repeatable Type 6).", ["In Fire Sigil (#076), the enemy carrying Steal: Weapon as secondary A-ability is a Mog Knight (not a Thief).", "Sword Breaker teaches Steal: Weapon and drops from repeatable Type 6 missions (#057, #117, #119, #236)."], ["Sword Breaker from repeatable Type 6 rewards (#057, #117, #119, #236), plus steals in #059 and Reconciliation."], "Verified renewable via Sword Breaker; stealing early unlocks gear theft immediately.", ["guild", "steal", "prizes"]),
+  "stopshot-ability": assessment("recommended", "recoverable", "recommended", "verified", "Early steal in #010; learnable from Outsider (repeatable Type 7 and recurring #043D).", ["Also directly stealable in #043D, #059, #078, and #079."], ["Learn from Outsider (repeatable Type 7: #043, #116, #118) or steal in recurring #043D."], "Verified renewable via Outsider and recurring #043D.", ["guild", "prizes", "steal"]),
+  "sword-breaker": assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early steal in Wanted! (#026, Gabbana Brothers); repeatable Type 6 rewards (#057, #117, #119, #236).", ["Teaches Steal: Weapon.", "Also obtainable via Catch (Lv. 30–34 Ninja/Juggler)."], ["Repeatable Type 6 rewards (#057, #117, #119, #236) and Catch (Lv. 30–34)."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
+  "venus-blade": assessment("recommended", "recoverable", "recommended", "verified", "Mid-game steal in #017; repeatable Type 7 rewards (#043, #116, #118).", ["Also stealable in #020, #089, Reconciliation, #J03, and #J09."], ["Repeatable Type 7 rewards (#043, #116, #118) and late-game steals (#020, #089, #J03, #J09)."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
+  vigilante: assessment("recommended", "recoverable", "recommended", "verified", "Early steal in #013; repeatable Type 5 rewards (#203, #239).", ["Also stealable in Showdown! (#060), The Dark Blade (#097), and roaming clans."], ["Repeatable Type 5 rewards (#203, #239), #060, #097, and roaming clans."], "Verified in repeatable Type 5 pool.", ["guild", "prizes", "quest"]),
+};
+
+export const acquisitionProgressKey = (goal: Pick<AcquisitionGoal, "id" | "item" | "kind">) =>
+  goal.kind === "blue-magic" ? `blue:${goal.item}` : goal.kind === "capture" ? `cap:${goal.item}` : `acquired:${goal.id}`;
+
+const computeCheckedKey = (goal: Pick<AcquisitionGoal, "id" | "item" | "kind">) =>
+  acquisitionProgressKey(goal).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+const STANDALONE_GOALS: AcquisitionGoal[] = ([
+  {
+    id: "lv3-def-less",
+    item: "LV3 Def-Less",
+    kind: "blue-magic",
+    group: "permanent",
+    missability: "permanent",
+    priority: "essential",
+    verification: "verified",
+    sources: [
+      {
+        missions: [4, 12, 48, 107],
+        locationLabel: "Antlion / Jawbreaker encounters (while Human Lv. <= 48)",
+        target: "Antlion or Jawbreaker",
+        method: "Learn Blue Magic",
+        availability: "Ongoing while Human unit is at or below Lv. 48 (multiple of 3)",
+        note: "Permanently missable on any Human who levels past Lv. 48 (level cap is 50). Learn from Antlion or Jawbreaker (roaming Antlions clan, #004, #012, #048, #107) while your Human's level is a multiple of 3.",
+      },
+    ],
+    extraMissionSources: [],
+    recordIds: [],
+    summary: "Permanently missable per Human after Lv. 48; learn from Antlion or Jawbreaker at a level multiple of 3.",
+    details: [
+      "Level cap is 50, so Lv. 48 is the last multiple of 3 where LV3 Def-Less can connect.",
+      "Antlions and Jawbreakers appear infinitely in the roaming Antlions clan and in #004, #012, #048, and #107; use Beastmaster Control (Bug) with Learning equipped.",
+    ],
+    alternatives: ["No way to lower a Human's level once past Lv. 48."],
+    rationale: "Hard level-cap cutoff (Lv. 48) makes LV3 Def-Less permanently missable per unit.",
+    references: [refs.mech, refs.blue, refs.wiki],
+  },
+  {
+    id: "galmia-shoes",
+    item: "Galmia Shoes",
+    kind: "reward",
+    group: "permanent",
+    missability: "permanent",
+    priority: "essential",
+    verification: "verified",
+    placements: ["Gotor Sands"],
+    sources: [
+      {
+        missions: [],
+        placements: ["Gotor Sands"],
+        locationLabel: "World Map Treasure Hunt (3 Sands)",
+        target: "3 Sands around one spot (Gotor Sands #2 in Perfect Ivalice)",
+        method: "World Map Treasure Hunt",
+        availability: "Map-layout exclusive (sole single-player source)",
+        note: "Single-player ONLY via World Map Treasure Hunt by placing 3 Sands around a spot (Gotor Sands #2 in Perfect Ivalice).",
+      },
+    ],
+    extraMissionSources: [],
+    recordIds: [],
+    summary: "Single-player ONLY via World Map Treasure Hunt (3 Sands around one spot — Gotor Sands #2 in Perfect Ivalice).",
+    details: [
+      "Cannot be bought, stolen, caught, or won from random mission rewards in single-player.",
+      "Does not conflict with Tulwar, Zeus Mace, or Gastra Bow in Perfect Ivalice.",
+    ],
+    alternatives: ["No alternative single-player source exists."],
+    rationale: "Sole single-player acquisition method is the 3-Sands World Map Treasure Hunt.",
+    references: [refs.guild, refs.mech, refs.wiki],
+  },
+  {
+    id: "gastra-bow",
+    item: "Gastra Bow",
+    kind: "reward",
+    group: "conditional",
+    missability: "conditional",
+    priority: "strongly-recommended",
+    verification: "verified",
+    placements: ["Ozmonfield"],
+    sources: [
+      {
+        missions: [],
+        placements: ["Ozmonfield"],
+        locationLabel: "World Map Treasure Hunt (3 Fields) / Lv. 50 Catch",
+        target: "3 Fields around one spot (Ozmonfield #23 in Perfect Ivalice) or Lv. 50 Ninja/Juggler",
+        method: "World Map Treasure Hunt / Catch",
+        availability: "Map-layout dependent or Lv. 50 Catch",
+        note: "World Map Treasure Hunt with 3 Fields (Ozmonfield #23 in Perfect Ivalice) or Lv. 50 Catch from a throwing Ninja/Juggler.",
+      },
+    ],
+    extraMissionSources: [],
+    recordIds: [],
+    summary: "World Map Treasure Hunt (3 Fields — Ozmonfield #23 in Perfect Ivalice) or Lv. 50 Catch.",
+    details: [
+      "Conflicts with Tulwar and Zeus Mace on some map layouts — cannot obtain all three solely from Treasure Hunts on one map.",
+      "Can also be caught at Lv. 50 from a Ninja (Throw) or Juggler (Hurl) using the Catch reaction ability.",
+    ],
+    alternatives: ["Lv. 50 Catch (Ninja/Juggler) if your map layout lacks a 3-Fields spot."],
+    rationale: "Map-layout Treasure Hunt item whose only single-player backup is Lv. 50 Catch.",
+    references: [refs.guild, refs.mech, refs.wiki],
+  },
+  {
+    id: "mindu-gem",
+    item: "Mindu Gem",
+    kind: "reward",
+    group: "conditional",
+    missability: "conditional",
+    priority: "strongly-recommended",
+    verification: "verified",
+    placements: ["Delia Dunes"],
+    sources: [
+      {
+        missions: [],
+        placements: ["Delia Dunes"],
+        locationLabel: "World Map Treasure Hunt (4 Sands / 2 Bogs + 2 Caves) or No Literacy (#J06)",
+        target: "Delia Dunes #6 in Perfect Ivalice, or postgame No Literacy (#J06)",
+        method: "World Map Treasure Hunt / Postgame steal",
+        availability: "Map-layout dependent or one-time postgame Corrupt Judge mission",
+        note: "World Map Treasure Hunt (4 Sands at Delia Dunes #6 in Perfect Ivalice, or 2 Bogs + 2 Caves) or steal in postgame No Literacy (#J06).",
+      },
+    ],
+    extraMissionSources: [],
+    recordIds: [],
+    summary: "World Map Treasure Hunt (4 Sands — Delia Dunes #6 in Perfect Ivalice, or 2 Bogs + 2 Caves) or postgame #J06 No Literacy.",
+    details: [
+      "No random mission reward pool and no shop stock.",
+      "Postgame Corrupt Judge mission No Literacy (#J06) provides one stealable copy if skipped on the map.",
+    ],
+    alternatives: ["Postgame Corrupt Judge mission No Literacy (#J06), 4 Sands (+DDDD), or 2 Bogs + 2 Caves (+SSCC) Treasure Hunt."],
+    rationale: "Limited to map-layout Treasure Hunt or a single one-time postgame mission.",
+    references: [refs.guild, refs.mech, refs.wiki],
+  },
+  {
+    id: "genji-helm",
+    item: "Genji Helm",
+    kind: "steal",
+    group: "conditional",
+    missability: "conditional",
+    priority: "strongly-recommended",
+    verification: "verified",
+    sources: [
+      {
+        missions: [98],
+        target: "Templar (Buckles)",
+        method: "Steal",
+        availability: "One-time listed encounter",
+        note: "Steal from Templar Buckles in The Hero Blade (#098).",
+      },
+      {
+        missions: [],
+        locationLabel: "Favoritism (#J07)",
+        target: "Judge",
+        method: "Steal",
+        availability: "One-time postgame Corrupt Judge mission",
+        note: "Steal from the Judge in postgame Favoritism (#J07).",
+      },
+    ],
+    extraMissionSources: [],
+    recordIds: [],
+    summary: "Finite steal in The Hero Blade (#098) and postgame Favoritism (#J07), or 2 Fields + 2 Caves Treasure Hunt.",
+    details: [
+      "No random reward pool and never sold in town shops.",
+      "Permanently missed in single-player if skipped in #098 and #J07 without a 2 Fields + 2 Caves (+PPCC) Treasure Hunt spot.",
+    ],
+    alternatives: ["Postgame Favoritism (#J07) steal or 2 Fields + 2 Caves Treasure Hunt (+PPCC)."],
+    rationale: "Only two finite steals plus a layout-dependent Treasure Hunt.",
+    references: [refs.guild, refs.steal, refs.wiki],
+  },
+  {
+    id: "rubber-suit",
+    item: "Rubber Suit",
+    kind: "steal",
+    group: "conditional",
+    missability: "conditional",
+    priority: "strongly-recommended",
+    verification: "verified",
+    sources: [
+      {
+        missions: [13],
+        target: "Red Mage",
+        method: "Steal",
+        availability: "One-time listed encounter",
+        note: "Steal from the Red Mage in The Bounty (#013).",
+      },
+      {
+        missions: [19],
+        target: "Elementalist",
+        method: "Steal",
+        availability: "One-time listed encounter",
+        note: "Steal from the Elementalist in Materite Now! (#019).",
+      },
+      {
+        missions: [23],
+        target: "Assassin",
+        method: "Steal",
+        availability: "One-time listed encounter",
+        note: "Steal from the Assassin in Over the Hill (#023).",
+      },
+      {
+        missions: [],
+        locationLabel: "Kissing Rule (#J03)",
+        target: "Sniper",
+        method: "Steal",
+        availability: "One-time postgame Corrupt Judge mission",
+        note: "Steal from the Sniper in postgame Kissing Rule (#J03).",
+      },
+    ],
+    extraMissionSources: [],
+    recordIds: [],
+    summary: "Finite steals in #013, #019, #023, and postgame #J03, or 3 Towns Treasure Hunt (Cadoan #24 in Perfect Ivalice).",
+    details: [
+      "Viera-only clothing that nullifies Thunder damage; no random reward pool and not sold in town shops.",
+      "Permanently missed in single-player if all four steals are skipped without a 3-Towns (+TTT) Treasure Hunt spot.",
+    ],
+    alternatives: ["Postgame Kissing Rule (#J03) steal or 3 Towns Treasure Hunt (+TTT, Cadoan #24 in Perfect Ivalice)."],
+    rationale: "Finite non-repeatable steals plus a layout-dependent Treasure Hunt.",
+    references: [refs.guild, refs.steal, refs.wiki],
+  },
+] as Omit<AcquisitionGoal, "checkedKey">[]).map((goal) => ({
+  ...goal,
+  checkedKey: computeCheckedKey(goal),
+}));
 
 const kindFor = (record: GlobalMissable): AcquisitionGoal["kind"] => {
   if (record.id === 69) return "steal";
@@ -842,28 +1374,48 @@ const kindFor = (record: GlobalMissable): AcquisitionGoal["kind"] => {
   if (record.type === "Monster Bank") return "capture";
   if (record.type === "Blue Magic") return "blue-magic";
   if (record.type === "Important Steals") return "steal";
-  if (/Anti-Law|Free Bervenia/i.test(record.missable.join(" "))) return "mission";
+  if (/Anti-?Law|Free Bervenia/i.test(record.missable.join(" "))) return "mission";
   return "reward";
 };
+
 const grouped = new Map<string, { item: string; records: GlobalMissable[] }>();
-for (const record of GLOBAL_MISSABLES) for (const raw of record.missable) {
-  const item = canonicalLabel(raw);
-  const id = canonicalAcquisitionId(item);
-  const entry = grouped.get(id) ?? { item, records: [] };
-  if (!entry.records.some((source) => source.id === record.id)) entry.records.push(record);
-  grouped.set(id, entry);
+for (const record of GLOBAL_MISSABLES) {
+  for (const raw of record.missable) {
+    const item = canonicalLabel(raw);
+    const id = canonicalAcquisitionId(item);
+    const entry = grouped.get(id) ?? { item, records: [] };
+    if (!entry.records.some((source) => source.id === record.id)) entry.records.push(record);
+    grouped.set(id, entry);
+  }
 }
+
 const fallback = (kind: AcquisitionGoal["kind"], sourceCount: number): Assessment => ({
   group: kind === "steal" ? "recommended" : "conditional",
   missability: "unverified",
   priority: kind === "steal" ? "recommended" : "optional",
   verification: "unresolved",
-  summary: kind === "steal" ? sourceCount > 1 ? `${sourceCount} listed steal encounters; their repeatability and other later sources are unverified.` : "Recommended at this steal; later availability has not been established." : "Keep the source warning visible; alternate availability remains unresolved.",
-  details: ["No later source is treated as guaranteed or repeatable until its mission availability is verified."],
+  summary: kind === "steal"
+    ? sourceCount > 1
+      ? `${sourceCount} listed steal encounters; later availability not yet verified.`
+      : "Recommended at this steal; later availability not yet verified."
+    : "Keep the source warning visible; alternate availability not yet verified.",
+  details: ["No later source is treated as guaranteed until verified."],
   alternatives: [],
-  rationale: "Conservative classification: the original source is preserved and unverified alternatives do not establish safety.",
+  rationale: "Conservative fallback classification.",
   references: [kind === "steal" ? "steal" : "quest"],
 });
+
+const sourceAvailability = (record: GlobalMissable): string => {
+  if (record.id === 6) return "Repeatable mission (every 20 days); join offer is random";
+  if (record.id === 69) return "One-time mission; all three items also have later verified sources";
+  if (record.id === 8 || record.id === 9 || record.id === 10) return "Postgame mission; reappears on race month if missed and character is re-recruitable";
+  if (record.id === 11) return "Postgame mission unlocked after all 300 numbered missions; re-recruitable";
+  if (record.id === 1 || record.id === 2 || record.id === 3 || record.id === 5) return "Carried mission-item recruitment trigger";
+  if (record.id === 4) return "One-time mission; random join offer";
+  if (record.id === 7) return "One-time late-story recruitment mission (before #024 Royal Valley)";
+  return "One-time listed encounter";
+};
+
 const makeSource = (record: GlobalMissable, item: string): AcquisitionSource => {
   const kind = kindFor(record);
   const annotatedItem = record.missable.find((raw) => canonicalAcquisitionId(raw) === canonicalAcquisitionId(item)) ?? "";
@@ -871,62 +1423,124 @@ const makeSource = (record: GlobalMissable, item: string): AcquisitionSource => 
   const lutiaTarget = record.id === 69
     ? item.toLowerCase().includes("angel") ? "Black Mage" : "Sniper"
     : undefined;
-  const availability = record.id === 6
-    ? "Repeatable mission; join offer is random"
-    : record.id === 69
-      ? "One-time mission; Quest Guide lists it as non-repeatable"
-      : "Mission repeatability not verified";
   return {
     recordId: record.id,
     missions: [...new Set(record.mission ?? [])],
     target: lutiaTarget ?? record.warning?.match(/^Target:\s*(.+)$/i)?.[1],
     rarity: rarity ? rarity.toLowerCase() === "very rare" ? "Very Rare" : "Rare" : undefined,
     hidden: /\[Hidden\]/i.test(annotatedItem),
-    method: kind === "steal" ? "Steal" : kind === "capture" ? "Capture" : kind === "blue-magic" ? "Learn Blue Magic" : kind === "recruit" ? "Recruitment opportunity / mission item" : kind === "mission" ? "Mission outcome" : "Mission reward / opportunity",
-    availability,
+    method: kind === "steal"
+      ? "Steal"
+      : kind === "capture"
+        ? "Capture"
+        : kind === "blue-magic"
+          ? "Learn Blue Magic"
+          : kind === "recruit"
+            ? "Recruitment opportunity / mission item"
+            : kind === "mission"
+              ? "Mission outcome"
+              : "Mission reward / opportunity",
+    availability: sourceAvailability(record),
     warning: record.warning,
     note: record.note,
   };
 };
-export const ACQUISITION_GOALS: AcquisitionGoal[] = [...grouped.entries()].map(([id, value]) => {
+
+const legacyGoals: AcquisitionGoal[] = [...grouped.entries()].map(([id, value]) => {
   const kind = kindFor(value.records[0]);
   const a = assessments[id] ?? fallback(kind, value.records.length);
-  const goalSources = value.records.flatMap((record) => {
-    const source = makeSource(record, value.item);
-    // The first Chill Rod steal is hidden; the later mission's copy is visible.
-    // Keep the two locations distinct so mission cards do not inherit the wrong qualifier.
-    if (id === "chill-rod" && source.missions.includes(45) && source.missions.includes(61)) {
-      return [
-        { ...source, missions: [45], hidden: true, note: "Steal the hidden Chill Rod from a Nu Mou Black Mage." },
-        { ...source, missions: [61], hidden: false, note: "Steal Chill Rod from a Nu Mou Black Mage; this copy is not hidden." },
-      ];
-    }
-    return [source];
-  });
-  const alternatives = a.alternatives?.length ? a.alternatives : (value.records.length > 1
-    ? [`This guide lists ${value.records.length} fixed encounter sources above. Their repeatability and any additional shop/mission/treasure sources were not verified.`]
-    : ["No sufficiently verified alternate acquisition path is recorded."]);
+  const goalSources = [
+    ...value.records.flatMap((record) => {
+      const source = makeSource(record, value.item);
+      // The first Chill Rod steal is hidden; the later mission's copy is visible.
+      // Keep the two locations distinct so mission cards do not inherit the wrong qualifier.
+      if (id === "chill-rod" && source.missions.includes(45) && source.missions.includes(61)) {
+        return [
+          { ...source, missions: [45], hidden: true, note: "Steal the hidden Chill Rod from a Nu Mou Black Mage." },
+          { ...source, missions: [61], hidden: false, note: "Steal Chill Rod from a Nu Mou Black Mage; this copy is not hidden." },
+        ];
+      }
+      return [source];
+    }),
+    ...(extraDirectSources[id] ?? []),
+  ];
+  const alternatives = a.alternatives?.length
+    ? a.alternatives
+    : value.records.length > 1
+      ? [`This guide lists ${value.records.length} encounter sources above.`]
+      : ["No alternate acquisition path is recorded."];
   return {
-    id, item: value.item, kind,
+    id,
+    checkedKey: computeCheckedKey({ id, item: value.item, kind }),
+    item: value.item,
+    kind,
     group: a.group ?? (kind === "steal" ? "recommended" : "conditional"),
-    missability: a.missability ?? "unverified", priority: a.priority ?? "recommended", verification: a.verification ?? "unresolved",
-    sources: goalSources, extraMissionSources: extraMissionSources[id] ?? [],
+    missability: a.missability ?? "unverified",
+    priority: a.priority ?? "recommended",
+    verification: a.verification ?? "unresolved",
+    sources: goalSources,
+    extraMissionSources: extraMissionSources[id] ?? [],
     recordIds: value.records.map((record) => record.id),
-    summary: a.summary ?? "", details: a.details ?? [], alternatives, rationale: a.rationale ?? "",
+    summary: a.summary ?? "",
+    details: a.details ?? [],
+    alternatives,
+    rationale: a.rationale ?? "",
     references: (a.references ?? []).map((key) => refs[key]),
   };
-}).sort((a, b) => a.item.localeCompare(b.item));
+});
 
-export const getAcquisitionGoalsForMission = (mission: number) => ACQUISITION_GOALS.filter((goal) => [...goal.sources, ...goal.extraMissionSources].some((source) => source.missions.includes(mission)));
-export const getAcquisitionGoalsForDirectMission = (mission: number) => ACQUISITION_GOALS.filter((goal) => goal.sources.some((source) => source.missions.includes(mission)));
-export const getAcquisitionPreparationsForMission = (mission: number) => ACQUISITION_GOALS.flatMap((goal) =>
-  goal.extraMissionSources.filter((source) => source.missions.includes(mission)).map((source) => ({ goal, source })),
-);
-export const getAcquisitionGoalByRecordId = (recordId: number) => ACQUISITION_GOALS.find((goal) => goal.recordIds.includes(recordId));
-export const getAcquisitionGoalsByRecordIds = (recordIds: number[]) => [...new Set(recordIds.map(getAcquisitionGoalByRecordId).filter((goal): goal is AcquisitionGoal => !!goal))];
-export const acquisitionProgressKey = (goal: AcquisitionGoal) => goal.kind === "blue-magic" ? `blue:${goal.item}` : goal.kind === "capture" ? `cap:${goal.item}` : `acquired:${goal.id}`;
-export const acquisitionCheckedKey = (goal: AcquisitionGoal) =>
-  acquisitionProgressKey(goal).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+export const ACQUISITION_GOALS: AcquisitionGoal[] = [...legacyGoals, ...STANDALONE_GOALS]
+  .sort((a, b) => a.item.localeCompare(b.item));
+
+const EMPTY_GOALS: readonly AcquisitionGoal[] = [];
+const EMPTY_PREPARATIONS: readonly { goal: AcquisitionGoal; source: AcquisitionSource }[] = [];
+
+const GOALS_BY_DIRECT_MISSION = new Map<number, AcquisitionGoal[]>();
+const PREPARATIONS_BY_MISSION = new Map<number, { goal: AcquisitionGoal; source: AcquisitionSource }[]>();
+const GOALS_BY_ANY_MISSION = new Map<number, AcquisitionGoal[]>();
+const GOAL_BY_RECORD_ID = new Map<number, AcquisitionGoal>();
+
+for (const goal of ACQUISITION_GOALS) {
+  for (const recordId of goal.recordIds) {
+    if (!GOAL_BY_RECORD_ID.has(recordId)) GOAL_BY_RECORD_ID.set(recordId, goal);
+  }
+  const directMissions = new Set<number>();
+  for (const source of goal.sources) {
+    for (const mission of source.missions) directMissions.add(mission);
+  }
+  for (const mission of directMissions) {
+    const list = GOALS_BY_DIRECT_MISSION.get(mission);
+    if (list) list.push(goal);
+    else GOALS_BY_DIRECT_MISSION.set(mission, [goal]);
+  }
+  const anyMissions = new Set<number>(directMissions);
+  for (const source of goal.extraMissionSources) {
+    for (const mission of source.missions) {
+      anyMissions.add(mission);
+      const preps = PREPARATIONS_BY_MISSION.get(mission);
+      if (preps) preps.push({ goal, source });
+      else PREPARATIONS_BY_MISSION.set(mission, [{ goal, source }]);
+    }
+  }
+  for (const mission of anyMissions) {
+    const list = GOALS_BY_ANY_MISSION.get(mission);
+    if (list) list.push(goal);
+    else GOALS_BY_ANY_MISSION.set(mission, [goal]);
+  }
+}
+
+export const getAcquisitionGoalsForMission = (mission: number): readonly AcquisitionGoal[] =>
+  GOALS_BY_ANY_MISSION.get(mission) ?? EMPTY_GOALS;
+export const getAcquisitionGoalsForDirectMission = (mission: number): readonly AcquisitionGoal[] =>
+  GOALS_BY_DIRECT_MISSION.get(mission) ?? EMPTY_GOALS;
+export const getAcquisitionPreparationsForMission = (
+  mission: number,
+): readonly { goal: AcquisitionGoal; source: AcquisitionSource }[] =>
+  PREPARATIONS_BY_MISSION.get(mission) ?? EMPTY_PREPARATIONS;
+export const getAcquisitionGoalByRecordId = (recordId: number) => GOAL_BY_RECORD_ID.get(recordId);
+export const getAcquisitionGoalsByRecordIds = (recordIds: readonly number[]) =>
+  [...new Set(recordIds.map(getAcquisitionGoalByRecordId).filter((goal): goal is AcquisitionGoal => !!goal))];
+export const acquisitionCheckedKey = (goal: AcquisitionGoal) => goal.checkedKey || computeCheckedKey(goal);
 
 export type AcquisitionGroupCounts = Record<AcquisitionGroup, number>;
 export type AcquisitionProgressCounts = { total: AcquisitionGroupCounts; completed: AcquisitionGroupCounts };
@@ -938,9 +1552,12 @@ const emptyAcquisitionGroupCounts = (): AcquisitionGroupCounts => ({
   optional: 0,
 });
 
-const uniqueGoals = (goals: AcquisitionGoal[]) => [...new Map(goals.map((goal) => [goal.id, goal])).values()];
+const uniqueGoals = (goals: readonly AcquisitionGoal[]) => [...new Map(goals.map((goal) => [goal.id, goal])).values()];
 
-export const getAcquisitionGoalsForMissions = (missionNumbers: readonly number[], goals = ACQUISITION_GOALS) => {
+export const getAcquisitionGoalsForMissions = (
+  missionNumbers: readonly number[],
+  goals: readonly AcquisitionGoal[] = ACQUISITION_GOALS,
+) => {
   const missionSet = new Set(missionNumbers);
   return uniqueGoals(goals.filter((goal) =>
     goal.sources.some((source) => source.missions.some((mission) => missionSet.has(mission))),
@@ -949,19 +1566,28 @@ export const getAcquisitionGoalsForMissions = (missionNumbers: readonly number[]
 
 /**
  * Resolves the canonical goals available in one chronological walkthrough block.
- * Only sources whose mission is part of that block count; later sources in the
- * same goal remain available to their own later mission blocks.
+ * Only sources whose mission is part of that block count (plus manual record
+ * links and Treasure Hunt goals tied to the block's world map placements);
+ * later sources in the same goal remain available to their own later blocks.
  */
 export const getAcquisitionGoalsForChapter = (
   missionNumbers: readonly number[],
-  recordIds: readonly number[] = [],
-  goals = ACQUISITION_GOALS,
+  manualRecordIds: readonly number[] = [],
+  placements: readonly string[] = [],
+  goals: readonly AcquisitionGoal[] = ACQUISITION_GOALS,
 ) => {
   const missionSet = new Set(missionNumbers);
-  const recordSet = new Set(recordIds);
+  const recordSet = new Set(manualRecordIds);
+  const placementSet = placements.length
+    ? new Set(placements.map((placement) => placement.trim().toLowerCase()))
+    : null;
   return uniqueGoals(goals.filter((goal) =>
     goal.recordIds.some((recordId) => recordSet.has(recordId)) ||
-    goal.sources.some((source) => source.missions.some((mission) => missionSet.has(mission))),
+    goal.sources.some((source) => source.missions.some((mission) => missionSet.has(mission))) ||
+    (placementSet !== null && (
+      (goal.placements?.some((placement) => placementSet.has(placement.trim().toLowerCase())) ?? false) ||
+      goal.sources.some((source) => source.placements?.some((placement) => placementSet.has(placement.trim().toLowerCase())) ?? false)
+    )),
   ));
 };
 
@@ -970,9 +1596,9 @@ export const getAcquisitionGoalsForChapter = (
  * prerequisites. A prerequisite listed earlier in the current interval is
  * allowed because the player can complete that mission first; a prerequisite
  * listed later or in a later interval keeps the acquisition out of the
- * earlier mission row. Non-mission
- * conditions (calendar, placement, cutscene, or required item) remain visible
- * on the mission reference itself and are not guessed here.
+ * earlier mission row. Non-mission conditions (calendar, placement, cutscene,
+ * or required item) remain visible on the mission reference itself and are not
+ * guessed here.
  */
 export const getChronologicallyAvailableMissionNumbers = (
   missionNumbers: readonly number[],
@@ -1002,7 +1628,7 @@ export const getAcquisitionSourceMissions = (goal: AcquisitionGoal, missionNumbe
 };
 
 export const getAcquisitionProgressCounts = (
-  goals: AcquisitionGoal[],
+  goals: readonly AcquisitionGoal[],
   checked: Record<string, boolean>,
 ): AcquisitionProgressCounts => {
   const unique = uniqueGoals(goals);
@@ -1015,7 +1641,7 @@ export const getAcquisitionProgressCounts = (
   return { total, completed };
 };
 
-export const getAcquisitionCounts = (goals = ACQUISITION_GOALS) => {
+export const getAcquisitionCounts = (goals: readonly AcquisitionGoal[] = ACQUISITION_GOALS) => {
   const counts = emptyAcquisitionGroupCounts();
   for (const goal of uniqueGoals(goals)) counts[goal.group] += 1;
   return counts;
@@ -1036,6 +1662,7 @@ export const acquisitionDataDiagnostics = () => {
     unmappedEntries: entries.filter(({ item }) => !ACQUISITION_GOALS.some((goal) => goal.id === canonicalAcquisitionId(item))).map(({ record, item }) => `${record.id}:${item}`),
     invalidMissionNumbers: missions.filter((mission) => mission < 1 || mission > 300),
     permanentGoalsWithoutVerifiedEvidence: ACQUISITION_GOALS.filter((goal) => goal.group === "permanent" && goal.verification !== "verified").map((goal) => goal.id),
+    unresolvedGoals: ACQUISITION_GOALS.filter((goal) => goal.verification !== "verified").map((goal) => goal.id),
     verifiedRecoveryGoals: ACQUISITION_GOALS.filter((goal) => goal.missability === "recoverable" && goal.verification === "verified").map((goal) => goal.id),
   };
 };

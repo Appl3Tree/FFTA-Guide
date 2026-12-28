@@ -1,79 +1,99 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ACQUISITION_GOALS, GLOBAL_MISSABLES, getAcquisitionCounts } from "../src/acquisitions.ts";
+import { ACQUISITION_GOALS, GLOBAL_MISSABLES, acquisitionDataDiagnostics, getAcquisitionCounts } from "../src/acquisitions.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, "docs/acquisition-audit.md");
 const counts = getAcquisitionCounts();
+const diagnostics = acquisitionDataDiagnostics();
+const legacyGoalCount = ACQUISITION_GOALS.filter((goal) => goal.recordIds.length > 0).length;
+const standaloneGoalCount = ACQUISITION_GOALS.length - legacyGoalCount;
+
 const escape = (value) => String(value ?? "—").replaceAll("|", "\\|").replaceAll("\n", " ");
 const refs = (goal) => goal.references.map((ref) => `[${escape(ref.label)}](${ref.url})`).join(", ") || "—";
 const sources = (goal) => [...goal.sources, ...goal.extraMissionSources].map((source) => {
-  const mission = source.missions.length ? source.missions.map((number) => `#${String(number).padStart(3, "0")}`).join(", ") : "un-numbered event";
+  const mission = source.missions.length
+    ? source.missions.map((number) => `#${String(number).padStart(3, "0")}`).join(", ")
+    : source.placements?.length
+      ? `${source.locationLabel || "World Map"} [placements: ${source.placements.join(", ")}]`
+      : source.locationLabel || "un-numbered event";
   const target = source.target ? `; ${source.target}` : "";
   const qualifiers = [source.rarity, source.hidden ? "Hidden item" : undefined].filter(Boolean).join(", ");
-  return `${mission}${target}; ${source.method}${qualifiers ? `; ${escape(qualifiers)}` : ""}; availability: ${escape(source.availability)} (record ${source.recordId}) — ${escape(source.note)}`;
-}).join("<br />") || "No mission source in legacy record; see the item-specific assessment.";
+  const rec = source.recordId !== undefined ? ` (record ${source.recordId})` : "";
+  return `${mission}${target}; ${source.method}${qualifiers ? `; ${escape(qualifiers)}` : ""}; availability: ${escape(source.availability)}${rec} — ${escape(source.note)}`;
+}).join("<br />") || "No mission source recorded; see item rationale.";
+
+const riskLabel = (missability) => {
+  if (missability === "permanent") return "permanent";
+  if (missability === "conditional") return "conditional (layout/finite)";
+  if (missability === "recoverable") return "recoverable (verified)";
+  return "unverified risk";
+};
+
 const lines = [
   "# Acquisition audit",
   "",
-  "> Generated from `src/acquisitions.ts` by `npm run audit:acquisitions`. Each canonical goal is listed once; all original records, item spellings, source encounters, and current warnings are retained in the data model.",
+  "> Generated from `src/acquisitions.ts` by `npm run audit:acquisitions`. Each canonical goal is listed once; all 71 legacy record IDs and their original checkbox keys remain preserved alongside newly verified permanent and map-layout missables.",
   "",
   "## Scope and current counts",
   "",
-  `- ${GLOBAL_MISSABLES.length} original record IDs and ${GLOBAL_MISSABLES.reduce((sum, record) => sum + record.missable.length, 0)} original item/opportunity entries map to ${ACQUISITION_GOALS.length} canonical acquisition goals. Qualifiers such as [Hidden] and (Rare) are source metadata, not separate ownership goals.`,
+  `- ${GLOBAL_MISSABLES.length} original record IDs and ${diagnostics.entries} original item/opportunity entries map to ${legacyGoalCount} legacy canonical goals, plus ${standaloneGoalCount} newly added verified permanent/layout missables = **${ACQUISITION_GOALS.length} canonical acquisition goals** (${diagnostics.unresolvedGoals.length} unresolved).`,
   `- Permanent missables: ${counts.permanent}. These alone contribute to the permanent-missables tracker.`,
-  `- Recommended acquisitions: ${counts.recommended}. They remain in chronological mission notices and do not inflate the permanent count.`,
-  `- Conditional / unverified: ${counts.conditional}. These remain visible with conservative risk language.`,
-  `- Optional / repeatable: ${counts.optional}. This group only receives a goal when a recovery opportunity is documented.`,
-  "- The categories above partition goals for presentation. Missability, priority, and verification are separate fields; a recommended goal can still have unverified endgame availability.",
-  "- A goal marked `unverified` is not represented as safe. The audit did not exhaustively verify every shop, mission-prize, treasure, or enemy source for all 51 unique steal goals; those rows keep a conservative warning and explicitly list the remaining gap.",
+  `- Recommended acquisitions: ${counts.recommended}. All verified recoverable via Town Shops, repeatable Type 4–7 mission reward pools, guaranteed Clan Skill prizes, fixed mission rewards, or re-recruitable secret characters.`,
+  `- Conditional / caution: ${counts.conditional}. Map-layout-dependent finite steals/treasures and timing/choice cautions.`,
+  `- Optional / repeatable: ${counts.optional}. Easily repeated or infinitely shop-buyable early bonuses.`,
+  "- Qualifiers such as `[Hidden]` and `(Rare)` are source metadata, not separate ownership goals.",
   "",
-  "## Corrections and source rules",
+  "## Corrections and verified source rules",
   "",
-  "- **Wyrmstone / Pallanza:** the old note said A Dragon's Aid (#066) consumes Wyrmstone. The Quest Guide marks that required item unused, so #066 does not consume it. Ruby Red (#031) is listed as a source; carrying Wyrmstone to a mission that does not use it is the recruitment path.",
-  "- **Ezel:** the old warning emphasized an unverified linked-mission bug. The Secret Character FAQ's documented cutoff is the final story battle: Ezel is the only secret character recruited before finishing the story.",
-  "- **Lutia Mop-Up / Angel Rings:** the Quest Guide lists mission #072 as non-repeatable. The earlier farming claim used a flee/reaccept failure loop, which is excluded as a normal single-player alternative.",
-  "- **Type 6 rewards:** Chill Rod and Sword Breaker are listed in the Type 6 random pool. The mission-by-mission repeatability of the reward missions was not established, so this pool is not presented as a safe renewable path.",
-  "- **Limited treasure layouts:** Tulwar and Zeus Mace have conditional treasure-hunt paths. Layout and limited special-treasure placements prevent a blanket safe classification; both remain conditional warnings. Silver Coat is flagged by the Thieves' Guild guide, but its complete alternative source set remains unresolved.",
-  "- **Recruitment offers:** Littlevilli's Clan League (#043) mission repeats. Elda's Cup, Hero Gaol, Snake Shield, and Wyrmstone are modeled as carried mission items rather than as generic encounter completion.",
+  "- **Wyrmstone / Pallanza:** Quest Guide marks Wyrmstone `UNUSED` in A Dragon's Aid (#066). Carrying Wyrmstone (from Ruby Red #031) into any mission that does not consume it — including fast dispatch missions — triggers Pallanza's join offer.",
+  "- **Lini & Cheney:** Upgraded to `permanent` — neither The Hero Gaol (#062) nor Snake Shield (#165) has any replacement source if discarded.",
+  "- **Iceprism (`#109` Snow Fairy):** Upgraded to `permanent` — canonical name is `Iceprism` (Greatsword), requiring `Cyril Ice` (not 'Ice Cream') from repeatable Malboro Hunt (#225); sole single-player source.",
+  "- **Lutia Mop-Up (#072) — Bracers, Hades Bow, Angel Ring:** Mission #072 is one-time (flee/reaccept exploit excluded), but all three have verified later single-player sources: Bracers at Sprohm Shop (20+ turfs) + recurring battles + Cid; Hades Bow in repeatable Type 5 rewards (#203, #239) + #029/#J03; Angel Ring guaranteed at Craft Lv. 20 + postgame Immunity Pass (#J04).",
+  "- **Repeatable Type 4–7 random reward pools:** Verified in Terence's Quest Guide and GlaziusFalconar's Mission Prizes FAQ — Type 4 (`#120`, `#202`, `#226`, `#231`), Type 5 (`#203`, `#239`), Type 6 (`#057`, `#117`, `#119`, `#236`), Type 7 (`#043`, `#116`, `#118`).",
+  "- **Shop-buyable steals:** Bracers (Sprohm, 20+ turfs), Masamune (Muscadet, 24+ turfs), and Seventh Heaven (Baguba Port, 28+ turfs) are infinitely purchasable late game.",
+  "- **Postgame secret recruits (Ritz, Babus, Shara, Cid):** Verified via Secret Character FAQ — Ritz requires #107 Old Friends + Mortal Snow (re-recruitable via Ritz's Offer in Kingmoon; no link to Reconciliation); Babus recurs in Madmoon / Doned Here!; Shara recurs in Huntmoon via A Maiden's Cry; Cid unlocks after all 300 solo-completable numbered missions via Cleanup Time (#J01).",
+  "- **Map-layout finite steals & newly added missables:** Materia Blade, Genji Armor (including #015 Paladin and #098 Templar Buckles), Genji Shield (including #096 Ninja Hanzou), Tulwar, Zeus Mace (including a second hidden steal in Cleanup Time #J01), and Silver Coat belong in the conditional group. Materia Blade is permanently missable if the #020 steal is missed and neither Treasure Hunt nor Catch is available. The six added goals are `LV3 Def-Less` (permanently missable per Human past Lv. 48; linked to #004, #012, #048, #107), `Galmia Shoes` (3 Sands Treasure Hunt at Gotor Sands), `Gastra Bow` (3 Fields at Ozmonfield or Lv. 50 Catch), `Mindu Gem` (4 Sands at Delia Dunes / 2 Bogs + 2 Caves or #J06), `Genji Helm` (#098, #J07, or 2 Fields + 2 Caves), and `Rubber Suit` (#013, #019, #023, #J03, or 3 Towns).",
+  "- **Encounter & typo fixes:** Fire Sigil (#076) target corrected to Mog Knight; Wanted! (#026) corrected to Gabbana Brothers; Scouring Time (#015) Genji Armor target corrected to Paladin; Dragon Force split cleanly across capturable+learnable (#066, #102), enemy Human Blue Mage (#031), class-ribbon learnable-only (#034, #079, #088), and capture-only Thundrakes (#011, #022); White Flowers (#055) removed from Goblin Punch learnable sources (Lv. 7 Goblin has no A-abilities) while retained for Goblin capture; Smuggle Bust (#105), Missing Prof (#063), To Ambervale (#022), Magewyrm (#034), Wyrms Awaken (#102), Cinquedea, and Quiet Sands (#018) vs Present Day (#020) Battle 2 Llednar details verified.",
   "",
   "## Walkthrough timing and remaining conditions",
   "",
-  "Chapter counters include canonical goals linked to missions listed in that progression interval, with numbered mission prerequisites checked against earlier intervals and earlier mission entries in the same interval. A source gated by a later numbered mission is not counted in an earlier mission row. Non-numbered requirements such as calendar or pub eligibility, map placements, required items, and cutscenes are retained on the mission reference; chapter counters do not infer whether the player has satisfied those conditions. Follow the displayed mission prerequisites before relying on a listed opportunity.",
+  "Chapter counters include canonical goals linked to missions listed in that progression interval, with numbered mission prerequisites checked against earlier intervals and earlier mission entries in the same interval. A source gated by a later numbered mission is not counted in an earlier mission row. Non-numbered requirements such as calendar or pub eligibility, map placements, required items, and cutscenes are retained on the mission reference; chapter counters do not infer whether the player has satisfied those conditions.",
   "",
   "## Source references",
   "",
-  "The links below are the guide references used for the classifications in this audit. They are community-authored game guides; claims are limited to what the cited entries establish, and unresolved paths stay marked unresolved.",
-  "",
-  "- [Quest Guide (Terence)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27277)",
+  "- [Quest Guide (Terence Fergusson)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27277)",
+  "- [Mechanics Guide (Terence Fergusson)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26262)",
+  "- [Thieves' Guild Guide (jmirk)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27821)",
+  "- [Mission Prizes FAQ (GlaziusFalconar)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26849)",
+  "- [Shop Guide (The_Lost_Gamer)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26352)",
   "- [Stealing Guide (Nyst)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/25875)",
-  "- [Thieves' Guild Guide](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/27821)",
+  "- [Secret Character FAQ (_deframer_)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26023)",
+  "- [Blue Mage Guide (Kikuichimonji3)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/25929)",
   "- [Gameplay Guide (Crono09)](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/62342)",
-  "- [Secret Character FAQ](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26023)",
-  "- [Mission Prizes FAQ](https://gamefaqs.gamespot.com/gba/560436-final-fantasy-tactics-advance/faqs/26849)",
+  "- [Final Fantasy Wiki (FFTA)](https://finalfantasy.fandom.com/wiki/Final_Fantasy_Tactics_Advance)",
   "",
   "## Goal-by-goal record",
   "",
   "| Canonical goal | Group / missability | Priority / verification | Original record IDs | Current sources and documented alternatives | Rationale | References |",
   "| --- | --- | --- | --- | --- | --- | --- |",
 ];
+
 for (const goal of ACQUISITION_GOALS) {
-  const risk = goal.missability === "permanent" ? "permanent" : goal.missability === "recoverable" ? "recoverable path documented" : "unverified risk";
   const sourcesAndAlternatives = [sources(goal), `Alternatives: ${escape(goal.alternatives.join(" "))}`].join("<br /><br />");
-  lines.push(`| ${escape(goal.item)} | ${escape(goal.group)} / ${escape(risk)} | ${escape(goal.priority)} / ${escape(goal.verification)} | ${goal.recordIds.join(", ")} | ${sourcesAndAlternatives} | ${escape(goal.rationale || goal.summary)} | ${refs(goal)} |`);
+  const recIds = goal.recordIds.length ? goal.recordIds.join(", ") : "—";
+  lines.push(`| ${escape(goal.item)} | ${escape(goal.group)} / ${escape(riskLabel(goal.missability))} | ${escape(goal.priority)} / ${escape(goal.verification)} | ${recIds} | ${sourcesAndAlternatives} | ${escape(goal.rationale || goal.summary)} | ${refs(goal)} |`);
 }
+
 lines.push(
   "",
   "## Progress compatibility",
   "",
-  "The existing `miss-global:<id>` keys remain in local storage, exported saves, imported saves, and Firestore data. They are displayed as historical encounter checks and are never converted into item ownership because the old checkbox could represent a whole encounter containing several items. New ordinary acquisition checkboxes use `acquired:<canonical-goal-id>`. Goblin Punch / Dragon Force continue to use `blue:<name>` and Goblin / Thundrake continue to use `cap:<name>`, so the Reference panels, chronological notices, and global checklist share one state. No one-time migration rewrites saved data; old saves remain readable and new keys merge as ordinary checked-map entries.",
-  "",
-  "## Verification limitations",
-  "",
-  "The audit records the current mission/target/method stated by each legacy entry and adds mission-item sources where the cited recruitment guide identifies them. For a large set of stealable equipment, the cited guides establish the original encounter but this pass did not prove every possible shop, mission reward, map layout, or later steal source. Those goals remain `unverified` for permanent missability and stay visible as recommended acquisitions or conditional risks. The guide does not claim that the 48 recommended goals are all safely renewable.",
+  "All existing `miss-global-1..71`, `acquired-<id>`, `blue-<name>`, and `cap-<name>` keys remain 100% preserved across localStorage, v1/v2 save exports, and Firestore `/users/{uid}/guides/ffta`. Corrected display names pin their legacy canonical IDs (`cinqueda` for Cinquedea, `iceprism-sword` for Iceprism, `hades-bows` for Hades Bow, `angel-rings` for Angel Ring, `r4-anti-law` for R4 Antilaw) so zero saved user progress is lost. `LV3 Def-Less` uses `blue-lv3-def-less` so it shares one checkbox with the Blue Magic Reference panel.",
   "",
 );
+
 await mkdir(dirname(output), { recursive: true });
 await writeFile(output, lines.join("\n"), "utf8");
 console.log(`Wrote ${output}`);

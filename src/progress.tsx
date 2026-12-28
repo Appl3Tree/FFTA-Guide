@@ -15,43 +15,37 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut as firebaseSignOut,
+  type Auth,
   type User,
 } from "firebase/auth";
+import { getDoc, serverTimestamp, setDoc } from "firebase/firestore";
+import { auth, firebaseEnabled, googleProvider, GUIDE_SLUG, guideDocRef } from "./firebase";
 import {
-  doc,
-  getDoc,
-  serverTimestamp,
-  setDoc,
-  type DocumentData,
-} from "firebase/firestore";
-import {
-  GUIDE_SLUG,
-  auth,
-  db,
-  firebaseEnabled,
-  googleProvider,
-} from "./firebase";
+  MAX_CHECKED_KEYS,
+  describeSyncConflict,
+  isSameChecked,
+  isSaveKey,
+  parseCloudProgressDoc,
+  reconcileSyncState,
+  resolveSyncBaseline,
+  sanitizeCheckedMap,
+  type CheckedMap,
+  type SyncConflict,
+} from "./progressSave";
+
+export { reconcileSyncState, type CheckedMap, type SyncConflict };
 
 const STORAGE_KEY_CHECKED = "fftaProgress.checked";
+const STORAGE_KEY_SYNC_BASELINE = "fftaProgress.syncBaseline";
 const SAVE_DEBOUNCE_MS = 1000;
+const SIGN_OUT_FLUSH_MS = 1500;
 
-export type CheckedMap = Record<string, boolean>;
+type CloudConflict = { generation: number; cloud: CheckedMap; baseline: CheckedMap | null };
+type CloudWrite = { checked: CheckedMap; done?: Promise<void> };
+
 export type AuthStatus = "disabled" | "loading" | "signed-out" | "signed-in";
-export type SyncStatus =
-  | "local"
-  | "loading-cloud"
-  | "syncing"
-  | "saved"
-  | "issue"
-  | "conflict";
+export type SyncStatus = "local" | "loading-cloud" | "syncing" | "saved" | "issue" | "conflict";
 export type SyncConflictChoice = "local" | "cloud" | "merge";
-
-export type SyncConflict = {
-  local: CheckedMap;
-  cloud: CheckedMap;
-  onlyLocal: string[];
-  onlyCloud: string[];
-};
 
 type ProgressContextValue = {
   checked: CheckedMap;
@@ -61,6 +55,8 @@ type ProgressContextValue = {
   authStatus: AuthStatus;
   syncStatus: SyncStatus;
   authError: string | null;
+  authNotice: string | null;
+  syncError: string | null;
   syncConflict: SyncConflict | null;
   signInWithEmail: (email: string, password: string) => Promise<void>;
   createAccountWithEmail: (email: string, password: string) => Promise<void>;
@@ -68,71 +64,38 @@ type ProgressContextValue = {
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
   resolveSyncConflict: (choice: SyncConflictChoice) => Promise<void>;
+  retrySync: () => Promise<void>;
 };
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
-const readLocalChecked = (): CheckedMap => {
+function readStored(key: string): unknown {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY_CHECKED);
-    const parsed = raw ? JSON.parse(raw) : {};
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    return Object.fromEntries(
-      Object.entries(parsed).filter(([, value]) => value === true),
-    ) as CheckedMap;
+    const raw = localStorage.getItem(key);
+    return raw === null ? null : JSON.parse(raw);
   } catch {
-    return {};
+    return null;
   }
-};
+}
 
-const normalizeChecked = (value: unknown): CheckedMap => {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      ([key, checkedValue]) => typeof key === "string" && checkedValue === true,
-    ),
-  ) as CheckedMap;
-};
+function persist(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Keep progress available for this session if browser storage is unavailable.
+  }
+}
 
-const checkedKeys = (map: CheckedMap) =>
-  Object.keys(map)
-    .filter((key) => map[key])
-    .sort();
+function removeStored(key: string) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Keep progress available for this session if browser storage is unavailable.
+  }
+}
 
-const isEmptyChecked = (map: CheckedMap) => checkedKeys(map).length === 0;
-
-const isSameChecked = (a: CheckedMap, b: CheckedMap) => {
-  const aKeys = checkedKeys(a);
-  const bKeys = checkedKeys(b);
-  return aKeys.length === bKeys.length && aKeys.every((key, i) => key === bKeys[i]);
-};
-
-const unionChecked = (a: CheckedMap, b: CheckedMap): CheckedMap => {
-  const next: CheckedMap = {};
-  for (const key of checkedKeys(a)) next[key] = true;
-  for (const key of checkedKeys(b)) next[key] = true;
-  return next;
-};
-
-const diffChecked = (a: CheckedMap, b: CheckedMap) =>
-  checkedKeys(a).filter((key) => !b[key]);
-
-const userGuideDoc = (uid: string) => {
-  if (!db) throw new Error("Firebase is not configured.");
-  return doc(db, "users", uid, "guides", GUIDE_SLUG);
-};
-
-const cloudCheckedFromDoc = (data: DocumentData | undefined): CheckedMap => {
-  if (!data || data.guideSlug !== GUIDE_SLUG || data.schemaVersion !== 1) return {};
-  return normalizeChecked(data.checked);
-};
-
-const toUserMessage = (error: unknown) => {
-  const code =
-    typeof error === "object" && error && "code" in error
-      ? String((error as { code: unknown }).code)
-      : "";
-
+function toUserMessage(error: unknown): string {
+  const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
   switch (code) {
     case "auth/email-already-in-use":
       return "That email already has an account.";
@@ -149,280 +112,313 @@ const toUserMessage = (error: unknown) => {
     case "auth/weak-password":
       return "Password must be at least 6 characters.";
     default:
-      return "Authentication failed. Please try again.";
+      return "The account request failed. Please try again.";
   }
-};
-
-export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [checked, setChecked] = useState<CheckedMap>(() => readLocalChecked());
-  const [user, setUser] = useState<User | null>(null);
-  const [authStatus, setAuthStatus] = useState<AuthStatus>(
-    firebaseEnabled ? "loading" : "disabled",
-  );
-  const [syncStatus, setSyncStatus] = useState<SyncStatus>(
-    firebaseEnabled ? "local" : "local",
-  );
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [syncConflict, setSyncConflict] = useState<SyncConflict | null>(null);
-  const [cloudReady, setCloudReady] = useState(false);
-  const conflictRef = useRef<SyncConflict | null>(null);
-  const saveTimerRef = useRef<number | null>(null);
-  const latestCheckedRef = useRef(checked);
-
-  useEffect(() => {
-    latestCheckedRef.current = checked;
-    try {
-      localStorage.setItem(STORAGE_KEY_CHECKED, JSON.stringify(checked));
-    } catch {
-      setSyncStatus((current) => (user ? "issue" : current));
-    }
-  }, [checked, user]);
-
-  const writeCloud = useCallback(async (uid: string, map: CheckedMap) => {
-    if (!firebaseEnabled || !db) return;
-    setSyncStatus("syncing");
-    await setDoc(userGuideDoc(uid), {
-      checked: normalizeChecked(map),
-      guideSlug: GUIDE_SLUG,
-      schemaVersion: 1,
-      updatedAt: serverTimestamp(),
-    });
-    setSyncStatus("saved");
-  }, []);
-
-  const applyChosenProgress = useCallback(
-    async (uid: string, next: CheckedMap, shouldWriteCloud: boolean) => {
-      setSyncConflict(null);
-      conflictRef.current = null;
-      setChecked(next);
-      setCloudReady(true);
-      if (shouldWriteCloud) {
-        await writeCloud(uid, next);
-      } else {
-        setSyncStatus("saved");
-      }
-    },
-    [writeCloud],
-  );
-
-  useEffect(() => {
-    if (!firebaseEnabled || !auth) return undefined;
-
-    return onAuthStateChanged(auth, async (nextUser) => {
-      setAuthError(null);
-      setUser(nextUser);
-      setCloudReady(false);
-      setSyncConflict(null);
-      conflictRef.current = null;
-
-      if (!nextUser) {
-        setAuthStatus("signed-out");
-        setSyncStatus("local");
-        return;
-      }
-
-      setAuthStatus("signed-in");
-      setSyncStatus("loading-cloud");
-
-      try {
-        const local = latestCheckedRef.current;
-        const snapshot = await getDoc(userGuideDoc(nextUser.uid));
-        const cloud = cloudCheckedFromDoc(snapshot.data());
-        const localEmpty = isEmptyChecked(local);
-        const cloudEmpty = isEmptyChecked(cloud);
-
-        if (localEmpty && !cloudEmpty) {
-          await applyChosenProgress(nextUser.uid, cloud, false);
-          return;
-        }
-
-        if (!localEmpty && cloudEmpty) {
-          await applyChosenProgress(nextUser.uid, local, true);
-          return;
-        }
-
-        if (isSameChecked(local, cloud)) {
-          await applyChosenProgress(nextUser.uid, local, false);
-          return;
-        }
-
-        const conflict = {
-          local,
-          cloud,
-          onlyLocal: diffChecked(local, cloud),
-          onlyCloud: diffChecked(cloud, local),
-        };
-        conflictRef.current = conflict;
-        setSyncConflict(conflict);
-        setSyncStatus("conflict");
-      } catch {
-        setSyncStatus("issue");
-      }
-    });
-  }, [applyChosenProgress]);
-
-  useEffect(() => {
-    if (!user || !cloudReady || syncConflict || !firebaseEnabled) return undefined;
-
-    if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
-
-    saveTimerRef.current = window.setTimeout(() => {
-      void writeCloud(user.uid, latestCheckedRef.current).catch(() => {
-        setSyncStatus("issue");
-      });
-    }, SAVE_DEBOUNCE_MS);
-
-    return () => {
-      if (saveTimerRef.current) {
-        window.clearTimeout(saveTimerRef.current);
-        saveTimerRef.current = null;
-      }
-    };
-  }, [checked, cloudReady, syncConflict, user, writeCloud]);
-
-  const setCheck = useCallback((key: string, next?: boolean) => {
-    setChecked((previous) => {
-      const value = next ?? !previous[key];
-      const updated = { ...previous };
-      if (value) {
-        updated[key] = true;
-      } else {
-        delete updated[key];
-      }
-      return updated;
-    });
-  }, []);
-
-  const replaceChecked = useCallback((next: CheckedMap) => {
-    setChecked(normalizeChecked(next));
-  }, []);
-
-  const signInWithEmail = useCallback(async (email: string, password: string) => {
-    if (!auth) {
-      setAuthError("Firebase is not configured for this build.");
-      return;
-    }
-    try {
-      setAuthError(null);
-      await signInWithEmailAndPassword(auth, email, password);
-    } catch (error) {
-      setAuthError(toUserMessage(error));
-      throw error;
-    }
-  }, []);
-
-  const createAccountWithEmail = useCallback(
-    async (email: string, password: string) => {
-      if (!auth) {
-        setAuthError("Firebase is not configured for this build.");
-        return;
-      }
-      try {
-        setAuthError(null);
-        await createUserWithEmailAndPassword(auth, email, password);
-      } catch (error) {
-        setAuthError(toUserMessage(error));
-        throw error;
-      }
-    },
-    [],
-  );
-
-  const resetPassword = useCallback(async (email: string) => {
-    if (!auth) {
-      setAuthError("Firebase is not configured for this build.");
-      return;
-    }
-    try {
-      setAuthError(null);
-      await sendPasswordResetEmail(auth, email);
-      setAuthError("Password reset email sent if the account exists.");
-    } catch (error) {
-      setAuthError(toUserMessage(error));
-      throw error;
-    }
-  }, []);
-
-  const signInWithGoogle = useCallback(async () => {
-    if (!auth || !googleProvider) {
-      setAuthError("Firebase is not configured for this build.");
-      return;
-    }
-    try {
-      setAuthError(null);
-      await signInWithPopup(auth, googleProvider);
-    } catch (error) {
-      setAuthError(toUserMessage(error));
-      throw error;
-    }
-  }, []);
-
-  const signOut = useCallback(async () => {
-    if (!auth) return;
-    setAuthError(null);
-    await firebaseSignOut(auth);
-  }, []);
-
-  const resolveSyncConflict = useCallback(
-    async (choice: SyncConflictChoice) => {
-      if (!user || !conflictRef.current) return;
-      const conflict = conflictRef.current;
-      const next =
-        choice === "local"
-          ? conflict.local
-          : choice === "cloud"
-            ? conflict.cloud
-            : unionChecked(conflict.local, conflict.cloud);
-
-      await applyChosenProgress(user.uid, next, choice !== "cloud");
-    },
-    [applyChosenProgress, user],
-  );
-
-  const value = useMemo<ProgressContextValue>(
-    () => ({
-      checked,
-      setCheck,
-      replaceChecked,
-      user,
-      authStatus,
-      syncStatus,
-      authError,
-      syncConflict,
-      signInWithEmail,
-      createAccountWithEmail,
-      resetPassword,
-      signInWithGoogle,
-      signOut,
-      resolveSyncConflict,
-    }),
-    [
-      checked,
-      setCheck,
-      replaceChecked,
-      user,
-      authStatus,
-      syncStatus,
-      authError,
-      syncConflict,
-      signInWithEmail,
-      createAccountWithEmail,
-      resetPassword,
-      signInWithGoogle,
-      signOut,
-      resolveSyncConflict,
-    ],
-  );
-
-  return (
-    <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
-  );
 }
 
-export const useProgress = () => {
+export function ProgressProvider({ children }: { children: ReactNode }) {
+  const [checked, setChecked] = useState(() => sanitizeCheckedMap(readStored(STORAGE_KEY_CHECKED)));
+  const [user, setUser] = useState<User | null>(null);
+  const [authStatus, setAuthStatus] = useState<AuthStatus>(firebaseEnabled ? "loading" : "disabled");
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>("local");
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [cloudConflict, setCloudConflict] = useState<CloudConflict | null>(null);
+
+  const latestCheckedRef = useRef(checked);
+  const activeUidRef = useRef<string | null>(null);
+  const authGenRef = useRef(0);
+  const writeSeqRef = useRef(0);
+  const saveTimerRef = useRef<number | null>(null);
+  // Null means we have not accepted a compatible cloud snapshot for this generation.
+  const lastSyncedSnapshotRef = useRef<CheckedMap | null>(null);
+  const inFlightWriteRef = useRef<CloudWrite | null>(null);
+
+  const cancelSave = useCallback(() => {
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+  }, []);
+
+  const invalidateCloud = useCallback(() => {
+    authGenRef.current += 1;
+    cancelSave();
+    lastSyncedSnapshotRef.current = null;
+    inFlightWriteRef.current = null;
+  }, [cancelSave]);
+
+  const applyLocal = useCallback((next: CheckedMap) => {
+    if (isSameChecked(latestCheckedRef.current, next)) return;
+    latestCheckedRef.current = next;
+    persist(STORAGE_KEY_CHECKED, next);
+    setChecked(next);
+  }, []);
+
+  const writeCloud = useCallback((): Promise<void> | undefined => {
+    cancelSave();
+    const uid = activeUidRef.current;
+    const synced = lastSyncedSnapshotRef.current;
+    if (!uid || !synced || auth?.currentUser?.uid !== uid) return;
+
+    const next = latestCheckedRef.current;
+    const inFlight = inFlightWriteRef.current;
+    if (inFlight && isSameChecked(inFlight.checked, next)) return inFlight.done;
+    if (!inFlight && isSameChecked(synced, next)) return;
+
+    const generation = authGenRef.current;
+    const seq = ++writeSeqRef.current;
+    const write: CloudWrite = { checked: next };
+    inFlightWriteRef.current = write;
+    setSyncError(null);
+    setSyncStatus("syncing");
+
+    write.done = (async () => {
+      try {
+        await setDoc(guideDocRef(uid), {
+          checked: next,
+          guideSlug: GUIDE_SLUG,
+          schemaVersion: 1,
+          updatedAt: serverTimestamp(),
+        });
+        if (generation !== authGenRef.current || seq !== writeSeqRef.current ||
+            auth?.currentUser?.uid !== uid) return;
+        inFlightWriteRef.current = null;
+        lastSyncedSnapshotRef.current = next;
+        persist(STORAGE_KEY_SYNC_BASELINE, { uid, checked: next });
+        if (isSameChecked(latestCheckedRef.current, next)) setSyncStatus("saved");
+      } catch {
+        if (generation !== authGenRef.current || seq !== writeSeqRef.current ||
+            auth?.currentUser?.uid !== uid) return;
+        cancelSave();
+        lastSyncedSnapshotRef.current = null;
+        inFlightWriteRef.current = null;
+        setSyncError("Could not save progress to the cloud. Check your connection and retry.");
+        setSyncStatus("issue");
+      }
+    })();
+    return write.done;
+  }, [cancelSave]);
+
+  const scheduleCloudWrite = useCallback(() => {
+    cancelSave();
+    // Also compare with a pending write: an undo must still be sent if that write
+    // changes the cloud away from the state the player just restored.
+    const pending = inFlightWriteRef.current;
+    const expected = pending?.checked ?? lastSyncedSnapshotRef.current;
+    if (!expected) return;
+    if (isSameChecked(latestCheckedRef.current, expected)) {
+      if (!pending) setSyncStatus("saved");
+      return;
+    }
+    setSyncStatus("syncing");
+    saveTimerRef.current = window.setTimeout(writeCloud, SAVE_DEBOUNCE_MS);
+  }, [cancelSave, writeCloud]);
+
+  const acceptCloud = useCallback((uid: string, cloud: CheckedMap, next: CheckedMap) => {
+    lastSyncedSnapshotRef.current = cloud;
+    setCloudConflict(null);
+    applyLocal(next);
+    if (isSameChecked(cloud, next)) {
+      persist(STORAGE_KEY_SYNC_BASELINE, { uid, checked: cloud });
+      setSyncStatus("saved");
+    } else {
+      scheduleCloudWrite();
+    }
+  }, [applyLocal, scheduleCloudWrite]);
+
+  const loadCloudProgress = useCallback(async (uid: string) => {
+    invalidateCloud();
+    const generation = authGenRef.current;
+    setCloudConflict(null);
+    setSyncError(null);
+    setSyncStatus("loading-cloud");
+
+    try {
+      const snapshot = await getDoc(guideDocRef(uid));
+      if (generation !== authGenRef.current || auth?.currentUser?.uid !== uid) return;
+
+      const cloud = parseCloudProgressDoc(snapshot.data(), GUIDE_SLUG);
+      if (cloud === null) {
+        setSyncError("Your cloud progress uses a save format this guide can't read. Cloud sync is paused and your saves haven't been changed.");
+        setSyncStatus("issue");
+        return;
+      }
+      if (snapshot.metadata.fromCache) {
+        setSyncError("Could not reach the cloud. Check your connection and retry.");
+        setSyncStatus("issue");
+        return;
+      }
+
+      const stored = readStored(STORAGE_KEY_SYNC_BASELINE);
+      const baseline = resolveSyncBaseline(uid, snapshot.exists(), stored);
+
+      const result = reconcileSyncState(latestCheckedRef.current, cloud, baseline);
+      if (result.status === "conflict") {
+        setCloudConflict({ generation, cloud, baseline });
+        setSyncStatus("conflict");
+      } else {
+        acceptCloud(uid, cloud, result.next);
+      }
+    } catch {
+      if (generation !== authGenRef.current || auth?.currentUser?.uid !== uid) return;
+      setSyncError("Could not load cloud progress. Check your connection and retry.");
+      setSyncStatus("issue");
+    }
+  }, [acceptCloud, invalidateCloud]);
+
+  useEffect(() => {
+    if (!auth) return;
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      activeUidRef.current = nextUser?.uid ?? null;
+      setUser(nextUser);
+      setAuthError(null);
+      setAuthNotice(null);
+      setAuthStatus(nextUser ? "signed-in" : "signed-out");
+      if (nextUser) {
+        void loadCloudProgress(nextUser.uid);
+      } else {
+        invalidateCloud();
+        setCloudConflict(null);
+        setSyncError(null);
+        setSyncStatus("local");
+      }
+    });
+    return () => {
+      unsubscribe();
+      invalidateCloud();
+      activeUidRef.current = null;
+    };
+  }, [invalidateCloud, loadCloudProgress]);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") void writeCloud();
+    };
+    window.addEventListener("pagehide", writeCloud);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("pagehide", writeCloud);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [writeCloud]);
+
+  const setCheck = useCallback((key: string, next?: boolean) => {
+    if (!isSaveKey(key)) return;
+    const previous = latestCheckedRef.current;
+    const current = Object.hasOwn(previous, key);
+    const value = next ?? !current;
+    if (value === current) return;
+    if (value && Object.keys(previous).length >= MAX_CHECKED_KEYS) return;
+    const updated = Object.assign(Object.create(null) as CheckedMap, previous);
+    if (value) updated[key] = true;
+    else delete updated[key];
+    applyLocal(updated);
+    scheduleCloudWrite();
+  }, [applyLocal, scheduleCloudWrite]);
+
+  const replaceChecked = useCallback((next: CheckedMap) => {
+    if (!activeUidRef.current) {
+      // Signed-out clears or imports must not silently overwrite cloud progress on next sign-in.
+      removeStored(STORAGE_KEY_SYNC_BASELINE);
+    }
+    applyLocal(sanitizeCheckedMap(next));
+    scheduleCloudWrite();
+  }, [applyLocal, scheduleCloudWrite]);
+
+  const authenticate = useCallback(async (action: (client: Auth) => Promise<unknown>, notice?: string) => {
+    setAuthNotice(null);
+    setAuthError(null);
+    if (!auth) {
+      setAuthError("Cloud sync is unavailable.");
+      return;
+    }
+    const generation = authGenRef.current;
+    try {
+      await action(auth);
+      if (notice && generation === authGenRef.current) setAuthNotice(notice);
+    } catch (error) {
+      if (generation === authGenRef.current) setAuthError(toUserMessage(error));
+      throw error;
+    }
+  }, []);
+
+  const signInWithEmail = useCallback((email: string, password: string) =>
+    authenticate((client) => signInWithEmailAndPassword(client, email, password)), [authenticate]);
+  const createAccountWithEmail = useCallback((email: string, password: string) =>
+    authenticate((client) => createUserWithEmailAndPassword(client, email, password)), [authenticate]);
+  const resetPassword = useCallback((email: string) => authenticate(
+    (client) => sendPasswordResetEmail(client, email),
+    "If an account exists for that address, you’ll receive a password reset email.",
+  ), [authenticate]);
+  const signInWithGoogle = useCallback(async () => {
+    const provider = googleProvider;
+    if (provider) await authenticate((client) => signInWithPopup(client, provider));
+  }, [authenticate]);
+
+  const signOut = useCallback(async () => {
+    const uid = activeUidRef.current;
+    if (!uid) return;
+    const generation = authGenRef.current;
+    // Firestore can wait indefinitely for an offline write to be acknowledged.
+    // Share one bounded deadline across any follow-up edits made while flushing.
+    const deadlineAt = Date.now() + SIGN_OUT_FLUSH_MS;
+    while (auth?.currentUser?.uid === uid && authGenRef.current === generation) {
+      const pending = writeCloud();
+      if (!pending) break;
+      const remainingMs = deadlineAt - Date.now();
+      if (remainingMs <= 0) break;
+      let timedOut = false;
+      let timer: number | undefined;
+      const timeout = new Promise<void>((resolve) => {
+        timer = window.setTimeout(() => {
+          timedOut = true;
+          resolve();
+        }, remainingMs);
+      });
+      await Promise.race([pending, timeout]);
+      window.clearTimeout(timer);
+      if (timedOut) break;
+    }
+    if (auth?.currentUser?.uid !== uid || authGenRef.current !== generation) return;
+    await authenticate(firebaseSignOut);
+  }, [authenticate, writeCloud]);
+
+  const retrySync = useCallback(async () => {
+    const uid = activeUidRef.current;
+    if (uid && auth?.currentUser?.uid === uid) await loadCloudProgress(uid);
+  }, [loadCloudProgress]);
+
+  const syncConflict = useMemo(() => cloudConflict &&
+    describeSyncConflict(checked, cloudConflict.cloud, cloudConflict.baseline), [checked, cloudConflict]);
+
+  const resolveSyncConflict = useCallback(async (choice: SyncConflictChoice) => {
+    const uid = activeUidRef.current;
+    if (!uid || auth?.currentUser?.uid !== uid || !cloudConflict ||
+        cloudConflict.generation !== authGenRef.current || lastSyncedSnapshotRef.current) return;
+    const { cloud, baseline } = cloudConflict;
+    const local = latestCheckedRef.current;
+    const next = choice === "cloud" ? cloud : choice === "local" ? local :
+      describeSyncConflict(local, cloud, baseline).merged;
+    acceptCloud(uid, cloud, next);
+  }, [acceptCloud, cloudConflict]);
+
+  const value = useMemo<ProgressContextValue>(() => ({
+    checked, setCheck, replaceChecked, user, authStatus, syncStatus, authError, authNotice,
+    syncError, syncConflict, signInWithEmail, createAccountWithEmail, resetPassword,
+    signInWithGoogle, signOut, resolveSyncConflict, retrySync,
+  }), [
+    checked, setCheck, replaceChecked, user, authStatus, syncStatus, authError, authNotice,
+    syncError, syncConflict, signInWithEmail, createAccountWithEmail, resetPassword,
+    signInWithGoogle, signOut, resolveSyncConflict, retrySync,
+  ]);
+
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
+}
+
+export function useProgress() {
   const context = useContext(ProgressContext);
-  if (!context) {
-    throw new Error("useProgress must be used within ProgressProvider");
-  }
+  if (!context) throw new Error("useProgress must be used within ProgressProvider");
   return context;
-};
+}
