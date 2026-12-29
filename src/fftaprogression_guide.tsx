@@ -17,6 +17,7 @@ import {
   Compass,
   Download,
   MapPin,
+  Scale,
   Search,
   Trash2,
   Upload,
@@ -63,6 +64,8 @@ import {
 } from "./data/guide";
 import { AccessibleDialog } from "./components/AccessibleDialog";
 import type { EncyclopediaTab } from "./components/EncyclopediaView";
+import { JudgeIllumination } from "./components/JudgeIllumination";
+import { LedgerText } from "./components/LedgerText";
 import { PerfectIvaliceSvg } from "./components/PerfectIvaliceSvg";
 import { ThemeToggle } from "./components/ThemeToggle";
 
@@ -90,7 +93,7 @@ const STORAGE_KEY_VIEW = "fftaProgress.view";
 const INITIAL_GLOBAL_MISSIONS_CAP = 60;
 const SCHEMATIC_SLOTS = new Set([2, 4, 5, 6, 8, 12, 13, 14, 17, 18, 19, 22, 23, 24, 25]);
 const CHECKBOX_FOCUS_RING =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-amber-300";
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold";
 
 const keyify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const pct = (a: number, b: number) => (b === 0 ? 0 : Math.round((a / b) * 100));
@@ -142,14 +145,13 @@ function renderStrategyParagraph(paragraph: string, keyPrefix: string): React.Re
   const parts = paragraph.split(/\*([^*]+)\*/g);
   return parts.map((segment, index) =>
     index % 2 === 1 ? (
-      <em
-        key={`${keyPrefix}-em-${index}`}
-        className="font-medium not-italic text-indigo-950 underline decoration-indigo-300/70 underline-offset-2 dark:text-amber-200 dark:decoration-amber-500/50"
-      >
+      <em key={`${keyPrefix}-em-${index}`} className="codex-ability">
         {segment}
       </em>
     ) : (
-      <React.Fragment key={`${keyPrefix}-tx-${index}`}>{segment}</React.Fragment>
+      <React.Fragment key={`${keyPrefix}-tx-${index}`}>
+        <LedgerText>{segment}</LedgerText>
+      </React.Fragment>
     ),
   );
 }
@@ -161,7 +163,7 @@ function renderStrategyBlocks(strategy: string, missionNumber: number): React.Re
     .map((p) => p.trim())
     .filter(Boolean);
   return paragraphs.map((paragraph, index) => (
-    <p key={`strat-${missionNumber}-${index}`} className="text-sm leading-relaxed text-stone-800 dark:text-slate-200">
+    <p key={`strat-${missionNumber}-${index}`} className="codex-prose">
       {renderStrategyParagraph(paragraph, `strat-${missionNumber}-${index}`)}
     </p>
   ));
@@ -204,40 +206,40 @@ type CollapsibleTwoTablesProps<L extends Row, R extends Row> = {
 
 const toneDefaults = {
   neutral: {
-    border: "border-stone-300 dark:border-slate-700",
-    text: "text-stone-900 dark:text-slate-100",
-    rowBg: "bg-[#fcfaf5] dark:bg-slate-900/50",
-    headerBg: "bg-stone-100/90 dark:bg-slate-800/80",
+    border: "border-brass",
+    text: "text-ink",
+    rowBg: "bg-folio",
+    headerBg: "bg-folio-alt",
   },
   green: {
-    border: "border-emerald-600/40",
-    text: "text-emerald-950 dark:text-emerald-100",
-    rowBg: "bg-emerald-50/40 dark:bg-emerald-950/20",
-    headerBg: "bg-emerald-100/70 dark:bg-emerald-900/30",
+    border: "border-[#15734b] dark:border-[#34d399]",
+    text: "text-[#0e4f34] dark:text-[#bbf7d0]",
+    rowBg: "bg-[#f4fbf7] dark:bg-[#0f221d]",
+    headerBg: "bg-[#e5f5ec] dark:bg-[#0f2a22]",
   },
   blue: {
-    border: "border-blue-600/40",
-    text: "text-blue-950 dark:text-blue-100",
-    rowBg: "bg-blue-50/40 dark:bg-blue-950/20",
-    headerBg: "bg-blue-100/70 dark:bg-blue-900/30",
+    border: "border-[#1d4ed8] dark:border-[#60a5fa]",
+    text: "text-[#153482] dark:text-[#dbeafe]",
+    rowBg: "bg-[#f6f9ff] dark:bg-[#111e38]",
+    headerBg: "bg-[#e8f0fe] dark:bg-[#13264d]",
   },
   red: {
-    border: "border-rose-600/40",
-    text: "text-rose-950 dark:text-rose-100",
-    rowBg: "bg-rose-50/40 dark:bg-rose-950/20",
-    headerBg: "bg-rose-100/70 dark:bg-rose-900/30",
+    border: "border-[#b91c2e] dark:border-[#f87171]",
+    text: "text-[#7f1422] dark:text-[#fecdd3]",
+    rowBg: "bg-[#fff7f7] dark:bg-[#22121a]",
+    headerBg: "bg-[#fdeceb] dark:bg-[#33121b]",
   },
   amber: {
-    border: "border-amber-600/40",
-    text: "text-amber-950 dark:text-amber-100",
-    rowBg: "bg-amber-50/40 dark:bg-amber-950/20",
-    headerBg: "bg-amber-100/70 dark:bg-amber-900/30",
+    border: "border-[#b45309] dark:border-[#fbbf24]",
+    text: "text-[#6d3304] dark:text-[#fde68a]",
+    rowBg: "bg-[#fffaf0] dark:bg-[#1e1911]",
+    headerBg: "bg-[#fef3cf] dark:bg-[#2c1f0a]",
   },
   purple: {
-    border: "border-violet-600/40",
-    text: "text-violet-950 dark:text-violet-100",
-    rowBg: "bg-violet-50/40 dark:bg-violet-950/20",
-    headerBg: "bg-violet-100/70 dark:bg-violet-900/30",
+    border: "border-[#6d28d9] dark:border-[#a78bfa]",
+    text: "text-[#43207d] dark:text-[#ddd6fe]",
+    rowBg: "bg-[#f9f6ff] dark:bg-[#18142b]",
+    headerBg: "bg-[#efeafd] dark:bg-[#22183b]",
   },
 } as const;
 
@@ -269,10 +271,10 @@ function TableSection<T extends Row>({
   headerBgCls: string;
 }) {
   return (
-    <div className={`overflow-x-auto rounded-lg border ${borderCls}`}>
+    <div className={`overflow-x-auto rounded-[4px] border ${borderCls}`}>
       <table className="w-full min-w-[300px] table-auto border-separate border-spacing-0 text-sm">
         {title && (
-          <caption className={`border-b border-stone-300/70 px-3 py-2 text-center text-sm font-semibold dark:border-slate-700/70 ${textCls} ${headerBgCls}`}>
+          <caption className={`border-b border-brass-rule px-3 py-2 text-center font-display text-xs font-bold uppercase tracking-wider ${textCls} ${headerBgCls}`}>
             {title}
           </caption>
         )}
@@ -283,7 +285,7 @@ function TableSection<T extends Row>({
                 key={String(c.key)}
                 scope="col"
                 className={[
-                  "border-b border-r border-stone-300/70 px-3 py-2 text-left text-sm font-semibold last:border-r-0 dark:border-slate-700/70",
+                  "border-b border-r border-brass-rule px-3 py-2 text-left font-display text-xs font-bold uppercase tracking-wide last:border-r-0",
                   textCls,
                   c.className ?? "",
                 ].join(" ")}
@@ -320,7 +322,7 @@ function TableSection<T extends Row>({
                     <td
                       key={String(c.key)}
                       className={[
-                        "min-w-0 break-words whitespace-normal border-b border-r border-stone-200/80 px-3 py-2 align-top last:border-r-0 dark:border-slate-700/60",
+                        "min-w-0 break-words whitespace-normal border-b border-r border-brass-rule/80 px-3 py-2 align-top last:border-r-0",
                         rowBgCls,
                         c.className ?? "",
                       ].join(" ")}
@@ -360,13 +362,13 @@ function CollapsibleTwoTables<L extends Row, R extends Row>({
   const d = toneDefaults[tone];
 
   return (
-    <div className={`mb-3 overflow-hidden rounded-xl border ${d.border} ${className}`}>
+    <div className={`mb-3 overflow-hidden rounded-[4px] border ${d.border} ${className}`}>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={contentId}
         onClick={toggle}
-        className={`flex min-h-10 w-full items-center justify-between px-4 py-2.5 text-left text-sm font-semibold ${d.text} ${d.headerBg} transition-colors hover:brightness-95 dark:hover:brightness-125 ${CHECKBOX_FOCUS_RING}`}
+        className={`flex min-h-10 w-full cursor-pointer items-center justify-between px-4 py-2.5 text-left font-display text-xs font-bold uppercase tracking-wider ${d.text} ${d.headerBg} transition-colors hover:brightness-95 dark:hover:brightness-125 ${CHECKBOX_FOCUS_RING}`}
       >
         <span>{title}</span>
         {open ? (
@@ -494,9 +496,7 @@ function missionAcquisitionMask(missionNumber: number, checked: Record<string, b
 
 function Tag({ color, children }: { color: TrackerColor; children: React.ReactNode }) {
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium ring-1 ring-stone-950/10 dark:ring-white/10 ${TRACKER_PALETTE[color].badge}`}
-    >
+    <span data-tone={color} className={TRACKER_PALETTE[color].badge}>
       {children}
     </span>
   );
@@ -516,15 +516,17 @@ function ProgressBar({
   const percent = pct(done, total);
   const max = Math.max(total, 1);
   return (
-    <div className="text-xs">
-      <div className="mb-1 flex flex-wrap items-end justify-between gap-1">
-        <span className="font-medium text-stone-800 dark:text-slate-200">{label}</span>
-        <span className="text-stone-600 dark:text-slate-400">
+    <div data-tone={color} className="text-xs">
+      <div className="mb-1 flex flex-wrap items-end justify-between gap-1.5">
+        <span className="font-display text-[11px] font-bold uppercase tracking-wider text-ink">
+          {label}
+        </span>
+        <span className="font-mono text-xs font-medium text-ink-soft">
           {done}/{total} ({percent}%)
         </span>
       </div>
       <progress
-        className={`ffta-progress ${TRACKER_PALETTE[color].text}`}
+        className={`ffta-progress ${TRACKER_PALETTE[color].progress}`}
         value={Math.min(done, max)}
         max={max}
         aria-label={label}
@@ -538,7 +540,7 @@ function Panel({
   id,
   title,
   subtitle,
-  border,
+  border: _border,
   buttonColor,
   children,
   right,
@@ -561,30 +563,32 @@ function Panel({
 }) {
   const contentId = useId();
   const HeadingTag = headingLevel;
-  const panelBackground =
-    tone === "neutral" ? "bg-[#fcfaf5] dark:bg-slate-800/80" : TRACKER_PALETTE[tone].panel;
 
   return (
     <div
       id={id}
       tabIndex={id ? -1 : undefined}
-      className={`rounded-2xl border-l-4 p-2.5 ring-1 ring-stone-950/10 transition-colors sm:p-3.5 dark:ring-white/10 ${border} ${panelBackground}`}
+      data-tone={tone === "neutral" ? undefined : tone}
+      className="catalog-panel"
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <HeadingTag className="font-bold text-stone-900 dark:text-slate-100">{title}</HeadingTag>
+          <HeadingTag className="catalog-heading">{title}</HeadingTag>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-stone-700 dark:text-slate-300">{subtitle}</p>
+            <p className="mt-0.5 text-sm leading-snug text-ink-soft">
+              <LedgerText>{subtitle}</LedgerText>
+            </p>
           )}
         </div>
-        <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+        <div className="flex w-full items-center justify-between gap-2.5 sm:w-auto sm:justify-end">
           {right}
           <button
             type="button"
+            data-tone={tone === "neutral" ? "blue" : tone}
             aria-expanded={open}
             aria-controls={contentId}
             aria-label={`${open ? "Hide" : "Show"} ${title}`}
-            className={`${buttonColor} min-h-10 min-w-16 shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white ${CHECKBOX_FOCUS_RING}`}
+            className={`${buttonColor} min-w-18 shrink-0`}
             onClick={onToggle}
           >
             {open ? "Hide" : "Show"}
@@ -592,7 +596,7 @@ function Panel({
         </div>
       </div>
       <div id={contentId} hidden={!open}>
-        {open && <div className="mt-3">{children}</div>}
+        {open && <div className="mt-3.5">{children}</div>}
       </div>
     </div>
   );
@@ -632,46 +636,49 @@ const AcquisitionGoalCard = memo(function AcquisitionGoalCard({
     <li
       id={missionContext === undefined ? `global-goal-${goal.id}` : undefined}
       tabIndex={missionContext === undefined ? -1 : undefined}
-      className={`min-w-0 rounded-xl border ${colors.cardBorder} bg-white p-2.5 dark:bg-slate-800/90`}
+      data-tone={presentation.color}
+      className="folio-item min-w-0"
     >
       <div className="flex min-w-0 items-start gap-2.5">
         <input
           id={inputId}
           type="checkbox"
-          className={`mt-1 h-5 w-5 shrink-0 ${colors.accent} ${CHECKBOX_FOCUS_RING}`}
+          className={`mt-1 h-5 w-5 shrink-0 cursor-pointer ${colors.accent} ${CHECKBOX_FOCUS_RING}`}
           checked={done}
           onChange={(event) => setCheck(goalKey(goal), event.currentTarget.checked)}
           aria-label={`${copy.label}: ${obtainedAction} ${goal.item}`}
         />
-        <div className="min-w-0 flex-1 text-sm text-stone-800 dark:text-slate-200">
+        <div className="min-w-0 flex-1 text-base text-ink">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <label
               htmlFor={inputId}
-              className="min-w-0 cursor-pointer font-semibold text-stone-950 dark:text-slate-100"
+              className="min-w-0 cursor-pointer font-bold text-ink"
             >
               {goal.item}
             </label>
             {showPriority && <Tag color={presentation.color}>{copy.label}</Tag>}
           </div>
-          <p className="mt-1 text-sm leading-5 text-stone-700 dark:text-slate-300">
-            {copy.instruction}
+          <p className="mt-1 text-base leading-relaxed text-ink">
+            <LedgerText>{copy.instruction}</LedgerText>
           </p>
           {copy.note && (
-            <p className="mt-1 text-xs leading-5 text-stone-600 dark:text-slate-400">{copy.note}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+              <LedgerText>{copy.note}</LedgerText>
+            </p>
           )}
           <Suspense fallback={null}>
             <LazyMissionEquipmentDossiers item={goal.item} compact />
           </Suspense>
           {copy.expandable && (
-            <details className="mt-2 text-xs leading-5 marker:text-stone-500">
-              <summary className="inline-flex min-h-10 w-fit cursor-pointer items-center rounded-sm py-1 font-medium text-indigo-800 underline decoration-indigo-300 underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-amber-300 dark:decoration-amber-600 dark:focus-visible:outline-amber-300">
+            <details className="mt-2 text-sm leading-relaxed">
+              <summary className="inline-flex min-h-10 w-fit cursor-pointer items-center rounded-[3px] py-1 font-semibold text-cobalt underline decoration-brass-rule underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:text-gold dark:focus-visible:outline-gold">
                 {goal.kind === "capture" || goal.kind === "blue-magic"
                   ? "Available encounters and details"
                   : copy.otherOpportunities.length
                     ? "Other opportunities and details"
                     : "More details"}
               </summary>
-              <div className="mt-1 space-y-2 border-l-2 border-stone-300 pl-3 dark:border-slate-600">
+              <div className="mt-1 space-y-2 border-l-2 border-brass pl-3">
                 {copy.otherOpportunities.length > 0 && (
                   <div>
                     <p className="font-semibold">
@@ -768,10 +775,10 @@ const MissionAcquisitionList = memo(function MissionAcquisitionList({
           <div
             key={group}
             role="group"
-            className={`rounded-lg border-l-2 ${presentation.border} pl-2.5`}
+            className={`rounded-[4px] border-l-3 ${presentation.border} pl-3`}
             aria-label={titleFor(group, groupGoals)}
           >
-            <p className={`mb-1 text-xs font-semibold ${headingColor}`}>
+            <p className={`mb-1.5 font-display text-xs font-bold uppercase tracking-wider ${headingColor}`}>
               {titleFor(group, groupGoals)}
             </p>
             <ul className="space-y-2">
@@ -789,14 +796,15 @@ const MissionAcquisitionList = memo(function MissionAcquisitionList({
         );
       })}
       {preparations.length > 0 && (
-        <div role="group" aria-label="Recruitment preparation" className="rounded-lg border-l-2 border-amber-600 pl-2.5">
-          <p className="mb-1 text-xs font-semibold text-amber-900 dark:text-amber-300">
+        <div role="group" aria-label="Recruitment preparation" className="rounded-[4px] border-l-3 border-gold pl-3">
+          <p className="mb-1 font-display text-xs font-bold uppercase tracking-wider text-gold">
             Recruitment preparation
           </p>
-          <ul className="space-y-1 text-xs leading-5 text-stone-700 dark:text-slate-300">
+          <ul className="space-y-1 text-sm leading-relaxed text-ink">
             {preparations.map(({ goal, source }) => (
               <li key={`prep-${missionNumber}-${goal.id}-${source.recordId}`}>
-                <span className="font-semibold">{goal.item}:</span> {recruitmentPreparation(goal)}
+                <span className="font-bold">{goal.item}:</span>{" "}
+                <LedgerText>{recruitmentPreparation(goal)}</LedgerText>
               </li>
             ))}
           </ul>
@@ -855,28 +863,28 @@ const ChapterAcquisitionRow = memo(function ChapterAcquisitionRow({
   );
 
   return (
-    <li className={`rounded-xl border ${colors.cardBorder} bg-white p-2.5 dark:bg-slate-800/90`}>
+    <li data-tone={presentation.color} className="folio-item">
       <div className="flex min-w-0 items-start gap-2.5">
         <input
           id={inputId}
           type="checkbox"
-          className={`mt-1 h-5 w-5 shrink-0 ${colors.accent} ${CHECKBOX_FOCUS_RING}`}
+          className={`mt-1 h-5 w-5 shrink-0 cursor-pointer ${colors.accent} ${CHECKBOX_FOCUS_RING}`}
           checked={done}
           onChange={(event) => setCheck(goalKey(goal), event.currentTarget.checked)}
           aria-label={`${copy.label}: ${obtainedAction} ${goal.item}`}
         />
-        <div className="min-w-0 flex-1 text-sm">
+        <div className="min-w-0 flex-1 text-base">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <label
               htmlFor={inputId}
-              className="min-w-0 cursor-pointer font-semibold text-stone-950 dark:text-slate-100"
+              className="min-w-0 cursor-pointer font-bold text-ink"
             >
               {goal.item}
             </label>
             <Tag color={presentation.color}>{copy.label}</Tag>
           </div>
-          <p className="mt-1 text-xs leading-5 text-stone-700 dark:text-slate-300">
-            {copy.instruction}
+          <p className="mt-1 text-sm leading-relaxed text-ink">
+            <LedgerText>{copy.instruction}</LedgerText>
           </p>
           <Suspense fallback={null}>
             <LazyInlineAcquisitionDetails
@@ -905,7 +913,6 @@ const BlueMagicRow = memo(function BlueMagicRow({
 }) {
   const inputId = useId();
   const storeKey = blueKeyByName.get(entry.name) ?? keyify(`blue:${entry.name}`);
-  const cardBorder = TRACKER_PALETTE[TRACKER_COLOR.blueMagic].cardBorder;
   const clans = entry.sources.filter((s) => s.type === "Clan");
   const missions = entry.sources.filter((s) => s.type === "Mission");
   const turfs = entry.sources.filter((s) => s.type === "Turf");
@@ -913,33 +920,37 @@ const BlueMagicRow = memo(function BlueMagicRow({
   const body = (
     <>
       {entry.desc && (
-        <div className="mt-0.5 text-sm text-stone-800 dark:text-slate-200">{entry.desc}</div>
+        <div className="mt-0.5 text-base text-ink">
+          <LedgerText>{entry.desc}</LedgerText>
+        </div>
       )}
-      <div className="mt-1 space-y-1 text-xs text-stone-700 dark:text-slate-300">
+      <div className="mt-1 space-y-1 text-sm text-ink-soft">
         <div>
-          <span className="font-semibold text-stone-900 dark:text-slate-100">From:</span>{" "}
+          <span className="font-semibold text-ink">From:</span>{" "}
           {entry.from.join(", ")}
         </div>
         {clans.length > 0 && (
           <div>
-            <span className="font-semibold text-stone-900 dark:text-slate-100">Clans:</span>{" "}
+            <span className="font-semibold text-ink">Clans:</span>{" "}
             {clans.map((s) => s.name).join(", ")}
           </div>
         )}
         {missions.length > 0 && (
           <div>
-            <span className="font-semibold text-stone-900 dark:text-slate-100">Missions:</span>{" "}
-            {missions.map((s) => s.name).join(", ")}
+            <span className="font-semibold text-ink">Missions:</span>{" "}
+            <LedgerText>{missions.map((s) => s.name).join(", ")}</LedgerText>
           </div>
         )}
         {turfs.length > 0 && (
           <div>
-            <span className="font-semibold text-stone-900 dark:text-slate-100">Turf Defense:</span>{" "}
+            <span className="font-semibold text-ink">Turf Defense:</span>{" "}
             {turfs.map((s) => s.name).join(", ")}
           </div>
         )}
         {entry.notes && (
-          <div className="italic text-stone-700 dark:text-slate-300">{entry.notes}</div>
+          <div className="italic text-ink-soft">
+            <LedgerText>{entry.notes}</LedgerText>
+          </div>
         )}
       </div>
       <Suspense fallback={null}>
@@ -952,13 +963,14 @@ const BlueMagicRow = memo(function BlueMagicRow({
     <li
       id={anchorPrefix ? `${anchorPrefix}-${keyify(entry.name)}` : undefined}
       tabIndex={anchorPrefix ? -1 : undefined}
-      className={`rounded-xl border bg-white p-2.5 whitespace-pre-line dark:bg-slate-800/90 ${cardBorder}`}
+      data-tone={TRACKER_COLOR.blueMagic}
+      className="folio-item whitespace-pre-line"
     >
       <div className="flex items-start gap-2.5">
         <input
           id={inputId}
           type="checkbox"
-          className={`mt-1 h-4 w-4 shrink-0 accent-blue-600 dark:accent-blue-400 ${CHECKBOX_FOCUS_RING}`}
+          className={`mt-1 h-4 w-4 shrink-0 cursor-pointer ${CHECKBOX_FOCUS_RING}`}
           checked={isChecked}
           onChange={() => setCheck(storeKey)}
           aria-label={`Learn ${entry.name}`}
@@ -966,16 +978,16 @@ const BlueMagicRow = memo(function BlueMagicRow({
         <div className="min-w-0 flex-1">
           <label
             htmlFor={inputId}
-            className="block w-fit cursor-pointer select-none font-semibold text-blue-800 dark:text-blue-300"
+            className="flex w-fit cursor-pointer select-none flex-wrap items-center gap-2 font-bold text-[#153482] dark:text-[#93c5fd]"
           >
-            {entry.name}{" "}
-            <span className="text-xs font-normal text-stone-600 dark:text-slate-400">
+            <span>{entry.name}</span>
+            <span data-tone="blue" className="law-badge">
               MP {entry.mp}
             </span>
           </label>
           {isChecked ? (
             <details className="mt-1">
-              <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-indigo-800 underline underline-offset-2 dark:text-amber-300">
+              <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
                 Show spell sources &amp; enemy dossier
               </summary>
               <div className="mt-1">{body}</div>
@@ -1002,11 +1014,10 @@ const CaptureRow = memo(function CaptureRow({
 }) {
   const inputId = useId();
   const storeKey = capKeyByMonster.get(entry.monster) ?? keyify(`cap:${entry.monster}`);
-  const cardBorder = TRACKER_PALETTE[TRACKER_COLOR.captures].cardBorder;
 
   const body = (
     <>
-      <div className="mt-1 space-y-1 text-xs text-stone-800 dark:text-slate-200">
+      <div className="mt-1 space-y-1 text-sm text-ink">
         {entry.clans && entry.clans.length > 0 && (
           <div>
             <span className="font-semibold">Random Battles:</span>
@@ -1022,7 +1033,9 @@ const CaptureRow = memo(function CaptureRow({
             <span className="font-semibold">Missions:</span>
             <ul className="ml-4 list-inside list-disc">
               {entry.missions.map((m) => (
-                <li key={m}>{m}</li>
+                <li key={m}>
+                  <LedgerText>{m}</LedgerText>
+                </li>
               ))}
             </ul>
           </div>
@@ -1044,7 +1057,7 @@ const CaptureRow = memo(function CaptureRow({
               {entry.enjoys.map((e) => (
                 <li key={e.item}>
                   {e.item}{" "}
-                  <span className="text-stone-600 dark:text-slate-400">
+                  <span className="font-mono text-xs text-ink-soft">
                     (Affection +{e.aff})
                   </span>
                 </li>
@@ -1059,7 +1072,7 @@ const CaptureRow = memo(function CaptureRow({
               {entry.spits.map((e) => (
                 <li key={e.item}>
                   {e.item}{" "}
-                  <span className="text-stone-600 dark:text-slate-400">
+                  <span className="font-mono text-xs text-ink-soft">
                     (Affection +{e.aff})
                   </span>
                 </li>
@@ -1069,8 +1082,8 @@ const CaptureRow = memo(function CaptureRow({
         )}
       </div>
       {entry.notes && (
-        <div className="mt-1 text-xs italic text-stone-700 dark:text-slate-300">
-          {entry.notes}
+        <div className="mt-1 text-sm italic text-ink-soft">
+          <LedgerText>{entry.notes}</LedgerText>
         </div>
       )}
       <Suspense fallback={null}>
@@ -1083,13 +1096,14 @@ const CaptureRow = memo(function CaptureRow({
     <li
       id={anchorPrefix ? `${anchorPrefix}-${keyify(entry.monster)}` : undefined}
       tabIndex={anchorPrefix ? -1 : undefined}
-      className={`rounded-xl border bg-white p-2.5 whitespace-pre-line dark:bg-slate-800/90 ${cardBorder}`}
+      data-tone={TRACKER_COLOR.captures}
+      className="folio-item whitespace-pre-line"
     >
       <div className="flex items-start gap-2.5">
         <input
           id={inputId}
           type="checkbox"
-          className={`mt-1 h-4 w-4 shrink-0 accent-emerald-600 dark:accent-emerald-400 ${CHECKBOX_FOCUS_RING}`}
+          className={`mt-1 h-4 w-4 shrink-0 cursor-pointer ${CHECKBOX_FOCUS_RING}`}
           checked={isChecked}
           onChange={() => setCheck(storeKey)}
           aria-label={`Capture ${entry.monster}`}
@@ -1097,16 +1111,16 @@ const CaptureRow = memo(function CaptureRow({
         <div className="min-w-0 flex-1">
           <label
             htmlFor={inputId}
-            className="block w-fit cursor-pointer select-none font-semibold text-emerald-800 dark:text-emerald-300"
+            className="flex w-fit cursor-pointer select-none flex-wrap items-center gap-2 font-bold text-[#0e4f34] dark:text-[#6ee7b7]"
           >
-            {entry.monster}{" "}
-            <span className="text-xs font-normal text-stone-600 dark:text-slate-400">
+            <span>{entry.monster}</span>
+            <span className="font-mono text-xs font-normal text-ink-soft">
               ({entry.family})
             </span>
           </label>
           {isChecked ? (
             <details className="mt-1">
-              <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-indigo-800 underline underline-offset-2 dark:text-amber-300">
+              <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
                 Show Monster Bank feeding &amp; locations
               </summary>
               <div className="mt-1">{body}</div>
@@ -1123,7 +1137,7 @@ const CaptureRow = memo(function CaptureRow({
 function KV({ l, v }: { l: string; v?: string }) {
   return v ? (
     <div>
-      <span className="font-semibold text-stone-900 dark:text-slate-100">{l}:</span> {v}
+      <span className="font-semibold text-ink">{l}:</span> <LedgerText>{v}</LedgerText>
     </div>
   ) : null;
 }
@@ -1131,10 +1145,12 @@ function KV({ l, v }: { l: string; v?: string }) {
 function BulletList({ l, a }: { l: string; a?: string[] }) {
   return a && a.length > 0 ? (
     <div>
-      <div className="font-semibold text-stone-900 dark:text-slate-100">{l}:</div>
+      <div className="font-semibold text-ink">{l}:</div>
       <ul className="list-inside list-disc">
         {a.map((s, i) => (
-          <li key={`${l}-${i}-${s}`}>{s}</li>
+          <li key={`${l}-${i}-${s}`}>
+            <LedgerText>{s}</LedgerText>
+          </li>
         ))}
       </ul>
     </div>
@@ -1154,12 +1170,11 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
 }) {
   const inputId = useId();
   const storeKey = questKeyByNumber.get(mission.number) ?? keyify(`quest-global:${mission.number}`);
-  const cardBorder = TRACKER_PALETTE[TRACKER_COLOR.missions].cardBorder;
   const itemDossierNames = missionItemDossierNamesByNumber.get(mission.number);
 
   const detailsBody = (
     <>
-      <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-stone-600 dark:text-slate-400">
+      <div className="mt-1 flex flex-wrap gap-1.5 font-mono text-xs text-ink-soft">
         <span>{mission.type}</span>
         {mission.location && <span>· {mission.location}</span>}
         {mission.difficulty && <span>· {mission.difficulty}</span>}
@@ -1167,9 +1182,9 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
         {mission.dispatch_time && <span>· Dispatch: {mission.dispatch_time}</span>}
       </div>
       {mission.description && (
-        <div className="mt-1 text-sm text-stone-800 dark:text-slate-200">{mission.description}</div>
+        <div className="mt-1 text-base text-ink">{mission.description}</div>
       )}
-      <div className="mt-1.5 space-y-1 text-xs text-stone-800 dark:text-slate-200">
+      <div className="mt-1.5 space-y-1 text-sm text-ink">
         <KV l="Required Job" v={mission.req_job} />
         <KV l="Forbidden Job" v={mission.forbidden_job} />
         <KV l="Required Skill" v={mission.req_skill} />
@@ -1195,13 +1210,14 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
     <li
       id={`global-mission-${mission.number}`}
       tabIndex={-1}
-      className={`rounded-xl border bg-white p-2.5 whitespace-pre-line dark:bg-slate-800/90 ${cardBorder}`}
+      data-tone={TRACKER_COLOR.missions}
+      className="folio-item whitespace-pre-line"
     >
       <div className="flex items-start gap-2.5">
         <input
           id={inputId}
           type="checkbox"
-          className={`mt-1 h-4 w-4 shrink-0 accent-amber-600 dark:accent-amber-400 ${CHECKBOX_FOCUS_RING}`}
+          className={`mt-1 h-4 w-4 shrink-0 cursor-pointer ${CHECKBOX_FOCUS_RING}`}
           checked={isChecked}
           onChange={() => setCheck(storeKey)}
           aria-label={`Mark mission #${String(mission.number).padStart(3, "0")} ${mission.name} complete`}
@@ -1209,13 +1225,16 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
         <div className="min-w-0 flex-1">
           <label
             htmlFor={inputId}
-            className="block w-fit cursor-pointer font-semibold text-amber-900 dark:text-amber-300"
+            className="block w-fit cursor-pointer font-bold text-ink"
           >
-            #{String(mission.number).padStart(3, "0")} — {mission.name}
+            <span className="ledger-number text-gold">
+              #{String(mission.number).padStart(3, "0")}
+            </span>{" "}
+            — {mission.name}
           </label>
           {isChecked ? (
             <details className="mt-1">
-              <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-indigo-800 underline underline-offset-2 dark:text-amber-300">
+              <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
                 Show completed mission details &amp; dossiers
               </summary>
               <div className="mt-1">{detailsBody}</div>
@@ -1259,9 +1278,9 @@ const SideMissionRow = memo(function SideMissionRow({
         setCheck={setCheck}
         chronologicallyAvailable={chronologicallyAvailable}
       />
-      <div className="mt-2 space-y-1.5 text-xs text-stone-700 dark:text-slate-300">
+      <div className="mt-2 space-y-1.5 text-sm text-ink">
         {mission.description && (
-          <p className="text-sm leading-relaxed text-stone-800 dark:text-slate-200">
+          <p className="text-base leading-relaxed text-ink">
             {mission.description}
           </p>
         )}
@@ -1285,54 +1304,58 @@ const SideMissionRow = memo(function SideMissionRow({
     <li
       id={`chapter-mission-${num}`}
       tabIndex={-1}
-      className="space-y-2 rounded-xl bg-white p-3 ring-1 ring-stone-950/10 dark:bg-slate-800/90 dark:ring-white/10"
+      data-tone={TRACKER_COLOR.sidequests}
+      className="folio-item space-y-2"
     >
       <div className="flex w-full items-start gap-2.5">
         <input
           id={inputId}
           type="checkbox"
-          className={`mt-1 h-4 w-4 shrink-0 accent-amber-600 dark:accent-amber-400 ${CHECKBOX_FOCUS_RING}`}
+          className={`mt-1 h-4 w-4 shrink-0 cursor-pointer ${CHECKBOX_FOCUS_RING}`}
           checked={isChecked}
           onChange={() => setCheck(storeKey)}
           aria-label={labelText}
         />
-        <div className="min-w-0 flex-1 text-stone-800 dark:text-slate-200">
+        <div className="min-w-0 flex-1 text-ink">
           {mission ? (
             <>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <label
                   htmlFor={inputId}
-                  className="block w-fit cursor-pointer font-semibold text-stone-950 dark:text-slate-100"
+                  className="block w-fit cursor-pointer font-bold text-ink"
                 >
-                  #{String(mission.number).padStart(3, "0")} — {mission.name}
+                  <span className="ledger-number text-gold">
+                    #{String(mission.number).padStart(3, "0")}
+                  </span>{" "}
+                  — {mission.name}
                 </label>
-                <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-stone-700 dark:bg-slate-700 dark:text-slate-200">
+                <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                   {mission.type}
                 </span>
                 {mission.location && (
-                  <span className="text-xs text-stone-600 dark:text-slate-400">
+                  <span className="font-mono text-xs text-ink-soft">
                     {mission.location}
                   </span>
                 )}
                 {mission.difficulty && (
-                  <span className="text-xs text-stone-600 dark:text-slate-400">
+                  <span className="font-mono text-xs text-ink-soft">
                     · {mission.difficulty}
                   </span>
                 )}
                 {mission.cost && (
-                  <span className="text-xs text-stone-600 dark:text-slate-400">
+                  <span className="font-mono text-xs text-ink-soft">
                     · {mission.cost}
                   </span>
                 )}
                 {mission.dispatch_time && (
-                  <span className="text-xs font-medium text-indigo-800 dark:text-amber-300">
+                  <span className="font-mono text-xs font-medium text-cobalt dark:text-gold">
                     · {mission.dispatch_time}
                   </span>
                 )}
               </div>
               {isChecked ? (
                 <details className="mt-1">
-                  <summary className="inline-flex min-h-9 cursor-pointer items-center text-xs font-medium text-indigo-800 underline underline-offset-2 dark:text-amber-300">
+                  <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
                     Show completed mission details &amp; dossiers
                   </summary>
                   <div className="mt-1">{missionBody}</div>
@@ -1342,7 +1365,9 @@ const SideMissionRow = memo(function SideMissionRow({
               )}
             </>
           ) : (
-            <div className="font-semibold">#{String(num).padStart(3, "0")} — Unknown mission</div>
+            <div className="font-semibold">
+              <span className="ledger-number">#{String(num).padStart(3, "0")}</span> — Unknown mission
+            </div>
           )}
         </div>
       </div>
@@ -1875,186 +1900,240 @@ const FFTAProgressionGuide: React.FC = () => {
   );
 
   return (
-    <div className="mx-auto w-full transition-colors">
-      {/* Ivalice Grimoire Header */}
-      <header
-        role="banner"
-        className="rounded-2xl bg-gradient-to-br from-[#232952] via-[#2f2b5e] to-[#4c2b56] p-5 text-white shadow-md ring-1 ring-amber-200/20 sm:p-6"
-      >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-widest text-amber-200/90">
-              Ivalice Clan Ledger · GBA 100% Route
-            </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-              Final Fantasy Tactics Advance
-            </h1>
-            <p className="mt-1 text-sm text-indigo-100/90">
-              300 Missions · Missables &amp; Steals · Blue Magic · Captures · Perfect Ivalice Map · Full Encyclopedia
-            </p>
+    <>
+      {/* Persistent Cobalt Judge Top Rail with Hub Back-Link */}
+      <header role="banner" className="judge-rail">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              className="rail-control hub-back-link min-h-11"
+            >
+              ← All Guides
+            </a>
+            <span className="hidden items-center gap-1.5 border-l border-[#fbbf24]/35 pl-2.5 font-display text-xs font-bold uppercase tracking-widest text-[#fde68a] md:inline-flex">
+              <Scale className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>St. Ivalice Judge Codex</span>
+            </span>
           </div>
+
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={openPalette}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+              className="rail-control min-h-11 cursor-pointer"
               aria-label="Search guide (Ctrl+K)"
             >
-              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Search className="h-4 w-4 shrink-0 text-[#fde68a]" aria-hidden="true" />
               <span>Search</span>
-              <kbd className="hidden rounded bg-black/30 px-1.5 py-0.5 text-[11px] font-semibold text-amber-100 sm:inline">
+              <kbd className="hidden rounded-[3px] border border-[#fbbf24]/40 bg-[#081124]/60 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#fde68a] sm:inline">
                 Ctrl+K
               </kbd>
             </button>
-            <ThemeToggle />
+            <ThemeToggle className="min-h-11" />
             <AuthSyncControl formatProgressKey={formatProgressKey} />
           </div>
         </div>
-
-        {/* Mode Navigation Tabs */}
-        <nav
-          aria-label="Guide sections"
-          className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4"
-        >
-          <button
-            type="button"
-            onClick={() => setActiveSurface("walkthrough")}
-            aria-current={activeSurface === "walkthrough" ? "page" : undefined}
-            className={[
-              "inline-flex min-h-10 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300",
-              activeSurface === "walkthrough"
-                ? "bg-amber-300 text-stone-950 shadow-sm"
-                : "bg-white/10 text-white hover:bg-white/20",
-            ].join(" ")}
-          >
-            <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Walkthrough &amp; Checklists</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveSurface("encyclopedia")}
-            aria-current={activeSurface === "encyclopedia" ? "page" : undefined}
-            className={[
-              "inline-flex min-h-10 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300",
-              activeSurface === "encyclopedia"
-                ? "bg-amber-300 text-stone-950 shadow-sm"
-                : "bg-white/10 text-white hover:bg-white/20",
-            ].join(" ")}
-          >
-            <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              Encyclopedia{" "}
-              <span className="hidden sm:inline">(Bestiary · Items · Jobs · Shops)</span>
-            </span>
-          </button>
-          {nextUncheckedStory && activeSurface === "walkthrough" && (
-            <button
-              type="button"
-              onClick={() => navigateToMission(nextUncheckedStory.num)}
-              className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-amber-300/40 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-400/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
-            >
-              <span>Resume: {nextUncheckedStory.block.title}</span>
-            </button>
-          )}
-        </nav>
       </header>
 
-      {/* Clan Ledger Backup Toolbar */}
-      <div className="mt-4 flex flex-col gap-2 rounded-xl border border-stone-300/80 bg-[#f6f1e6] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700/80 dark:bg-slate-800/60">
-        <div className="text-xs font-medium text-stone-700 dark:text-slate-300">
-          Clan Ledger Backup · {questDone}/{questTotal} missions ·{" "}
-          {acquisitionProgress.completed.permanent}/{PERMANENT_GOALS.length} missables
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={saveProgressToFile}
-            className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 ${CHECKBOX_FOCUS_RING}`}
-          >
-            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Save Progress</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => loadInputRef.current?.click()}
-            className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 ${CHECKBOX_FOCUS_RING}`}
-          >
-            <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Load Progress</span>
-          </button>
-          <input
-            ref={loadInputRef}
-            type="file"
-            accept="application/json,.json"
-            className="hidden"
-            aria-label="Choose progress backup file"
-            onChange={handleFilePicked}
-          />
-          <button
-            type="button"
-            onClick={() => setClearDialogOpen(true)}
-            className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-800 ${CHECKBOX_FOCUS_RING}`}
-            title="Clear all saved progress from this browser"
-          >
-            <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Clear Progress</span>
-          </button>
-        </div>
-      </div>
-
-      {backupFeedback && (
-        <div
-          role={backupFeedback.tone === "error" ? "alert" : "status"}
-          className={[
-            "mt-2.5 flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium",
-            backupFeedback.tone === "error"
-              ? "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"
-              : "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200",
-          ].join(" ")}
+      <main
+        id="guide-content"
+        className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 sm:py-7 lg:px-8"
+      >
+        {/* St. Ivalice Illustrated Grimoire Cover */}
+        <section
+          aria-label="St. Ivalice Grimoire overview"
+          className="grimoire-cover brass-corners p-5 sm:p-7"
         >
-          <span>{backupFeedback.text}</span>
-          <button
-            type="button"
-            onClick={() => setBackupFeedback(null)}
-            className={`min-h-10 rounded px-2.5 py-1 text-xs underline hover:no-underline ${CHECKBOX_FOCUS_RING}`}
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
+          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+            <div className="min-w-0">
+              <p className="grimoire-eyebrow">
+                St. Ivalice Illustrated Grimoire · GBA 100% Clan &amp; Law Codex
+              </p>
+              <h1 className="grimoire-title mt-1.5">
+                Final Fantasy Tactics Advance
+              </h1>
+              <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-[#dce9ff]">
+                From the winter snows of St. Ivalice to the sun-lit turfs of Ambervale — track all{" "}
+                <span className="ledger-number text-[#fde68a]">#001–#300</span> Clan Missions,
+                permanent Law &amp; steal cutoffs, Blue Magic, Monster Bank captures, AstroBlue&apos;s
+                Perfect Ivalice map, and the full Ivalice Encyclopedia.
+              </p>
 
-      {/* Main Content Surface */}
-      {activeSurface === "encyclopedia" ? (
-        <div className="mt-4">
-          <Suspense
-            fallback={
-              <div
-                role="status"
-                className="rounded-2xl border border-stone-300 bg-[#fcfaf5] p-6 text-center text-sm text-stone-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
-              >
-                Loading Ivalice Encyclopedia…
+              {/* GBA Law-Card & Clan Ledger Summary Strip */}
+              <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Clan progress summary">
+                <span data-tone="gold" className="law-card-mini">
+                  Missions {questDone}/{questTotal}
+                </span>
+                <span data-tone="red" className="law-card-mini">
+                  Missables {acquisitionProgress.completed.permanent}/{PERMANENT_GOALS.length}
+                </span>
+                <span data-tone="blue" className="law-card-mini">
+                  Blue Magic {blueDone}/{blueTotal}
+                </span>
+                <span data-tone="emerald" className="law-card-mini">
+                  Captures {capDone}/{capTotal}
+                </span>
               </div>
-            }
-          >
-            <LazyEncyclopediaView
-              key={encyclopediaNavSeq}
-              activeTab={encyclopediaTab}
-              onTabChange={setEncyclopediaTab}
-              initialQuery={encyclopediaQuery}
-              targetId={encyclopediaTargetId}
-              revealLateBosses={storyCompleted}
-            />
-          </Suspense>
-        </div>
-      ) : (
-        <>
-          <div className="mt-4 rounded-xl border border-amber-900/15 bg-amber-50/90 px-4 py-3 text-center text-sm text-amber-950 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200">
-            Check off tasks as you play. Enemy stats, item abilities, and job unlocks open right
-            inside each mission card so you never lose your place in the route.
+            </div>
+
+            <div className="flex items-center justify-center">
+              <JudgeIllumination />
+            </div>
           </div>
 
-          {/* Global Trackers */}
-          <div className="mt-4 grid grid-cols-1 gap-3">
+          {/* Mode Navigation Tabs */}
+          <nav
+            aria-label="Guide sections"
+            className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#fbbf24]/30 pt-4"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveSurface("walkthrough")}
+              aria-current={activeSurface === "walkthrough" ? "page" : undefined}
+              className="grimoire-nav-tab cursor-pointer"
+            >
+              <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Walkthrough &amp; Checklists</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveSurface("encyclopedia")}
+              aria-current={activeSurface === "encyclopedia" ? "page" : undefined}
+              className="grimoire-nav-tab cursor-pointer"
+            >
+              <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Encyclopedia{" "}
+                <span className="hidden sm:inline">(Bestiary · Items · Jobs · Shops)</span>
+              </span>
+            </button>
+            {nextUncheckedStory && activeSurface === "walkthrough" && (
+              <button
+                type="button"
+                onClick={() => navigateToMission(nextUncheckedStory.num)}
+                className="rail-control ml-auto min-h-11 cursor-pointer border-[#fbbf24]/70 bg-[#b45309]/35 font-display text-xs font-bold uppercase tracking-wide text-[#fffbf0]"
+              >
+                <span>Resume: {nextUncheckedStory.block.title}</span>
+              </button>
+            )}
+          </nav>
+        </section>
+
+        {/* Clan Ledger Backup Toolbar */}
+        <div className="folio-card mt-4 flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
+            <span className="font-display text-xs font-bold uppercase tracking-wider text-cobalt dark:text-gold">
+              Cyril Pub Clan Ledger
+            </span>
+            <span aria-hidden="true" className="text-ink-soft">·</span>
+            <span className="font-mono text-xs font-medium text-ink-soft">
+              {questDone}/{questTotal} missions · {acquisitionProgress.completed.permanent}/
+              {PERMANENT_GOALS.length} missables
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-tone="emerald"
+              onClick={saveProgressToFile}
+              className="clan-btn"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Save Progress</span>
+            </button>
+            <button
+              type="button"
+              data-tone="blue"
+              onClick={() => loadInputRef.current?.click()}
+              className="clan-btn"
+            >
+              <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Load Progress</span>
+            </button>
+            <input
+              ref={loadInputRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              aria-label="Choose progress backup file"
+              onChange={handleFilePicked}
+            />
+            <button
+              type="button"
+              data-tone="red"
+              onClick={() => setClearDialogOpen(true)}
+              className="clan-btn"
+              title="Clear all saved progress from this browser"
+            >
+              <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Clear Progress</span>
+            </button>
+          </div>
+        </div>
+
+        {backupFeedback && (
+          <div
+            role={backupFeedback.tone === "error" ? "alert" : "status"}
+            data-tone={backupFeedback.tone === "error" ? "red" : "emerald"}
+            className="catalog-panel mt-2.5 flex items-center justify-between gap-2 py-2.5 text-sm font-medium"
+          >
+            <span>{backupFeedback.text}</span>
+            <button
+              type="button"
+              onClick={() => setBackupFeedback(null)}
+              className={`min-h-10 cursor-pointer rounded-[4px] px-2.5 py-1 text-xs font-semibold underline hover:no-underline ${CHECKBOX_FOCUS_RING}`}
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {/* Main Content Surface */}
+        {activeSurface === "encyclopedia" ? (
+          <div className="mt-4">
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  className="folio-shell brass-corners p-6 text-center text-base text-ink-soft"
+                >
+                  Loading Ivalice Encyclopedia…
+                </div>
+              }
+            >
+              <LazyEncyclopediaView
+                key={encyclopediaNavSeq}
+                activeTab={encyclopediaTab}
+                onTabChange={setEncyclopediaTab}
+                initialQuery={encyclopediaQuery}
+                targetId={encyclopediaTargetId}
+                revealLateBosses={storyCompleted}
+              />
+            </Suspense>
+          </div>
+        ) : (
+          <div className="folio-shell brass-corners mt-4 space-y-6">
+            {/* Judge Law-Card Legend & Grimoire Note */}
+            <div className="folio-recess flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-base text-ink">
+                Check off tasks as you play — enemy dossiers, AP abilities, and job unlocks open
+                right inside each mission folio.
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                <span data-tone="red" className="law-badge">Red Card · Missable</span>
+                <span data-tone="copper" className="law-badge">Yellow Card · Caution</span>
+                <span data-tone="teal" className="law-badge">Antilaw · Recommended</span>
+              </div>
+            </div>
+
+            {/* Section 1: Global Clan Reference Ledgers */}
+            <div className="space-y-3">
+              <div className="section-plate">
+                <span className="section-plate-crest">Folio I</span>
+                <h2 className="text-lg font-bold text-ink">Clan Reference Ledgers</h2>
+              </div>
+              <div className="grid grid-cols-1 gap-3">
             <Panel
               id="global-blue-panel"
               title="Blue Magic Reference"
@@ -2184,9 +2263,9 @@ const FFTAProgressionGuide: React.FC = () => {
                   }}
                   placeholder="Filter missions by #number, name, location, enemy, or reward…"
                   aria-label="Filter Mission Reference"
-                  className={`min-h-10 w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm text-stone-900 placeholder:text-stone-500 sm:max-w-md dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 ${CHECKBOX_FOCUS_RING}`}
+                  className="codex-input w-full px-3 py-1.5 sm:max-w-md"
                 />
-                <span role="status" className="text-xs font-medium text-stone-700 dark:text-slate-300">
+                <span role="status" className="font-mono text-xs font-medium text-ink-soft">
                   Showing {visibleGlobalMissions.length} of {filteredGlobalMissions.length} missions
                 </span>
               </div>
@@ -2205,18 +2284,27 @@ const FFTAProgressionGuide: React.FC = () => {
                 <div className="mt-3 text-center">
                   <button
                     type="button"
+                    data-tone="gold"
                     onClick={() => setShowAllGlobalMissions(true)}
-                    className={`inline-flex min-h-10 items-center justify-center rounded-xl border border-amber-700/40 bg-amber-100 px-4 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-200 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-100 dark:hover:bg-amber-900/60 ${CHECKBOX_FOCUS_RING}`}
+                    className="clan-btn"
                   >
                     Show all {filteredGlobalMissions.length} matching missions
                   </button>
                 </div>
               )}
             </Panel>
-          </div>
+              </div>
+            </div>
 
-          {/* Global Acquisition Trackers */}
-          <div className="mt-3 grid grid-cols-1 gap-3">
+            {/* Section 2: Judge's Acquisition & Law Warnings */}
+            <div className="space-y-3">
+              <div className="section-plate">
+                <span className="section-plate-crest">Folio II</span>
+                <h2 className="text-lg font-bold text-ink">
+                  Judge&apos;s Law &amp; Missable Acquisition Ledgers
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 gap-3">
             <Panel
               id="global-acquisitions-permanent"
               title="Missables"
@@ -2310,46 +2398,52 @@ const FFTAProgressionGuide: React.FC = () => {
                 {renderAcquisitionCards(OPTIONAL_GOALS, "Optional Collectibles and Recruitment")}
               </Panel>
             )}
-          </div>
-
-          {/* Chapter Jump Selector (accessible controlled select + Jump button, zero 390px overflow) */}
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-lg font-bold text-stone-900 dark:text-slate-100">
-              Story &amp; Between-Story Route
-            </h2>
-            <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
-              <label
-                htmlFor="chapter-jump-select"
-                className="shrink-0 text-xs font-medium text-stone-700 dark:text-slate-300"
-              >
-                Chapter:
-              </label>
-              <select
-                id="chapter-jump-select"
-                value={selectedChapter}
-                onChange={(event) => setSelectedChapter(event.currentTarget.value)}
-                className={`min-h-10 min-w-0 flex-1 max-w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-900 sm:w-64 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 ${CHECKBOX_FOCUS_RING}`}
-              >
-                {ROUTE_STOPS.map((stop) => (
-                  <option key={stop.key} value={stop.key}>
-                    {stop.title}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                onClick={() => {
-                  if (selectedChapter) navigateToBlock(selectedChapter);
-                }}
-                className={`min-h-10 shrink-0 rounded-lg bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 ${CHECKBOX_FOCUS_RING}`}
-              >
-                Jump
-              </button>
+              </div>
             </div>
-          </div>
 
-          {/* Walkthrough Blocks */}
-          <div className="mt-3 space-y-2.5">
+            {/* Section 3: Chronological Story & Between-Story Route */}
+            <div className="space-y-3">
+              <div className="section-plate flex-wrap justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="section-plate-crest">Folio III</span>
+                  <h2 className="text-lg font-bold text-ink">
+                    Story &amp; Between-Story Route
+                  </h2>
+                </div>
+                <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
+                  <label
+                    htmlFor="chapter-jump-select"
+                    className="shrink-0 font-mono text-xs font-medium text-ink-soft"
+                  >
+                    Chapter:
+                  </label>
+                  <select
+                    id="chapter-jump-select"
+                    value={selectedChapter}
+                    onChange={(event) => setSelectedChapter(event.currentTarget.value)}
+                    className="codex-input min-w-0 flex-1 max-w-full px-2.5 py-1.5 text-sm sm:w-64"
+                  >
+                    {ROUTE_STOPS.map((stop) => (
+                      <option key={stop.key} value={stop.key}>
+                        {stop.title}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    data-tone="blue"
+                    onClick={() => {
+                      if (selectedChapter) navigateToBlock(selectedChapter);
+                    }}
+                    className="clan-btn shrink-0"
+                  >
+                    Jump
+                  </button>
+                </div>
+              </div>
+
+              {/* Walkthrough Blocks */}
+              <div className="space-y-2.5">
             {ROUTE_STOPS.map((b) => {
               const isOpen = !!expanded[b.key];
               const blueNames = b.blue ?? [];
@@ -2388,31 +2482,30 @@ const FFTAProgressionGuide: React.FC = () => {
                   key={b.key}
                   id={`block-${keyify(b.key)}`}
                   tabIndex={-1}
-                  className={`overflow-hidden rounded-2xl ring-1 ring-stone-950/10 transition-colors dark:ring-white/10 ${
-                    b.kind === "story"
-                      ? TRACKER_PALETTE[TRACKER_COLOR.missions].panel
-                      : "bg-white dark:bg-slate-800/80"
-                  }`}
+                  data-kind={b.kind}
+                  className="chapter-plate"
                 >
                   <h3>
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={`block-content-${keyify(b.key)}`}
-                      className={`flex w-full cursor-pointer items-center justify-between p-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-amber-300 ${
-                        b.kind === "story"
-                          ? "hover:bg-amber-100/70 dark:hover:bg-amber-900/20"
-                          : "hover:bg-stone-50 dark:hover:bg-slate-800"
-                      }`}
+                      className="chapter-plate-trigger"
                       onClick={() => toggleBlock(b.key)}
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-base font-bold text-stone-900 sm:text-lg dark:text-slate-100">
-                            {b.title}
+                          <span
+                            data-tone={b.kind === "story" ? "gold" : "blue"}
+                            className="law-badge uppercase"
+                          >
+                            {b.kind === "story" ? "Story" : "Pub Interval"}
+                          </span>
+                          <span className="font-display text-base font-bold text-ink sm:text-lg">
+                            <LedgerText>{b.title}</LedgerText>
                           </span>
                           {b.subtitle && (
-                            <span className="text-sm font-normal text-stone-600 dark:text-slate-400">
+                            <span className="font-serif text-sm font-normal italic text-ink-soft">
                               ({b.subtitle})
                             </span>
                           )}
@@ -2465,12 +2558,12 @@ const FFTAProgressionGuide: React.FC = () => {
                       </div>
                       {isOpen ? (
                         <ChevronUp
-                          className="h-5 w-5 shrink-0 text-stone-500 dark:text-slate-400"
+                          className="h-5 w-5 shrink-0 text-ink-soft"
                           aria-hidden="true"
                         />
                       ) : (
                         <ChevronDown
-                          className="h-5 w-5 shrink-0 text-stone-500 dark:text-slate-400"
+                          className="h-5 w-5 shrink-0 text-ink-soft"
                           aria-hidden="true"
                         />
                       )}
@@ -2479,7 +2572,7 @@ const FFTAProgressionGuide: React.FC = () => {
 
                   <div id={`block-content-${keyify(b.key)}`} hidden={!isOpen}>
                     {isOpen && (
-                      <div className="space-y-4 border-t border-stone-200 p-3 sm:p-4 dark:border-slate-700">
+                      <div className="space-y-4 border-t border-brass-rule bg-folio-alt/45 p-3 sm:p-4">
                         {b.kind === "story" && (
                           <ul className="space-y-3">
                             {quest.map((num) => {
@@ -2495,19 +2588,26 @@ const FFTAProgressionGuide: React.FC = () => {
                                   key={num}
                                   id={`chapter-mission-${num}`}
                                   tabIndex={-1}
-                                  className="rounded-xl bg-white p-3.5 ring-1 ring-stone-950/10 dark:bg-slate-800/90 dark:ring-white/10"
+                                  className="folio-card p-4"
                                 >
                                   {/* Mission header & completion control ABOVE strategy on every viewport */}
-                                  <div className="flex flex-col gap-2 border-b border-stone-200/80 pb-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700/80">
+                                  <div className="flex flex-col gap-2.5 border-b border-brass-rule pb-3 sm:flex-row sm:items-center sm:justify-between">
                                     <div className="min-w-0">
-                                      <h4 className="font-bold text-stone-950 dark:text-slate-100">
-                                        {num >= 1
-                                          ? `#${String(num).padStart(3, "0")} — ${q?.name ?? b.title}`
-                                          : q?.name ?? b.title}
+                                      <h4 className="font-display text-base font-bold text-ink sm:text-lg">
+                                        {num >= 1 ? (
+                                          <>
+                                            <span className="ledger-number text-gold">
+                                              #{String(num).padStart(3, "0")}
+                                            </span>{" "}
+                                            — {q?.name ?? b.title}
+                                          </>
+                                        ) : (
+                                          q?.name ?? b.title
+                                        )}
                                       </h4>
                                       {q && (
-                                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-stone-600 dark:text-slate-400">
-                                          <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-950 dark:bg-amber-950/60 dark:text-amber-200">
+                                        <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-soft">
+                                          <span data-tone="gold" className="law-badge">
                                             {q.type}
                                           </span>
                                           {q.location && <span>Location: {q.location}</span>}
@@ -2524,19 +2624,19 @@ const FFTAProgressionGuide: React.FC = () => {
                                         aria-pressed={isChecked}
                                         aria-label={`Complete mission #${String(num).padStart(3, "0")}${q ? ` — ${q.name}` : ""}`}
                                         className={[
-                                          "inline-flex min-h-10 w-fit shrink-0 select-none items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 ring-inset transition-colors",
+                                          "inline-flex min-h-10 w-fit shrink-0 cursor-pointer select-none items-center gap-2 rounded-[4px] border px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wide transition-colors",
                                           CHECKBOX_FOCUS_RING,
                                           isChecked
-                                            ? "bg-emerald-100 text-emerald-950 ring-emerald-600/40 hover:bg-emerald-200/80 dark:bg-emerald-600/25 dark:text-emerald-100 dark:ring-emerald-400/50 dark:hover:bg-emerald-600/35"
-                                            : "bg-stone-200/90 text-stone-900 ring-stone-400/50 hover:bg-stone-300/80 dark:bg-slate-700 dark:text-slate-100 dark:ring-slate-500/50 dark:hover:bg-slate-600",
+                                            ? "border-[#15734b] bg-[#e5f5ec] text-[#0e4f34] hover:bg-[#d2efe0] dark:border-[#34d399] dark:bg-[#0f2a22] dark:text-[#bbf7d0] dark:hover:bg-[#14382d]"
+                                            : "border-brass bg-folio-alt text-ink hover:bg-folio-hover",
                                         ].join(" ")}
                                       >
                                         <span
                                           className={[
-                                            "inline-flex h-4 w-4 items-center justify-center rounded-full border",
+                                            "inline-flex h-4 w-4 items-center justify-center rounded-[2px] border",
                                             isChecked
-                                              ? "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400 dark:bg-emerald-500"
-                                              : "border-stone-500 bg-transparent dark:border-slate-400",
+                                              ? "border-[#15734b] bg-[#15734b] text-white dark:border-[#34d399] dark:bg-[#34d399] dark:text-[#0c121e]"
+                                              : "border-brass bg-transparent",
                                           ].join(" ")}
                                         >
                                           {isChecked && <Check className="h-3 w-3" aria-hidden="true" />}
@@ -2547,9 +2647,9 @@ const FFTAProgressionGuide: React.FC = () => {
                                   </div>
 
                                   {q ? (
-                                    <div className="mt-3 text-stone-800 dark:text-slate-200">
+                                    <div className="mt-3 text-ink">
                                       {q.description && (
-                                        <p className="mb-2 text-xs italic text-stone-600 dark:text-slate-400">
+                                        <p className="mb-2 text-base italic text-ink-soft">
                                           {q.description}
                                         </p>
                                       )}
@@ -2565,30 +2665,30 @@ const FFTAProgressionGuide: React.FC = () => {
                                       {q.strategy &&
                                         (gateLateStoryPlot ? (
                                           <div className="mt-3 space-y-2.5">
-                                            <div className="rounded-xl border border-indigo-300/70 bg-indigo-50/70 p-3 text-sm text-indigo-950 dark:border-indigo-700/60 dark:bg-indigo-950/35 dark:text-indigo-100">
-                                              <p className="text-xs font-bold uppercase tracking-wide text-indigo-800 dark:text-amber-300">
+                                            <div data-tone="blue" className="catalog-panel text-base">
+                                              <p className="font-display text-xs font-bold uppercase tracking-wider text-cobalt dark:text-gold">
                                                 Spoiler-Safe Tactical Briefing
                                               </p>
-                                              <p className="mt-1 leading-relaxed">
-                                                {tacticalPreview}
+                                              <p className="mt-1 leading-relaxed text-ink">
+                                                <LedgerText>{tacticalPreview}</LedgerText>
                                               </p>
                                             </div>
-                                            <details className="rounded-xl border border-stone-300/80 bg-[#f7f2e7]/80 p-3 dark:border-slate-700 dark:bg-slate-900/60">
-                                              <summary className="inline-flex min-h-10 cursor-pointer items-center text-xs font-semibold text-indigo-800 underline underline-offset-2 dark:text-amber-300">
+                                            <details className="folio-recess p-3">
+                                              <summary className="inline-flex min-h-10 cursor-pointer items-center font-display text-xs font-bold uppercase tracking-wider text-cobalt underline underline-offset-3 dark:text-gold">
                                                 Reveal full story walkthrough &amp; boss identities
                                               </summary>
-                                              <div className="mt-2.5 space-y-2">
+                                              <div className="mt-2.5 space-y-2.5">
                                                 {renderStrategyBlocks(q.strategy, num)}
                                               </div>
                                             </details>
                                           </div>
                                         ) : (
-                                          <div className="mt-3 space-y-2">
+                                          <div className="mt-3 space-y-2.5">
                                             {renderStrategyBlocks(q.strategy, num)}
                                           </div>
                                         ))}
 
-                                      <div className="mt-3 space-y-1 text-xs text-stone-700 dark:text-slate-300">
+                                      <div className="mt-3 space-y-1 text-sm text-ink-soft">
                                         <BulletList l="Prerequisites" a={q.prerequisites} />
                                         {!(num === 24 && gateLateStoryPlot) && (
                                           <BulletList l="Rewards" a={q.reward} />
@@ -2599,8 +2699,8 @@ const FFTAProgressionGuide: React.FC = () => {
                                       </div>
 
                                       {num === 24 && gateLateStoryPlot ? (
-                                        <details className="mt-2.5 rounded-xl border border-stone-300/80 bg-[#f7f2e7]/80 p-2.5 dark:border-slate-700 dark:bg-slate-900/60">
-                                          <summary className="inline-flex min-h-10 cursor-pointer items-center text-xs font-semibold text-indigo-800 underline underline-offset-2 dark:text-amber-300">
+                                        <details className="folio-recess mt-2.5 p-2.5">
+                                          <summary className="inline-flex min-h-10 cursor-pointer items-center font-display text-xs font-bold uppercase tracking-wider text-cobalt underline underline-offset-3 dark:text-gold">
                                             Reveal #024 enemy &amp; final-boss dossiers
                                           </summary>
                                           <div className="mt-2">
@@ -2655,17 +2755,18 @@ const FFTAProgressionGuide: React.FC = () => {
                                       key={loc}
                                       id={`map-slot-${m.number}`}
                                       tabIndex={-1}
-                                      className="flex items-start gap-2 rounded-xl bg-violet-50 p-2.5 ring-1 ring-stone-950/10 dark:bg-violet-950/30 dark:ring-white/10"
+                                      data-tone="violet"
+                                      className="folio-item flex items-start gap-2"
                                     >
-                                      <span className="min-w-[2.25rem] font-mono font-bold text-violet-800 dark:text-violet-300">
+                                      <span data-tone="violet" className="law-badge shrink-0">
                                         #{m.number}
                                       </span>
-                                      <div className="flex-1">
-                                        <span className="font-semibold text-stone-900 dark:text-slate-100">
+                                      <div className="flex-1 text-base">
+                                        <span className="font-bold text-ink">
                                           {m.title}
                                         </span>
                                         {m.reward && m.reward.length > 0 && (
-                                          <span className="ml-1.5 text-sm text-stone-700 dark:text-slate-300">
+                                          <span className="ml-1.5 text-sm text-ink-soft">
                                             ({m.reward.join(", ")})
                                           </span>
                                         )}
@@ -2675,7 +2776,7 @@ const FFTAProgressionGuide: React.FC = () => {
                                 })}
                               </div>
                               {hasNonSchematicSlot && (
-                                <p className="rounded-xl border border-violet-300/70 bg-violet-50/70 px-3 py-2 text-xs text-violet-950 dark:border-violet-700/60 dark:bg-violet-950/30 dark:text-violet-200">
+                                <p data-tone="violet" className="law-badge w-full py-2 font-serif text-sm">
                                   This chapter places a slot outside the 15-node Treasure Hunt hubs
                                   below — the full 26-slot numbered map is expanded underneath for
                                   exact slot placement.
@@ -2684,9 +2785,9 @@ const FFTAProgressionGuide: React.FC = () => {
                               <PerfectIvaliceSvg highlightSlots={highlightSlots} />
                               <details
                                 open={hasNonSchematicSlot}
-                                className="rounded-xl border border-stone-300/80 bg-white/80 text-xs dark:border-slate-700 dark:bg-slate-900/50"
+                                className="folio-recess text-sm"
                               >
-                                <summary className="flex min-h-10 cursor-pointer items-center px-3 py-2 font-semibold text-stone-800 dark:text-slate-200">
+                                <summary className="flex min-h-10 cursor-pointer items-center px-3 py-2 font-display text-xs font-bold uppercase tracking-wider text-ink">
                                   Show full 26-slot numbered Ivalice reference map
                                 </summary>
                                 <div className="px-3 pb-3">
@@ -2697,7 +2798,7 @@ const FFTAProgressionGuide: React.FC = () => {
                                     loading="lazy"
                                     decoding="async"
                                     alt="Numbered 26-slot Final Fantasy Tactics Advance World Map"
-                                    className="mx-auto max-w-full rounded-xl ring-1 ring-stone-950/10 dark:ring-white/10"
+                                    className="mx-auto max-w-full rounded-[4px] border border-brass"
                                   />
                                 </div>
                               </details>
@@ -2861,9 +2962,11 @@ const FFTAProgressionGuide: React.FC = () => {
                 </div>
               );
             })}
+              </div>
+            </div>
           </div>
-        </>
-      )}
+        )}
+      </main>
 
       {/* Accessible Import Confirmation Dialog */}
       <AccessibleDialog
@@ -2879,7 +2982,7 @@ const FFTAProgressionGuide: React.FC = () => {
       >
         {pendingImport && (
           <div className="space-y-4">
-            <p className="text-sm text-stone-700 dark:text-slate-300">
+            <p className="text-base text-ink-soft">
               {user
                 ? "Because you are signed in to cloud sync, confirming this import will replace your synced cloud progress as well."
                 : "This replaces your current browser progress with the imported backup file."}
@@ -2889,14 +2992,15 @@ const FFTAProgressionGuide: React.FC = () => {
                 type="button"
                 data-autofocus=""
                 onClick={() => setPendingImport(null)}
-                className={`min-h-10 rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 ${CHECKBOX_FOCUS_RING}`}
+                className="clan-btn-secondary"
               >
                 Cancel
               </button>
               <button
                 type="button"
+                data-tone="blue"
                 onClick={confirmImportSave}
-                className={`min-h-10 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 ${CHECKBOX_FOCUS_RING}`}
+                className="clan-btn"
               >
                 Replace progress
               </button>
@@ -2914,7 +3018,7 @@ const FFTAProgressionGuide: React.FC = () => {
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4">
-          <p className="text-sm text-stone-700 dark:text-slate-300">
+          <p className="text-base text-ink-soft">
             Consider exporting a backup first. If you are signed in to cloud sync, clearing local
             progress will also sync the empty checklist unless you sign out first.
           </p>
@@ -2923,14 +3027,15 @@ const FFTAProgressionGuide: React.FC = () => {
               type="button"
               data-autofocus=""
               onClick={() => setClearDialogOpen(false)}
-              className={`min-h-10 rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 ${CHECKBOX_FOCUS_RING}`}
+              className="clan-btn-secondary"
             >
               Cancel
             </button>
             <button
               type="button"
+              data-tone="red"
               onClick={confirmClearProgress}
-              className={`min-h-10 rounded-lg bg-rose-700 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-800 ${CHECKBOX_FOCUS_RING}`}
+              className="clan-btn"
             >
               Yes, clear progress
             </button>
@@ -2968,7 +3073,7 @@ const FFTAProgressionGuide: React.FC = () => {
           />
         </Suspense>
       )}
-    </div>
+    </>
   );
 };
 

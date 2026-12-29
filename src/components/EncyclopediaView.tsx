@@ -35,6 +35,7 @@ import {
   type ShopUpgradeTier,
   type TownShop,
 } from "../data/shops";
+import { LedgerText } from "./LedgerText";
 
 export type EncyclopediaTab = "bestiary" | "equipment" | "jobs" | "shops";
 
@@ -101,27 +102,14 @@ const EQUIPMENT_FILTERS: readonly { id: EquipmentFilter; label: string }[] = [
   { id: "missable-rare", label: "Missable & Rare" },
 ];
 
-const ABILITY_TYPE_BADGE: Record<JobAbility["type"], { label: string; classes: string }> = {
-  A: {
-    label: "Action",
-    classes:
-      "border-indigo-300 bg-indigo-100 text-indigo-900 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-200",
-  },
-  R: {
-    label: "Reaction",
-    classes:
-      "border-amber-300 bg-amber-100 text-amber-950 dark:border-amber-700 dark:bg-amber-950/70 dark:text-amber-200",
-  },
-  S: {
-    label: "Support",
-    classes:
-      "border-emerald-300 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-200",
-  },
-  C: {
-    label: "Combo",
-    classes:
-      "border-rose-300 bg-rose-100 text-rose-900 dark:border-rose-700 dark:bg-rose-950/70 dark:text-rose-200",
-  },
+const ABILITY_TYPE_BADGE: Record<
+  JobAbility["type"],
+  { label: string; tone: "blue" | "gold" | "emerald" | "red" }
+> = {
+  A: { label: "Action", tone: "blue" },
+  R: { label: "Reaction", tone: "gold" },
+  S: { label: "Support", tone: "emerald" },
+  C: { label: "Combo", tone: "red" },
 };
 
 const TIER_LABEL: Record<JobEntry["tier"], string> = {
@@ -133,23 +121,11 @@ const TIER_LABEL: Record<JobEntry["tier"], string> = {
 
 const EQUIPMENT_MISSABLE_BADGE: Record<
   NonNullable<EquipmentEntry["missable"]>,
-  { label: string; classes: string }
+  { label: string; tone: "red" | "copper" | "teal" }
 > = {
-  permanent: {
-    label: "Missable",
-    classes:
-      "border-rose-400 bg-rose-100 text-rose-900 dark:border-rose-600 dark:bg-rose-950/70 dark:text-rose-200",
-  },
-  conditional: {
-    label: "Limited",
-    classes:
-      "border-amber-400 bg-amber-100 text-amber-950 dark:border-amber-500 dark:bg-amber-950/70 dark:text-amber-200",
-  },
-  recommended: {
-    label: "Recommended",
-    classes:
-      "border-teal-400 bg-teal-100 text-teal-900 dark:border-teal-600 dark:bg-teal-950/70 dark:text-teal-200",
-  },
+  permanent: { label: "Missable", tone: "red" },
+  conditional: { label: "Limited", tone: "copper" },
+  recommended: { label: "Recommended", tone: "teal" },
 };
 
 // Precompute lowercase search text once per dataset at module load.
@@ -312,11 +288,6 @@ function sortByTargetAndExactName<T>(
   return items;
 }
 
-function filterPillClass(active: boolean): string {
-  return active
-    ? "inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-indigo-800 bg-indigo-900 px-3.5 py-2 text-xs font-semibold text-amber-50 shadow-xs transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:focus-visible:outline-amber-300"
-    : "inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-stone-300 bg-[#fcfaf5] px-3.5 py-2 text-xs font-medium text-stone-800 transition hover:border-indigo-400 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-200 dark:hover:border-amber-400/60 dark:hover:bg-slate-800 dark:focus-visible:outline-amber-300";
-}
 
 const BestiaryCard = memo(function BestiaryCard({
   cardId,
@@ -339,38 +310,38 @@ const BestiaryCard = memo(function BestiaryCard({
       id={cardId}
       open={isOpen}
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className="group rounded-xl border border-stone-300/90 bg-[#fcfaf5] shadow-xs dark:border-slate-700/80 dark:bg-[#191f33]"
+      className="folio-card group"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-3.5 py-2.5 hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="text-sm font-bold text-stone-950 dark:text-slate-50">
+          <span className="text-base font-bold text-ink">
             {entry.name}
           </span>
-          <span className="rounded bg-stone-200/90 px-2 py-0.5 text-xs font-medium text-stone-800 dark:bg-slate-800 dark:text-slate-200">
+          <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs font-medium text-ink-soft">
             {entry.family}
           </span>
           {entry.category !== "monster" && (
-            <span className="rounded-full border border-amber-400 bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-950 dark:border-amber-500/70 dark:bg-amber-950/70 dark:text-amber-200">
+            <span data-tone="gold" className="law-badge">
               {entry.category === "totema" ? "Totema" : "Boss"}
             </span>
           )}
           {entry.capturable && (
-            <span className="rounded-full border border-emerald-400 bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-900 dark:border-emerald-600/70 dark:bg-emerald-950/70 dark:text-emerald-200">
+            <span data-tone="emerald" className="law-badge">
               Capturable
             </span>
           )}
           {entry.blueMagic && (
-            <span className="rounded-full border border-sky-400 bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900 dark:border-sky-600/70 dark:bg-sky-950/70 dark:text-sky-200">
+            <span data-tone="blue" className="law-badge">
               Blue: {entry.blueMagic.spell}
             </span>
           )}
           {entry.missableWarning && (
-            <span className="rounded-full border border-rose-400 bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-900 dark:border-rose-600/70 dark:bg-rose-950/70 dark:text-rose-200">
+            <span data-tone="red" className="law-badge">
               Missable
             </span>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-2 text-xs text-stone-600 dark:text-slate-300">
+        <div className="flex shrink-0 items-center gap-2 text-xs text-ink-soft">
           <span className="hidden font-mono sm:inline">
             M{entry.move}/J{entry.jump}
           </span>
@@ -382,21 +353,21 @@ const BestiaryCard = memo(function BestiaryCard({
       </summary>
 
       {isOpen && (
-        <div className="space-y-3 border-t border-stone-200 px-4 py-3 text-xs leading-relaxed text-stone-800 dark:border-slate-700/80 dark:text-slate-200">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-stone-700 dark:text-slate-300">
+        <div className="space-y-3 border-t border-brass-rule px-4 py-3 text-sm leading-relaxed text-ink">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-soft">
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Move:</strong> {entry.move}
+              <strong className="font-serif text-ink">Move:</strong> {entry.move}
             </span>
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Jump:</strong> {entry.jump}
+              <strong className="font-serif text-ink">Jump:</strong> {entry.jump}
             </span>
             {entry.evade !== undefined && (
               <span>
-                <strong className="text-stone-950 dark:text-slate-100">Evade:</strong> {entry.evade}
+                <strong className="font-serif text-ink">Evade:</strong> {entry.evade}
               </span>
             )}
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Capturable:</strong>{" "}
+              <strong className="font-serif text-ink">Capturable:</strong>{" "}
               {entry.capturable ? "Yes (Hunter)" : "No"}
             </span>
           </div>
@@ -407,22 +378,22 @@ const BestiaryCard = memo(function BestiaryCard({
             entry.halves.length > 0) && (
             <div className="flex flex-wrap gap-1.5">
               {entry.weaknesses.length > 0 && (
-                <span className="rounded-md border border-rose-300 bg-rose-50 px-2 py-0.5 font-semibold text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200">
+                <span data-tone="red" className="law-badge">
                   Weak: {entry.weaknesses.join(", ")}
                 </span>
               )}
               {entry.absorbs.length > 0 && (
-                <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/60 dark:text-emerald-200">
+                <span data-tone="emerald" className="law-badge">
                   Absorbs: {entry.absorbs.join(", ")}
                 </span>
               )}
               {entry.nulls.length > 0 && (
-                <span className="rounded-md border border-indigo-300 bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-900 dark:border-indigo-700/70 dark:bg-indigo-950/60 dark:text-indigo-200">
+                <span data-tone="blue" className="law-badge">
                   Nulls: {entry.nulls.join(", ")}
                 </span>
               )}
               {entry.halves.length > 0 && (
-                <span className="rounded-md border border-stone-300 bg-stone-100 px-2 py-0.5 font-semibold text-stone-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+                <span data-tone="slate" className="law-badge">
                   Halves: {entry.halves.join(", ")}
                 </span>
               )}
@@ -430,67 +401,73 @@ const BestiaryCard = memo(function BestiaryCard({
           )}
 
           {entry.blueMagic && (
-            <div className="rounded-lg border border-sky-300 bg-sky-50/90 p-2.5 dark:border-sky-700/70 dark:bg-sky-950/40">
+            <div data-tone="blue" className="rounded-[4px] border border-[#9db7ed] bg-[#f6f9ff] p-2.5 dark:border-[#2a487f] dark:bg-[#111e38]">
               <div className="flex flex-wrap items-center gap-2">
                 <Sparkles
-                  className="h-3.5 w-3.5 text-sky-800 dark:text-sky-300"
+                  className="h-3.5 w-3.5 text-cobalt"
                   aria-hidden="true"
                 />
-                <span className="font-bold text-sky-950 dark:text-sky-100">
+                <span className="font-bold text-[#153482] dark:text-[#dbeafe]">
                   Blue Magic: {entry.blueMagic.spell}
                 </span>
                 {blowup ? (
-                  <span className="rounded-full border border-rose-400 bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-900 dark:border-rose-600 dark:bg-rose-950/80 dark:text-rose-200">
+                  <span data-tone="red" className="law-badge">
                     Natural Cast Only
                   </span>
                 ) : entry.blueMagic.requiresControl ? (
-                  <span className="rounded-full border border-indigo-400 bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/80 dark:text-indigo-200">
+                  <span data-tone="blue" className="law-badge">
                     Beastmaster Control Required
                   </span>
                 ) : (
-                  <span className="rounded-full border border-emerald-400 bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-200">
+                  <span data-tone="emerald" className="law-badge">
                     Casts Naturally (Control Optional)
                   </span>
                 )}
               </div>
               {entry.blueMagic.note && (
-                <p className="mt-1 text-sky-950 dark:text-sky-200">{entry.blueMagic.note}</p>
+                <p className="mt-1 text-[#153482] dark:text-[#dbeafe]">
+                  <LedgerText>{entry.blueMagic.note}</LedgerText>
+                </p>
               )}
             </div>
           )}
 
           {entry.abilities.length > 0 && (
             <div>
-              <strong className="text-stone-950 dark:text-slate-100">Abilities: </strong>
+              <strong className="text-ink">Abilities: </strong>
               <span>{entry.abilities.join(", ")}</span>
             </div>
           )}
 
           {entry.notableSteals && entry.notableSteals.length > 0 && (
             <div>
-              <strong className="text-stone-950 dark:text-slate-100">Notable Steals: </strong>
+              <strong className="text-ink">Notable Steals: </strong>
               <span>{entry.notableSteals.join(", ")}</span>
             </div>
           )}
 
           {entry.locations.length > 0 && (
             <div>
-              <strong className="text-stone-950 dark:text-slate-100">Locations: </strong>
-              <span>{entry.locations.join(" · ")}</span>
+              <strong className="text-ink">Locations: </strong>
+              <span>
+                <LedgerText>{entry.locations.join(" · ")}</LedgerText>
+              </span>
             </div>
           )}
 
           {entry.missableWarning && (
-            <div className="flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-2 text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/50 dark:text-rose-200">
+            <div data-tone="red" className="law-badge w-full items-start py-2 font-serif text-sm">
               <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{entry.missableWarning}</span>
+              <span>
+                <LedgerText>{entry.missableWarning}</LedgerText>
+              </span>
             </div>
           )}
 
           {entry.tacticalTip && (
-            <p className="rounded-lg border-l-2 border-amber-600 bg-amber-50/75 px-3 py-2 text-stone-800 dark:border-amber-400 dark:bg-amber-950/25 dark:text-slate-200">
-              <strong className="text-amber-950 dark:text-amber-200">Tactical Tip: </strong>
-              {entry.tacticalTip}
+            <p className="rounded-[3px] border-l-3 border-gold bg-folio-alt px-3 py-2 text-ink">
+              <strong className="text-gold">Tactical Tip: </strong>
+              <LedgerText>{entry.tacticalTip}</LedgerText>
             </p>
           )}
         </div>
@@ -520,35 +497,33 @@ const EquipmentCard = memo(function EquipmentCard({
       id={cardId}
       open={isOpen}
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className="group rounded-xl border border-stone-300/90 bg-[#fcfaf5] shadow-xs dark:border-slate-700/80 dark:bg-[#191f33]"
+      className="folio-card group"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-3.5 py-2.5 hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="text-sm font-bold text-stone-950 dark:text-slate-50">
+          <span className="text-base font-bold text-ink">
             {entry.name}
           </span>
-          <span className="rounded bg-stone-200/90 px-2 py-0.5 text-xs font-medium text-stone-800 dark:bg-slate-800 dark:text-slate-200">
+          <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs font-medium text-ink-soft">
             {entry.category}
           </span>
           {entry.element && (
-            <span className="rounded-full border border-sky-300 bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-900 dark:border-sky-600/70 dark:bg-sky-950/70 dark:text-sky-200">
+            <span data-tone="blue" className="law-badge">
               {entry.element}
             </span>
           )}
           {entry.teaches.length > 0 && (
-            <span className="rounded-full border border-indigo-300 bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-900 dark:border-indigo-700/70 dark:bg-indigo-950/70 dark:text-indigo-200">
+            <span data-tone="blue" className="law-badge">
               Teaches {entry.teaches.length}
             </span>
           )}
           {missableMeta && (
-            <span
-              className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${missableMeta.classes}`}
-            >
+            <span data-tone={missableMeta.tone} className="law-badge">
               {missableMeta.label}
             </span>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-2 text-xs text-stone-600 dark:text-slate-300">
+        <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-ink-soft">
           <span className="hidden max-w-[200px] truncate md:inline">{entry.stats}</span>
           <ChevronDown
             className="h-4 w-4 transition-transform duration-150 group-open:rotate-180"
@@ -558,23 +533,20 @@ const EquipmentCard = memo(function EquipmentCard({
       </summary>
 
       {isOpen && (
-        <div className="space-y-3 border-t border-stone-200 px-4 py-3 text-xs leading-relaxed text-stone-800 dark:border-slate-700/80 dark:text-slate-200">
+        <div className="space-y-3 border-t border-brass-rule px-4 py-3 text-sm leading-relaxed text-ink">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-stone-950 dark:text-slate-100">Stats:</span>
-            <span>{entry.stats}</span>
-            <span className="rounded bg-stone-100 px-2 py-0.5 text-stone-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="font-bold text-ink">Stats:</span>
+            <span className="font-mono text-xs">{entry.stats}</span>
+            <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs text-ink-soft">
               {entry.group}
             </span>
           </div>
 
           {entry.effects && entry.effects.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <strong className="text-stone-950 dark:text-slate-100">Effects:</strong>
+              <strong className="text-ink">Effects:</strong>
               {entry.effects.map((effect) => (
-                <span
-                  key={effect}
-                  className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-medium text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200"
-                >
+                <span key={effect} data-tone="gold" className="law-badge">
                   {effect}
                 </span>
               ))}
@@ -583,22 +555,22 @@ const EquipmentCard = memo(function EquipmentCard({
 
           {entry.teaches.length > 0 && (
             <div>
-              <div className="mb-1 font-bold text-stone-950 dark:text-slate-100">
+              <div className="mb-1 font-bold text-ink">
                 Taught Abilities
               </div>
               <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {entry.teaches.map((taught) => (
                   <div
                     key={`${taught.job}-${taught.ability}`}
-                    className="flex items-center justify-between gap-2 rounded-lg bg-stone-100 px-2.5 py-1.5 dark:bg-slate-800/90"
+                    className="flex items-center justify-between gap-2 rounded-[3px] border border-brass-rule bg-folio-alt px-2.5 py-1.5"
                   >
                     <span>
-                      <strong className="text-indigo-900 dark:text-indigo-200">
+                      <strong className="text-cobalt dark:text-gold">
                         {taught.job}:
                       </strong>{" "}
                       {taught.ability}
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] font-bold text-stone-700 dark:text-amber-200">
+                    <span className="shrink-0 font-mono text-xs font-medium text-gold">
                       {taught.ap} AP
                     </span>
                   </div>
@@ -607,33 +579,41 @@ const EquipmentCard = memo(function EquipmentCard({
             </div>
           )}
 
-          <div className="space-y-1 rounded-lg bg-[#f5efe2]/80 p-2.5 dark:bg-[#131726]">
+          <div className="folio-recess space-y-1 p-2.5">
             {entry.shopTier && (
               <div>
-                <strong className="text-stone-950 dark:text-slate-100">Shop Availability: </strong>
-                <span>{entry.shopTier}</span>
+                <strong className="text-ink">Shop Availability: </strong>
+                <span>
+                  <LedgerText>{entry.shopTier}</LedgerText>
+                </span>
               </div>
             )}
             {entry.treasureHunt && (
               <div>
-                <strong className="text-stone-950 dark:text-slate-100">Treasure Hunt: </strong>
+                <strong className="text-ink">Treasure Hunt: </strong>
                 <span>{entry.treasureHunt}</span>
               </div>
             )}
             {entry.rewardPool && (
               <div>
-                <strong className="text-stone-950 dark:text-slate-100">Reward Pool: </strong>
-                <span>{entry.rewardPool}</span>
+                <strong className="text-ink">Reward Pool: </strong>
+                <span>
+                  <LedgerText>{entry.rewardPool}</LedgerText>
+                </span>
               </div>
             )}
             {entry.sources.length > 0 && (
               <div>
-                <strong className="text-stone-950 dark:text-slate-100">Sources: </strong>
-                <span>{entry.sources.join(" · ")}</span>
+                <strong className="text-ink">Sources: </strong>
+                <span>
+                  <LedgerText>{entry.sources.join(" · ")}</LedgerText>
+                </span>
               </div>
             )}
             {entry.note && (
-              <p className="pt-0.5 italic text-stone-700 dark:text-slate-300">{entry.note}</p>
+              <p className="pt-0.5 italic text-ink-soft">
+                <LedgerText>{entry.note}</LedgerText>
+              </p>
             )}
           </div>
         </div>
@@ -661,22 +641,22 @@ const JobCard = memo(function JobCard({
       id={cardId}
       open={isOpen}
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className="group rounded-xl border border-stone-300/90 bg-[#fcfaf5] shadow-xs dark:border-slate-700/80 dark:bg-[#191f33]"
+      className="folio-card group"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-[4px] px-3.5 py-2.5 hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="text-sm font-bold text-stone-950 dark:text-slate-50">
+          <span className="text-base font-bold text-ink">
             {entry.name}
           </span>
-          <span className="rounded-full border border-indigo-300 bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-900 dark:border-indigo-700/70 dark:bg-indigo-950/70 dark:text-indigo-200">
+          <span data-tone="blue" className="law-badge">
             {entry.race}
           </span>
-          <span className="rounded bg-stone-200/90 px-2 py-0.5 text-xs font-medium text-stone-800 dark:bg-slate-800 dark:text-slate-200">
+          <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs font-medium text-ink-soft">
             {TIER_LABEL[entry.tier]}
           </span>
-          <span className="text-xs text-stone-600 dark:text-slate-300">· {entry.command}</span>
+          <span className="text-sm text-ink-soft">· {entry.command}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-2 text-xs text-stone-600 dark:text-slate-300">
+        <div className="flex shrink-0 items-center gap-2 text-xs text-ink-soft">
           <span className="hidden font-mono sm:inline">
             M{entry.move}/J{entry.jump}/E{entry.evade}
           </span>
@@ -688,48 +668,43 @@ const JobCard = memo(function JobCard({
       </summary>
 
       {isOpen && (
-        <div className="space-y-3 border-t border-stone-200 px-4 py-3 text-xs leading-relaxed text-stone-800 dark:border-slate-700/80 dark:text-slate-200">
-          <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50/90 px-3 py-2 dark:border-amber-700/60 dark:bg-amber-950/35">
-            <KeyRound
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-900 dark:text-amber-300"
-              aria-hidden="true"
-            />
+        <div className="space-y-3 border-t border-brass-rule px-4 py-3 text-sm leading-relaxed text-ink">
+          <div data-tone="gold" className="law-badge w-full items-start py-2 font-serif text-sm">
+            <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <div>
-              <strong className="text-amber-950 dark:text-amber-200">
-                Unlock Requirements:{" "}
-              </strong>
+              <strong>Unlock Requirements: </strong>
               <span>{entry.unlockRequirements}</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-stone-700 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-soft">
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Command:</strong>{" "}
+              <strong className="font-serif text-ink">Command:</strong>{" "}
               {entry.command}
             </span>
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Move:</strong> {entry.move}
+              <strong className="font-serif text-ink">Move:</strong> {entry.move}
             </span>
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Jump:</strong> {entry.jump}
+              <strong className="font-serif text-ink">Jump:</strong> {entry.jump}
             </span>
             <span>
-              <strong className="text-stone-950 dark:text-slate-100">Evade:</strong> {entry.evade}
+              <strong className="font-serif text-ink">Evade:</strong> {entry.evade}
             </span>
           </div>
 
           <div>
-            <strong className="text-stone-950 dark:text-slate-100">Growth Profile: </strong>
+            <strong className="text-ink">Growth Profile: </strong>
             <span>{entry.growthProfile}</span>
           </div>
 
           {entry.equippable.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <strong className="text-stone-950 dark:text-slate-100">Equippable:</strong>
+              <strong className="text-ink">Equippable:</strong>
               {entry.equippable.map((gear) => (
                 <span
                   key={gear}
-                  className="rounded border border-stone-300 bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs font-medium text-ink"
                 >
                   {gear}
                 </span>
@@ -739,7 +714,7 @@ const JobCard = memo(function JobCard({
 
           {entry.standoutAbilities.length > 0 && (
             <div>
-              <div className="mb-1.5 font-bold text-stone-950 dark:text-slate-100">
+              <div className="mb-1.5 font-bold text-ink">
                 Standout Abilities
               </div>
               <div className="space-y-1.5">
@@ -748,28 +723,26 @@ const JobCard = memo(function JobCard({
                   return (
                     <div
                       key={`${entry.id}-${ability.name}`}
-                      className="rounded-lg bg-stone-100 px-2.5 py-2 dark:bg-slate-800/90"
+                      className="rounded-[4px] border border-brass-rule bg-folio-alt px-2.5 py-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${badge.classes}`}
-                          >
+                          <span data-tone={badge.tone} className="law-badge uppercase">
                             {badge.label}
                           </span>
-                          <span className="font-bold text-stone-950 dark:text-slate-50">
+                          <span className="font-bold text-ink">
                             {ability.name}
                           </span>
-                          <span className="text-stone-600 dark:text-slate-300">
+                          <span className="text-ink-soft">
                             via {ability.equipment}
                           </span>
                         </div>
-                        <span className="font-mono text-[11px] font-bold text-stone-700 dark:text-amber-200">
+                        <span className="font-mono text-xs font-medium text-gold">
                           {ability.ap} AP
                         </span>
                       </div>
                       {ability.note && (
-                        <p className="mt-1 text-stone-700 dark:text-slate-300">{ability.note}</p>
+                        <p className="mt-1 text-ink-soft">{ability.note}</p>
                       )}
                     </div>
                   );
@@ -779,8 +752,8 @@ const JobCard = memo(function JobCard({
           )}
 
           {entry.roleTip && (
-            <p className="rounded-lg border-l-2 border-indigo-700 bg-indigo-50/75 px-3 py-2 text-stone-800 dark:border-indigo-400 dark:bg-indigo-950/30 dark:text-slate-200">
-              <strong className="text-indigo-950 dark:text-indigo-200">Role Tip: </strong>
+            <p className="rounded-[3px] border-l-3 border-cobalt bg-folio-alt px-3 py-2 text-ink">
+              <strong className="text-cobalt dark:text-gold">Role Tip: </strong>
               {entry.roleTip}
             </p>
           )}
@@ -1109,11 +1082,14 @@ export function EncyclopediaView({
     <div
       id="encyclopedia-bestiary-spoiler-card"
       tabIndex={-1}
-      className="flex flex-col items-start justify-between gap-3 rounded-xl border border-amber-400/80 bg-amber-50/90 p-3.5 text-xs text-amber-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 sm:flex-row sm:items-center dark:border-amber-500/50 dark:bg-amber-950/35 dark:text-amber-100 dark:focus-visible:outline-amber-300"
+      data-tone="gold"
+      className="catalog-panel flex flex-col items-start justify-between gap-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:flex-row sm:items-center dark:focus-visible:outline-gold"
     >
       <div className="space-y-0.5">
-        <p className="font-bold">Late-story bosses (#024 Royal Valley) hidden</p>
-        <p className="text-amber-900 dark:text-amber-200/90">
+        <p className="font-display text-sm font-bold text-ink">
+          Late-story bosses (#024 Royal Valley) hidden
+        </p>
+        <p className="text-ink-soft">
           {hiddenLateBossCount > 0
             ? `${hiddenLateBossCount} final-battle ${hiddenLateBossCount === 1 ? "entry is" : "entries are"} concealed to avoid story spoilers.`
             : "Final-battle boss dossiers stay concealed until Mission #024 is complete or revealed."}
@@ -1121,8 +1097,9 @@ export function EncyclopediaView({
       </div>
       <button
         type="button"
+        data-tone="gold"
         onClick={() => setShowLateBosses(true)}
-        className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-amber-700 bg-amber-900 px-3.5 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300 dark:focus-visible:outline-amber-300"
+        className="clan-btn shrink-0"
       >
         <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Show late-story bosses (#024)</span>
@@ -1133,25 +1110,19 @@ export function EncyclopediaView({
   return (
     <section
       aria-label="Ivalice Reference Encyclopedia"
-      className={[
-        "rounded-2xl border border-stone-300 bg-[#f6f1e6] p-3 shadow-sm sm:p-5",
-        "dark:border-slate-700/80 dark:bg-[#131726]",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["folio-shell brass-corners", className].filter(Boolean).join(" ")}
     >
       {/* Grimoire Header */}
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 border-b-2 border-brass pb-3.5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-900 dark:text-amber-300">
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-widest text-cobalt dark:text-gold">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            <span>Ivalice Grimoire</span>
+            <span>St. Ivalice Grimoire</span>
           </div>
-          <h2 className="mt-0.5 text-xl font-bold text-stone-950 dark:text-slate-50">
+          <h2 className="mt-0.5 text-xl font-bold text-ink">
             Reference Encyclopedia
           </h2>
-          <p className="text-xs text-stone-700 dark:text-slate-300">
+          <p className="text-sm text-ink-soft">
             Search monsters, elemental affinities, equipment abilities, job unlocks, and town shop tiers.
           </p>
         </div>
@@ -1159,7 +1130,7 @@ export function EncyclopediaView({
         {/* Instant Search Input */}
         <div className="relative w-full sm:max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-600 dark:text-slate-300"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft"
             aria-hidden="true"
           />
           <input
@@ -1170,7 +1141,7 @@ export function EncyclopediaView({
             onChange={(event) => setQuery(event.currentTarget.value)}
             aria-label="Search encyclopedia"
             placeholder="Search monsters, items, abilities, jobs, shops..."
-            className="min-h-10 w-full rounded-xl border border-stone-300 bg-[#fcfaf5] py-2 pl-9 pr-11 text-sm text-stone-950 placeholder:text-stone-600 focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 dark:border-slate-600 dark:bg-[#191f33] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-amber-400 dark:focus:ring-amber-400/25"
+            className="codex-input w-full py-2 pl-9 pr-11"
           />
           {query && (
             <button
@@ -1180,7 +1151,7 @@ export function EncyclopediaView({
                 searchInputRef.current?.focus();
               }}
               aria-label="Clear search"
-              className="absolute right-0.5 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-stone-600 hover:bg-stone-200 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-indigo-700 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:outline-amber-300"
+              className="absolute right-0.5 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-ink-soft hover:bg-folio-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -1192,7 +1163,7 @@ export function EncyclopediaView({
       <div
         role="tablist"
         aria-label="Encyclopedia sections"
-        className="mb-4 flex flex-wrap gap-2 border-b border-stone-300 pb-3 dark:border-slate-700/80"
+        className="mb-4 flex flex-wrap gap-2 border-b border-brass-rule pb-3"
       >
         {TAB_CONFIG.map((tab, idx) => {
           const selected = currentTab === tab.id;
@@ -1210,21 +1181,15 @@ export function EncyclopediaView({
               aria-controls={`encyclopedia-panel-${tab.id}`}
               onClick={() => handleSelectTab(tab.id)}
               onKeyDown={(event) => handleTabKeyDown(event, idx)}
-              className={[
-                "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300",
-                selected
-                  ? "bg-indigo-900 text-amber-50 shadow-sm ring-1 ring-amber-300/40 dark:bg-amber-400 dark:text-slate-950"
-                  : "border border-stone-300 bg-[#fcfaf5] text-stone-800 hover:bg-amber-50 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-200 dark:hover:bg-slate-800",
-              ].join(" ")}
+              className="codex-tab"
             >
               {tabIcon(tab.id)}
               <span>{tab.label}</span>
               <span
                 className={
                   selected
-                    ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-xs text-amber-100 dark:bg-slate-950/15 dark:text-slate-950"
-                    : "rounded-full bg-stone-200 px-1.5 py-0.5 font-mono text-xs text-stone-700 dark:bg-slate-800 dark:text-slate-300"
+                    ? "rounded-[3px] bg-white/20 px-1.5 py-0.5 font-mono text-xs text-current dark:bg-black/15"
+                    : "rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-xs text-ink-soft"
                 }
               >
                 {tab.count}
@@ -1241,7 +1206,7 @@ export function EncyclopediaView({
         tabIndex={0}
         aria-labelledby="encyclopedia-tab-bestiary"
         hidden={currentTab !== "bestiary"}
-        className="space-y-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300"
+        className="space-y-3 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
       >
         {currentTab === "bestiary" && (
           <>
@@ -1253,7 +1218,7 @@ export function EncyclopediaView({
                     type="button"
                     aria-pressed={bestiaryFilter === filter.id}
                     onClick={() => setBestiaryFilter(filter.id)}
-                    className={filterPillClass(bestiaryFilter === filter.id)}
+                    className="codex-pill"
                   >
                     {filter.label}
                   </button>
@@ -1265,7 +1230,7 @@ export function EncyclopediaView({
                   type="button"
                   aria-pressed={showLateBosses}
                   onClick={() => setShowLateBosses((prev) => !prev)}
-                  className={filterPillClass(showLateBosses)}
+                  className="codex-pill"
                 >
                   {showLateBosses ? (
                     <Eye className="mr-1.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1278,7 +1243,7 @@ export function EncyclopediaView({
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor={familySelectId}
-                    className="text-xs font-semibold text-stone-700 dark:text-slate-300"
+                    className="font-mono text-xs font-medium text-ink-soft"
                   >
                     Family:
                   </label>
@@ -1286,7 +1251,7 @@ export function EncyclopediaView({
                     id={familySelectId}
                     value={bestiaryFamily}
                     onChange={(event) => setBestiaryFamily(event.currentTarget.value)}
-                    className="min-h-10 rounded-lg border border-stone-300 bg-[#fcfaf5] px-2.5 py-1.5 text-xs font-medium text-stone-900 focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/25 dark:border-slate-600 dark:bg-[#191f33] dark:text-slate-100 dark:focus:border-amber-400"
+                    className="codex-input px-2.5 py-1.5 text-sm"
                   >
                     <option value="all">All Families</option>
                     {BESTIARY_FAMILIES.map((family) => (
@@ -1299,7 +1264,7 @@ export function EncyclopediaView({
               </div>
             </div>
 
-            <div role="status" className="text-xs font-medium text-stone-700 dark:text-slate-300">
+            <div role="status" className="font-mono text-xs font-medium text-ink-soft">
               Showing {filteredBestiary.length} of {totalVisibleBestiary} bestiary entries
               {!showLateBosses && hiddenLateBossCount > 0
                 ? ` · ${hiddenLateBossCount} late-story ${hiddenLateBossCount === 1 ? "boss" : "bosses"} hidden`
@@ -1312,7 +1277,7 @@ export function EncyclopediaView({
               hiddenLateBossCount > 0 ? (
                 !targetIsHiddenLateBoss ? spoilerCard : null
               ) : (
-                <div className="rounded-xl border border-stone-300 bg-[#fcfaf5] p-6 text-center text-sm text-stone-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-300">
+                <div className="folio-recess p-6 text-center text-base text-ink-soft">
                   No monsters match your current search and filter.
                 </div>
               )
@@ -1350,7 +1315,7 @@ export function EncyclopediaView({
         tabIndex={0}
         aria-labelledby="encyclopedia-tab-equipment"
         hidden={currentTab !== "equipment"}
-        className="space-y-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300"
+        className="space-y-3 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
       >
         {currentTab === "equipment" && (
           <>
@@ -1362,7 +1327,7 @@ export function EncyclopediaView({
                     type="button"
                     aria-pressed={equipmentFilter === filter.id}
                     onClick={() => setEquipmentFilter(filter.id)}
-                    className={filterPillClass(equipmentFilter === filter.id)}
+                    className="codex-pill"
                   >
                     {filter.label}
                   </button>
@@ -1372,7 +1337,7 @@ export function EncyclopediaView({
               <div className="flex items-center gap-2">
                 <label
                   htmlFor={categorySelectId}
-                  className="text-xs font-semibold text-stone-700 dark:text-slate-300"
+                  className="font-mono text-xs font-medium text-ink-soft"
                 >
                   Category:
                 </label>
@@ -1380,7 +1345,7 @@ export function EncyclopediaView({
                   id={categorySelectId}
                   value={equipmentCategory}
                   onChange={(event) => setEquipmentCategory(event.currentTarget.value)}
-                  className="min-h-10 rounded-lg border border-stone-300 bg-[#fcfaf5] px-2.5 py-1.5 text-xs font-medium text-stone-900 focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/25 dark:border-slate-600 dark:bg-[#191f33] dark:text-slate-100 dark:focus:border-amber-400"
+                  className="codex-input px-2.5 py-1.5 text-sm"
                 >
                   <option value="all">All Categories</option>
                   {EQUIPMENT_CATEGORIES.map((category) => (
@@ -1392,13 +1357,13 @@ export function EncyclopediaView({
               </div>
             </div>
 
-            <div role="status" className="text-xs font-medium text-stone-700 dark:text-slate-300">
+            <div role="status" className="font-mono text-xs font-medium text-ink-soft">
               Showing {visibleEquipment.length} of {filteredEquipment.length} matching items (
               {EQUIPMENT.length} total)
             </div>
 
             {filteredEquipment.length === 0 ? (
-              <div className="rounded-xl border border-stone-300 bg-[#fcfaf5] p-6 text-center text-sm text-stone-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-300">
+              <div className="folio-recess p-6 text-center text-base text-ink-soft">
                 No items or equipment match your current search and filter.
               </div>
             ) : (
@@ -1425,8 +1390,9 @@ export function EncyclopediaView({
                   <div className="pt-1 text-center">
                     <button
                       type="button"
+                      data-tone="blue"
                       onClick={handleShowAllEquipment}
-                      className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-indigo-800 bg-indigo-900 px-4 py-2 text-xs font-semibold text-amber-50 transition hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300 dark:focus-visible:outline-amber-300"
+                      className="clan-btn"
                     >
                       Show all {filteredEquipment.length} matching items
                     </button>
@@ -1445,7 +1411,7 @@ export function EncyclopediaView({
         tabIndex={0}
         aria-labelledby="encyclopedia-tab-jobs"
         hidden={currentTab !== "jobs"}
-        className="space-y-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300"
+        className="space-y-3 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
       >
         {currentTab === "jobs" && (
           <>
@@ -1454,7 +1420,7 @@ export function EncyclopediaView({
                 type="button"
                 aria-pressed={jobFilter === "all"}
                 onClick={() => setJobFilter("all")}
-                className={filterPillClass(jobFilter === "all")}
+                className="codex-pill"
               >
                 All Races
               </button>
@@ -1464,19 +1430,19 @@ export function EncyclopediaView({
                   type="button"
                   aria-pressed={jobFilter === race}
                   onClick={() => setJobFilter(race)}
-                  className={filterPillClass(jobFilter === race)}
+                  className="codex-pill"
                 >
                   {race}
                 </button>
               ))}
             </div>
 
-            <div role="status" className="text-xs font-medium text-stone-700 dark:text-slate-300">
+            <div role="status" className="font-mono text-xs font-medium text-ink-soft">
               Showing {filteredJobs.length} of {JOBS.length} jobs
             </div>
 
             {filteredJobs.length === 0 ? (
-              <div className="rounded-xl border border-stone-300 bg-[#fcfaf5] p-6 text-center text-sm text-stone-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-300">
+              <div className="folio-recess p-6 text-center text-base text-ink-soft">
                 No jobs match your current search and filter.
               </div>
             ) : (
@@ -1513,24 +1479,24 @@ export function EncyclopediaView({
         tabIndex={0}
         aria-labelledby="encyclopedia-tab-shops"
         hidden={currentTab !== "shops"}
-        className="space-y-5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300"
+        className="space-y-5 rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
       >
         {currentTab === "shops" && (
           <>
-            <div role="status" className="text-xs font-medium text-stone-700 dark:text-slate-300">
+            <div role="status" className="font-mono text-xs font-medium text-ink-soft">
               Showing {filteredTownShops.length} of {TOWN_SHOPS.length} town shops ·{" "}
               {filteredUpgradeTiers.length} of {SHOP_UPGRADE_TIERS.length} upgrade tiers
             </div>
 
             {/* 5 Town Shop Cards */}
             <div>
-              <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-bold text-stone-950 dark:text-slate-100">
-                <MapPin className="h-4 w-4 text-indigo-800 dark:text-amber-300" aria-hidden="true" />
+              <h3 className="mb-2.5 flex items-center gap-1.5 text-base font-bold text-ink">
+                <MapPin className="h-4 w-4 text-cobalt dark:text-gold" aria-hidden="true" />
                 <span>Town Shops &amp; Race Discounts ({filteredTownShops.length})</span>
               </h3>
 
               {filteredTownShops.length === 0 ? (
-                <p className="rounded-xl border border-stone-300 bg-[#fcfaf5] p-4 text-xs text-stone-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-300">
+                <p className="folio-recess p-4 text-sm text-ink-soft">
                   No town shops match your search.
                 </p>
               ) : (
@@ -1544,49 +1510,49 @@ export function EncyclopediaView({
                         id={`encyclopedia-shops-shop-${shop.id}`}
                         tabIndex={-1}
                         className={[
-                          "rounded-xl border bg-[#fcfaf5] p-3.5 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:bg-[#191f33] dark:focus-visible:outline-amber-300",
+                          "folio-card p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold",
                           isTargeted
-                            ? "border-indigo-700 ring-2 ring-indigo-600/30 dark:border-amber-400 dark:ring-amber-400/30"
-                            : "border-stone-300/90 dark:border-slate-700/80",
+                            ? "ring-2 ring-cobalt dark:ring-gold"
+                            : "",
                         ].join(" ")}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h4 className="text-base font-bold text-stone-950 dark:text-slate-50">
+                          <h4 className="text-base font-bold text-ink">
                             {shop.name}
                           </h4>
-                          <span className="rounded-full border border-emerald-400 bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900 dark:border-emerald-600/70 dark:bg-emerald-950/70 dark:text-emerald-200">
+                          <span data-tone="emerald" className="law-badge">
                             Discount: {shop.cheapRace}
                           </span>
                         </div>
 
-                        <p className="mt-1.5 text-xs text-stone-700 dark:text-slate-300">
-                          <strong className="text-stone-950 dark:text-slate-100">Unlock: </strong>
+                        <p className="mt-1.5 text-sm text-ink-soft">
+                          <strong className="text-ink">Unlock: </strong>
                           {shop.unlockCondition}
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-stone-800 dark:text-slate-200">
+                        <p className="mt-1 text-sm leading-relaxed text-ink">
                           {shop.exclusiveNotes}
                         </p>
 
                         {shop.turfUnlocks.length > 0 && (
-                          <div className="mt-2.5 border-t border-stone-200 pt-2 dark:border-slate-700/80">
-                            <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-stone-700 dark:text-amber-200/90">
+                          <div className="mt-2.5 border-t border-brass-rule pt-2">
+                            <div className="mb-1 font-display text-[11px] font-bold uppercase tracking-wider text-ink-soft">
                               Special &amp; Turf Unlocks
                             </div>
-                            <ul className="space-y-1 text-xs">
+                            <ul className="space-y-1 text-sm">
                               {shop.turfUnlocks.map((unlock) => (
                                 <li
                                   key={`${shop.id}-${unlock.tier}-${unlock.item}`}
-                                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-stone-100 px-2.5 py-1.5 dark:bg-slate-800/90"
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-brass-rule bg-folio-alt px-2.5 py-1.5"
                                 >
                                   <div>
-                                    <span className="font-bold text-stone-950 dark:text-slate-50">
+                                    <span className="font-bold text-ink">
                                       {unlock.item}
                                     </span>{" "}
-                                    <span className="text-stone-600 dark:text-slate-300">
+                                    <span className="text-ink-soft">
                                       ({unlock.category})
                                     </span>
                                   </div>
-                                  <span className="text-[11px] font-medium text-indigo-900 dark:text-indigo-200">
+                                  <span className="font-mono text-xs font-medium text-cobalt dark:text-gold">
                                     Tier {unlock.tier} · {unlock.requirement}
                                   </span>
                                 </li>
@@ -1603,15 +1569,15 @@ export function EncyclopediaView({
 
             {/* 14-Tier Shop Upgrade Timeline */}
             <div>
-              <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-bold text-stone-950 dark:text-slate-100">
-                <Crown className="h-4 w-4 text-amber-700 dark:text-amber-300" aria-hidden="true" />
+              <h3 className="mb-2.5 flex items-center gap-1.5 text-base font-bold text-ink">
+                <Crown className="h-4 w-4 text-gold" aria-hidden="true" />
                 <span>
                   Shop Upgrade Timeline (Tiers 0–13 · Showing {filteredUpgradeTiers.length})
                 </span>
               </h3>
 
               {filteredUpgradeTiers.length === 0 ? (
-                <p className="rounded-xl border border-stone-300 bg-[#fcfaf5] p-4 text-xs text-stone-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-300">
+                <p className="folio-recess p-4 text-sm text-ink-soft">
                   No upgrade tiers match your search.
                 </p>
               ) : (
@@ -1627,13 +1593,12 @@ export function EncyclopediaView({
                         key={tier.tier}
                         id={`encyclopedia-shops-tier-${tier.tier}`}
                         tabIndex={-1}
+                        data-tone={highlightEstreledge ? "gold" : "blue"}
                         className={[
-                          "rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300",
-                          highlightEstreledge
-                            ? "border-2 border-amber-500 bg-amber-50/95 p-3.5 shadow-sm dark:border-amber-400 dark:bg-amber-950/35"
-                            : "border border-stone-300/90 bg-[#fcfaf5] p-3 shadow-xs dark:border-slate-700/80 dark:bg-[#191f33]",
+                          highlightEstreledge ? "catalog-panel" : "folio-card p-3",
+                          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold",
                           isTargeted
-                            ? "ring-2 ring-indigo-600/35 dark:ring-amber-400/40"
+                            ? "ring-2 ring-cobalt dark:ring-gold"
                             : "",
                         ]
                           .filter(Boolean)
@@ -1642,26 +1607,20 @@ export function EncyclopediaView({
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <span
-                              className={
-                                highlightEstreledge
-                                  ? "rounded-full bg-amber-800 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-50 dark:bg-amber-400 dark:text-slate-950"
-                                  : "rounded-full bg-indigo-900 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-50 dark:bg-slate-700 dark:text-slate-100"
-                              }
+                              data-tone={highlightEstreledge ? "gold" : "blue"}
+                              className="law-badge"
                             >
                               Upgrade {tier.tier}
                             </span>
-                            <span className="text-xs font-semibold text-stone-800 dark:text-slate-200">
+                            <span className="font-mono text-xs font-medium text-ink">
                               {tier.requirement}
                             </span>
                           </div>
 
                           {tier.townSpecial && (
                             <span
-                              className={
-                                highlightEstreledge
-                                  ? "inline-flex items-center gap-1 rounded-full border border-amber-600 bg-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-950 dark:border-amber-400 dark:bg-amber-500/25 dark:text-amber-200"
-                                  : "inline-flex items-center gap-1 rounded-full border border-indigo-300 bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-900 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-200"
-                              }
+                              data-tone={highlightEstreledge ? "gold" : "blue"}
+                              className="law-badge"
                             >
                               {highlightEstreledge && (
                                 <Crown className="h-3 w-3" aria-hidden="true" />
@@ -1678,7 +1637,7 @@ export function EncyclopediaView({
                             {tier.unlockedItems.map((item) => (
                               <span
                                 key={`${tier.tier}-${item}`}
-                                className="rounded-md border border-stone-300/90 bg-white px-2 py-0.5 text-xs font-medium text-stone-800 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200"
+                                className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 text-sm font-medium text-ink"
                               >
                                 {item}
                               </span>
@@ -1694,13 +1653,15 @@ export function EncyclopediaView({
 
             {/* Shop Notes */}
             {SHOP_NOTES.length > 0 && (
-              <div className="rounded-xl border border-stone-300 bg-[#fcfaf5] p-3.5 dark:border-slate-700/80 dark:bg-[#191f33]">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-stone-700 dark:text-amber-200">
+              <div className="folio-card p-3.5">
+                <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink">
                   Shop Mechanics &amp; Buying Notes
                 </h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-stone-800 dark:text-slate-200">
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink">
                   {SHOP_NOTES.map((note) => (
-                    <li key={note}>{note}</li>
+                    <li key={note}>
+                      <LedgerText>{note}</LedgerText>
+                    </li>
                   ))}
                 </ul>
               </div>

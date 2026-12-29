@@ -44,60 +44,60 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
   return (
     <details
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className="group rounded-lg border border-stone-300/80 bg-[#fcfaf5] text-xs shadow-xs dark:border-slate-700/80 dark:bg-[#1b2033]"
+      className="group rounded-[4px] border border-brass-rule bg-folio text-sm shadow-2xs"
     >
-      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 font-medium text-stone-900 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:text-slate-100 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-medium text-ink hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <span className="font-bold text-stone-950 dark:text-slate-50">{entry.name}</span>
+          <span className="font-bold text-ink">{entry.name}</span>
           {countTag && (
-            <span className="rounded bg-stone-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-stone-800 dark:bg-slate-700 dark:text-slate-200">
+            <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
               {countTag}
             </span>
           )}
-          <span className="text-stone-600 dark:text-slate-300">· {entry.family}</span>
+          <span className="text-ink-soft">· {entry.family}</span>
           {entry.category !== "monster" && (
-            <span className="rounded-full border border-amber-400/80 bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-950 dark:border-amber-500/60 dark:bg-amber-950/70 dark:text-amber-200">
+            <span data-tone="gold" className="law-badge">
               {CATEGORY_LABEL[entry.category]}
             </span>
           )}
           {entry.capturable && (
-            <span className="rounded-full border border-emerald-400/70 bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-900 dark:border-emerald-600/60 dark:bg-emerald-950/70 dark:text-emerald-200">
+            <span data-tone="emerald" className="law-badge">
               Capturable
             </span>
           )}
           {entry.blueMagic && (
-            <span className="rounded-full border border-sky-400/70 bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-900 dark:border-sky-600/60 dark:bg-sky-950/70 dark:text-sky-200">
+            <span data-tone="blue" className="law-badge">
               Blue: {entry.blueMagic.spell}
             </span>
           )}
           {entry.missableWarning && (
-            <span className="rounded-full border border-rose-400/70 bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-900 dark:border-rose-600/60 dark:bg-rose-950/70 dark:text-rose-200">
+            <span data-tone="red" className="law-badge">
               Missable
             </span>
           )}
         </div>
         <ChevronDown
-          className="h-4 w-4 shrink-0 text-stone-600 transition-transform duration-150 group-open:rotate-180 dark:text-slate-300"
+          className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-150 group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>
 
       {isOpen && (
-        <div className="space-y-2 border-t border-stone-200 px-3 py-2.5 text-stone-800 dark:border-slate-700/80 dark:text-slate-200">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-stone-700 dark:text-slate-300">
+        <div className="space-y-2 border-t border-brass-rule px-3 py-2.5 text-sm text-ink">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-soft">
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Move:</strong> {entry.move}
+              <strong className="font-serif text-ink">Move:</strong> {entry.move}
             </span>
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Jump:</strong> {entry.jump}
+              <strong className="font-serif text-ink">Jump:</strong> {entry.jump}
             </span>
             {entry.evade !== undefined && (
               <span>
-                <strong className="text-stone-900 dark:text-slate-100">Evade:</strong> {entry.evade}
+                <strong className="font-serif text-ink">Evade:</strong> {entry.evade}
               </span>
             )}
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Capture:</strong>{" "}
+              <strong className="font-serif text-ink">Capture:</strong>{" "}
               {entry.capturable ? "Yes (Hunter)" : "No"}
             </span>
           </div>
@@ -108,22 +108,22 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
             entry.halves.length > 0) && (
             <div className="flex flex-wrap gap-1.5">
               {entry.weaknesses.length > 0 && (
-                <span className="rounded-md border border-rose-300 bg-rose-50 px-2 py-0.5 font-medium text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200">
+                <span data-tone="red" className="law-badge">
                   Weak: {entry.weaknesses.join(", ")}
                 </span>
               )}
               {entry.absorbs.length > 0 && (
-                <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-900 dark:border-emerald-700/70 dark:bg-emerald-950/60 dark:text-emerald-200">
+                <span data-tone="emerald" className="law-badge">
                   Absorbs: {entry.absorbs.join(", ")}
                 </span>
               )}
               {entry.nulls.length > 0 && (
-                <span className="rounded-md border border-indigo-300 bg-indigo-50 px-2 py-0.5 font-medium text-indigo-900 dark:border-indigo-700/70 dark:bg-indigo-950/60 dark:text-indigo-200">
+                <span data-tone="blue" className="law-badge">
                   Nulls: {entry.nulls.join(", ")}
                 </span>
               )}
               {entry.halves.length > 0 && (
-                <span className="rounded-md border border-stone-300 bg-stone-100 px-2 py-0.5 font-medium text-stone-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+                <span data-tone="slate" className="law-badge">
                   Halves: {entry.halves.join(", ")}
                 </span>
               )}
@@ -131,35 +131,35 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
           )}
 
           {entry.blueMagic && (
-            <div className="rounded-lg border border-sky-300/90 bg-sky-50/90 p-2 dark:border-sky-700/70 dark:bg-sky-950/40">
+            <div data-tone="blue" className="rounded-[4px] border border-[#9db7ed] bg-[#f6f9ff] p-2.5 dark:border-[#2a487f] dark:bg-[#111e38]">
               <div className="flex flex-wrap items-center gap-1.5">
                 <Sparkles
-                  className="h-3.5 w-3.5 text-sky-800 dark:text-sky-300"
+                  className="h-3.5 w-3.5 text-cobalt"
                   aria-hidden="true"
                 />
-                <span className="font-bold text-sky-950 dark:text-sky-100">
+                <span className="font-bold text-[#153482] dark:text-[#dbeafe]">
                   Blue Magic: {entry.blueMagic.spell}
                 </span>
                 {blowup ? (
-                  <span className="rounded-full border border-rose-400 bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-900 dark:border-rose-600 dark:bg-rose-950/80 dark:text-rose-200">
+                  <span data-tone="red" className="law-badge">
                     Natural Cast Only
                   </span>
                 ) : entry.blueMagic.requiresControl ? (
-                  <span className="rounded-full border border-indigo-400 bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/80 dark:text-indigo-200">
+                  <span data-tone="blue" className="law-badge">
                     Beastmaster Control
                   </span>
                 ) : (
-                  <span className="rounded-full border border-emerald-400 bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-900 dark:border-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-200">
+                  <span data-tone="emerald" className="law-badge">
                     Casts Naturally (Control Optional)
                   </span>
                 )}
               </div>
               {entry.blueMagic.note ? (
-                <p className="mt-1 leading-relaxed text-sky-950 dark:text-sky-200">
+                <p className="mt-1 leading-relaxed text-[#153482] dark:text-[#dbeafe]">
                   {entry.blueMagic.note}
                 </p>
               ) : blowup ? (
-                <p className="mt-1 leading-relaxed text-sky-950 dark:text-sky-200">
+                <p className="mt-1 leading-relaxed text-[#153482] dark:text-[#dbeafe]">
                   Beastmaster Control cannot trigger Blowup. Reduce the enemy&apos;s HP so it casts Blowup on a Blue Mage with Learning equipped.
                 </p>
               ) : null}
@@ -168,7 +168,7 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
 
           {entry.notableSteals && entry.notableSteals.length > 0 && (
             <div>
-              <span className="font-semibold text-stone-900 dark:text-slate-100">
+              <span className="font-semibold text-ink">
                 Notable Steals:{" "}
               </span>
               <span>{entry.notableSteals.join(", ")}</span>
@@ -177,7 +177,7 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
 
           {entry.abilities.length > 0 && (
             <div>
-              <span className="font-semibold text-stone-900 dark:text-slate-100">
+              <span className="font-semibold text-ink">
                 Abilities:{" "}
               </span>
               <span>{entry.abilities.join(", ")}</span>
@@ -185,15 +185,15 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
           )}
 
           {entry.missableWarning && (
-            <div className="flex items-start gap-1.5 rounded-lg border border-rose-300 bg-rose-50 px-2 py-1.5 text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/50 dark:text-rose-200">
+            <div data-tone="red" className="law-badge w-full items-start py-1.5 font-serif text-sm">
               <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{entry.missableWarning}</span>
             </div>
           )}
 
           {entry.tacticalTip && (
-            <p className="rounded-md border-l-2 border-amber-600 bg-amber-50/70 px-2.5 py-1.5 leading-relaxed text-stone-800 dark:border-amber-400 dark:bg-amber-950/25 dark:text-slate-200">
-              <strong className="text-amber-950 dark:text-amber-200">Tactical Tip:</strong>{" "}
+            <p className="rounded-[3px] border-l-3 border-gold bg-folio-alt px-2.5 py-1.5 leading-relaxed text-ink">
+              <strong className="text-gold">Tactical Tip:</strong>{" "}
               {entry.tacticalTip}
             </p>
           )}
@@ -241,16 +241,10 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
     <div
       role="group"
       aria-label={groupLabel}
-      className={[
-        "mt-2.5 rounded-xl border border-stone-300/90 bg-[#f7f2e7]/80 p-2.5",
-        "dark:border-slate-700/80 dark:bg-[#141827]/90",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
-      <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-stone-700 dark:text-amber-200/90">
-        <Skull className="h-3.5 w-3.5 text-rose-700 dark:text-rose-400" aria-hidden="true" />
+      <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
+        <Skull className="h-3.5 w-3.5 text-[#b91c2e] dark:text-[#f87171]" aria-hidden="true" />
         <span>Enemy Dossiers ({matched.length})</span>
       </div>
 
@@ -301,23 +295,11 @@ function resolveEquipment(raw: string): EquipmentEntry | undefined {
 
 const MISSABLE_BADGE: Record<
   NonNullable<EquipmentEntry["missable"]>,
-  { label: string; classes: string }
+  { label: string; tone: "red" | "copper" | "teal" }
 > = {
-  permanent: {
-    label: "Missable",
-    classes:
-      "border-rose-400/80 bg-rose-100 text-rose-900 dark:border-rose-600/70 dark:bg-rose-950/70 dark:text-rose-200",
-  },
-  conditional: {
-    label: "Limited",
-    classes:
-      "border-amber-400/80 bg-amber-100 text-amber-950 dark:border-amber-500/70 dark:bg-amber-950/70 dark:text-amber-200",
-  },
-  recommended: {
-    label: "Recommended",
-    classes:
-      "border-teal-400/80 bg-teal-100 text-teal-900 dark:border-teal-600/70 dark:bg-teal-950/70 dark:text-teal-200",
-  },
+  permanent: { label: "Missable", tone: "red" },
+  conditional: { label: "Limited", tone: "copper" },
+  recommended: { label: "Recommended", tone: "teal" },
 };
 
 const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
@@ -335,43 +317,41 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
       className={
         compact
-          ? "group w-full text-xs"
-          : "group w-full rounded-lg border border-stone-300/80 bg-[#fcfaf5] text-xs shadow-xs sm:w-auto sm:min-w-[230px] sm:flex-1 dark:border-slate-700/80 dark:bg-[#1b2033]"
+          ? "group w-full text-sm"
+          : "group w-full rounded-[4px] border border-brass-rule bg-folio text-sm shadow-2xs sm:w-auto sm:min-w-[230px] sm:flex-1"
       }
     >
       <summary
         className={
           compact
-            ? "flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2 py-1.5 font-medium text-stone-900 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:text-slate-100 dark:hover:bg-slate-800/70 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden"
-            : "flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 font-medium text-stone-900 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:text-slate-100 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden"
+            ? "flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[4px] px-2 py-1.5 font-medium text-ink hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden"
+            : "flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-medium text-ink hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden"
         }
       >
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {compact && (
             <Sword
-              className="h-3.5 w-3.5 shrink-0 text-amber-800 dark:text-amber-300"
+              className="h-3.5 w-3.5 shrink-0 text-gold"
               aria-hidden="true"
             />
           )}
-          <span className="font-bold text-stone-950 dark:text-slate-50">{entry.name}</span>
-          <span className="rounded bg-stone-200/90 px-1.5 py-0.5 text-[11px] font-medium text-stone-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="font-bold text-ink">{entry.name}</span>
+          <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink-soft">
             {entry.category}
           </span>
           {entry.teaches.length > 0 && (
-            <span className="rounded-full border border-indigo-300 bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-900 dark:border-indigo-700/70 dark:bg-indigo-950/70 dark:text-indigo-200">
+            <span data-tone="blue" className="law-badge">
               Teaches {entry.teaches.length}
             </span>
           )}
           {missableMeta && (
-            <span
-              className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${missableMeta.classes}`}
-            >
+            <span data-tone={missableMeta.tone} className="law-badge">
               {missableMeta.label}
             </span>
           )}
         </div>
         <ChevronDown
-          className="h-4 w-4 shrink-0 text-stone-600 transition-transform duration-150 group-open:rotate-180 dark:text-slate-300"
+          className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-150 group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>
@@ -380,15 +360,15 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
         <div
           className={
             compact
-              ? "mt-1 space-y-2 border-l-2 border-stone-300 py-1 pl-3 text-stone-800 dark:border-slate-600 dark:text-slate-200"
-              : "space-y-2 border-t border-stone-200 px-3 py-2.5 text-stone-800 dark:border-slate-700/80 dark:text-slate-200"
+              ? "mt-1 space-y-2 border-l-2 border-brass py-1 pl-3 text-sm text-ink"
+              : "space-y-2 border-t border-brass-rule px-3 py-2.5 text-sm text-ink"
           }
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-stone-900 dark:text-slate-100">Stats:</span>
-            <span>{entry.stats}</span>
+            <span className="font-semibold text-ink">Stats:</span>
+            <span className="font-mono text-xs">{entry.stats}</span>
             {entry.element && (
-              <span className="rounded-md border border-sky-300 bg-sky-50 px-1.5 py-0.5 font-semibold text-sky-900 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-200">
+              <span data-tone="blue" className="law-badge">
                 Element: {entry.element}
               </span>
             )}
@@ -396,12 +376,9 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
 
           {entry.effects && entry.effects.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-semibold text-stone-900 dark:text-slate-100">Effects:</span>
+              <span className="font-semibold text-ink">Effects:</span>
               {entry.effects.map((effect) => (
-                <span
-                  key={effect}
-                  className="rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200"
-                >
+                <span key={effect} data-tone="gold" className="law-badge">
                   {effect}
                 </span>
               ))}
@@ -410,22 +387,22 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
 
           {entry.teaches.length > 0 && (
             <div>
-              <div className="font-semibold text-stone-900 dark:text-slate-100">
+              <div className="font-semibold text-ink">
                 Taught Abilities:
               </div>
               <ul className="mt-1 space-y-1">
                 {entry.teaches.map((taught) => (
                   <li
                     key={`${taught.job}-${taught.ability}`}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded bg-stone-100 px-2 py-1 dark:bg-slate-800/90"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-1"
                   >
                     <span>
-                      <strong className="text-indigo-900 dark:text-indigo-200">
+                      <strong className="text-cobalt dark:text-gold">
                         {taught.job}:
                       </strong>{" "}
                       {taught.ability}
                     </span>
-                    <span className="font-mono text-[11px] font-semibold text-stone-700 dark:text-amber-200">
+                    <span className="font-mono text-xs font-medium text-gold">
                       {taught.ap} AP
                     </span>
                   </li>
@@ -434,33 +411,33 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
             </div>
           )}
 
-          <div className="space-y-1 border-t border-stone-200/80 pt-1.5 dark:border-slate-700/70">
+          <div className="space-y-1 border-t border-brass-rule pt-1.5">
             {entry.shopTier && (
               <div>
-                <strong className="text-stone-900 dark:text-slate-100">Shop:</strong>{" "}
+                <strong className="text-ink">Shop:</strong>{" "}
                 {entry.shopTier}
               </div>
             )}
             {entry.treasureHunt && (
               <div>
-                <strong className="text-stone-900 dark:text-slate-100">Treasure Hunt:</strong>{" "}
+                <strong className="text-ink">Treasure Hunt:</strong>{" "}
                 {entry.treasureHunt}
               </div>
             )}
             {entry.rewardPool && (
               <div>
-                <strong className="text-stone-900 dark:text-slate-100">Mission Rewards:</strong>{" "}
+                <strong className="text-ink">Mission Rewards:</strong>{" "}
                 {entry.rewardPool}
               </div>
             )}
             {entry.sources.length > 0 && (
               <div>
-                <strong className="text-stone-900 dark:text-slate-100">Other Sources:</strong>{" "}
+                <strong className="text-ink">Other Sources:</strong>{" "}
                 {entry.sources.join(" · ")}
               </div>
             )}
             {entry.note && (
-              <p className="italic text-stone-700 dark:text-slate-300">{entry.note}</p>
+              <p className="italic text-ink-soft">{entry.note}</p>
             )}
           </div>
         </div>
@@ -511,16 +488,10 @@ export const MissionEquipmentDossiers = memo(function MissionEquipmentDossiers({
     <div
       role="group"
       aria-label={title}
-      className={[
-        "mt-2.5 rounded-xl border border-stone-300/90 bg-[#f7f2e7]/80 p-2.5",
-        "dark:border-slate-700/80 dark:bg-[#141827]/90",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
-      <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-stone-700 dark:text-amber-200/90">
-        <Sword className="h-3.5 w-3.5 text-amber-800 dark:text-amber-300" aria-hidden="true" />
+      <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
+        <Sword className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
         <span>
           {title} ({matched.length})
         </span>
@@ -572,27 +543,14 @@ function resolveJobsFromRaw(raw?: string): JobEntry[] {
   return [...collected.values()];
 }
 
-const ABILITY_TYPE_LABELS: Record<JobAbility["type"], { short: string; classes: string }> = {
-  A: {
-    short: "Action",
-    classes:
-      "bg-indigo-100 text-indigo-900 border-indigo-300 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-700",
-  },
-  R: {
-    short: "Reaction",
-    classes:
-      "bg-amber-100 text-amber-950 border-amber-300 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-700",
-  },
-  S: {
-    short: "Support",
-    classes:
-      "bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-700",
-  },
-  C: {
-    short: "Combo",
-    classes:
-      "bg-rose-100 text-rose-900 border-rose-300 dark:bg-rose-950/70 dark:text-rose-200 dark:border-rose-700",
-  },
+const ABILITY_TYPE_LABELS: Record<
+  JobAbility["type"],
+  { short: string; tone: "blue" | "gold" | "emerald" | "red" }
+> = {
+  A: { short: "Action", tone: "blue" },
+  R: { short: "Reaction", tone: "gold" },
+  S: { short: "Support", tone: "emerald" },
+  C: { short: "Combo", tone: "red" },
 };
 
 const JobDossierDisclosure = memo(function JobDossierDisclosure({ role, job }: ResolvedJobItem) {
@@ -601,64 +559,54 @@ const JobDossierDisclosure = memo(function JobDossierDisclosure({ role, job }: R
   return (
     <details
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className="group rounded-lg border border-stone-300/80 bg-[#fcfaf5] text-xs shadow-xs dark:border-slate-700/80 dark:bg-[#1b2033]"
+      className="group rounded-[4px] border border-brass-rule bg-folio text-sm shadow-2xs"
     >
-      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 font-medium text-stone-900 hover:bg-amber-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:text-slate-100 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-medium text-ink hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <span
-            className={
-              role === "required"
-                ? "rounded-full border border-indigo-400 bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/80 dark:text-indigo-200"
-                : "rounded-full border border-rose-400 bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-900 dark:border-rose-600 dark:bg-rose-950/80 dark:text-rose-200"
-            }
-          >
+          <span data-tone={role === "required" ? "blue" : "red"} className="law-badge">
             {role === "required" ? "Required Job" : "Forbidden Job"}
           </span>
-          <span className="font-bold text-stone-950 dark:text-slate-50">{job.name}</span>
-          <span className="rounded bg-stone-200 px-1.5 py-0.5 text-[11px] font-semibold text-stone-800 dark:bg-slate-700 dark:text-slate-200">
+          <span className="font-bold text-ink">{job.name}</span>
+          <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink-soft">
             {job.race}
           </span>
-          <span className="text-stone-600 dark:text-slate-300">
+          <span className="font-mono text-xs text-ink-soft">
             · Move {job.move} / Jump {job.jump}
           </span>
         </div>
         <ChevronDown
-          className="h-4 w-4 shrink-0 text-stone-600 transition-transform duration-150 group-open:rotate-180 dark:text-slate-300"
+          className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-150 group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>
 
       {isOpen && (
-        <div className="space-y-2 border-t border-stone-200 px-3 py-2.5 text-stone-800 dark:border-slate-700/80 dark:text-slate-200">
-          <div className="flex items-start gap-1.5 rounded-lg border border-amber-300/90 bg-amber-50/90 px-2.5 py-1.5 dark:border-amber-700/60 dark:bg-amber-950/35">
-            <KeyRound
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-900 dark:text-amber-300"
-              aria-hidden="true"
-            />
+        <div className="space-y-2 border-t border-brass-rule px-3 py-2.5 text-sm text-ink">
+          <div data-tone="gold" className="law-badge w-full items-start py-1.5 font-serif text-sm">
+            <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <div>
-              <strong className="text-amber-950 dark:text-amber-200">Unlock:</strong>{" "}
-              <span>{job.unlockRequirements}</span>
+              <strong>Unlock:</strong> <span>{job.unlockRequirements}</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-stone-700 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-soft">
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Command:</strong> {job.command}
+              <strong className="font-serif text-ink">Command:</strong> {job.command}
             </span>
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Move:</strong> {job.move}
+              <strong className="font-serif text-ink">Move:</strong> {job.move}
             </span>
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Jump:</strong> {job.jump}
+              <strong className="font-serif text-ink">Jump:</strong> {job.jump}
             </span>
             <span>
-              <strong className="text-stone-900 dark:text-slate-100">Evade:</strong> {job.evade}
+              <strong className="font-serif text-ink">Evade:</strong> {job.evade}
             </span>
           </div>
 
           {job.standoutAbilities.length > 0 && (
             <div>
-              <div className="font-semibold text-stone-900 dark:text-slate-100">
+              <div className="font-semibold text-ink">
                 Standout Abilities:
               </div>
               <ul className="mt-1 space-y-1">
@@ -667,22 +615,20 @@ const JobDossierDisclosure = memo(function JobDossierDisclosure({ role, job }: R
                   return (
                     <li
                       key={`${job.id}-${ability.name}`}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded bg-stone-100 px-2 py-1 dark:bg-slate-800/90"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-1"
                     >
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${badge.classes}`}
-                        >
+                        <span data-tone={badge.tone} className="law-badge uppercase">
                           {badge.short}
                         </span>
-                        <span className="font-semibold text-stone-900 dark:text-slate-100">
+                        <span className="font-semibold text-ink">
                           {ability.name}
                         </span>
-                        <span className="text-stone-600 dark:text-slate-300">
+                        <span className="text-ink-soft">
                           via {ability.equipment}
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] font-semibold text-stone-700 dark:text-amber-200">
+                      <span className="font-mono text-xs font-medium text-gold">
                         {ability.ap} AP
                       </span>
                     </li>
@@ -693,8 +639,8 @@ const JobDossierDisclosure = memo(function JobDossierDisclosure({ role, job }: R
           )}
 
           {job.roleTip && (
-            <p className="text-stone-700 dark:text-slate-300">
-              <strong className="text-stone-900 dark:text-slate-100">Role Tip:</strong>{" "}
+            <p className="text-ink-soft">
+              <strong className="text-ink">Role Tip:</strong>{" "}
               {job.roleTip}
             </p>
           )}
@@ -738,16 +684,10 @@ export const MissionJobDossiers = memo(function MissionJobDossiers({
     <div
       role="group"
       aria-label="Job unlock dossiers"
-      className={[
-        "mt-2.5 rounded-xl border border-stone-300/90 bg-[#f7f2e7]/80 p-2.5",
-        "dark:border-slate-700/80 dark:bg-[#141827]/90",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
-      <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-stone-700 dark:text-amber-200/90">
-        <Briefcase className="h-3.5 w-3.5 text-indigo-800 dark:text-indigo-300" aria-hidden="true" />
+      <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
+        <Briefcase className="h-3.5 w-3.5 text-cobalt" aria-hidden="true" />
         <span>Job Unlock &amp; Role Dossiers ({resolved.length})</span>
       </div>
 
@@ -801,72 +741,71 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
   return (
     <details
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className={[
-        "group mt-1.5 rounded-lg border border-stone-300/80 bg-[#f8f4ea] text-xs",
-        "dark:border-slate-700/80 dark:bg-[#141827]",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["folio-recess group mt-1.5 text-sm", className].filter(Boolean).join(" ")}
     >
-      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 font-semibold text-indigo-900 hover:bg-amber-50/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:text-amber-200 dark:hover:bg-slate-800/80 dark:focus-visible:outline-amber-300 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-semibold text-cobalt hover:bg-folio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:text-gold dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           <span>
-            {missionSummary
-              ? `Pickup & Strategy · #${String(missionSummary.number).padStart(3, "0")} ${missionSummary.name}`
-              : "Pickup & Strategy"}
+            {missionSummary ? (
+              <>
+                Pickup &amp; Strategy ·{" "}
+                <span className="ledger-number">
+                  #{String(missionSummary.number).padStart(3, "0")}
+                </span>{" "}
+                {missionSummary.name}
+              </>
+            ) : (
+              "Pickup & Strategy"
+            )}
           </span>
           {matchedSource?.target && (
-            <span className="rounded bg-stone-200/90 px-1.5 py-0.5 text-[11px] font-medium text-stone-800 dark:bg-slate-800 dark:text-slate-200">
+            <span className="rounded-[3px] border border-brass-rule bg-folio px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
               Target: {matchedSource.target}
             </span>
           )}
           {matchedSource?.hidden && (
-            <span className="rounded-full border border-indigo-400 bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/80 dark:text-indigo-200">
+            <span data-tone="blue" className="law-badge">
               Hidden
             </span>
           )}
           {matchedSource?.rarity && (
-            <span className="rounded-full border border-amber-400 bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-950 dark:border-amber-500/80 dark:bg-amber-950/80 dark:text-amber-200">
+            <span data-tone="gold" className="law-badge">
               {matchedSource.rarity}
             </span>
           )}
         </div>
         <ChevronDown
-          className="h-4 w-4 shrink-0 text-stone-600 transition-transform duration-150 group-open:rotate-180 dark:text-slate-300"
+          className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-150 group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>
 
       {isOpen && (
-        <div className="space-y-2.5 border-t border-stone-200 px-3 py-2.5 text-stone-800 dark:border-slate-700/80 dark:text-slate-200">
+        <div className="space-y-2.5 border-t border-brass-rule px-3 py-2.5 text-sm text-ink">
           <div className="space-y-1">
-            <p className="leading-relaxed text-stone-900 dark:text-slate-100">
+            <p className="leading-relaxed text-ink">
               {copy.instruction}
             </p>
             {copy.note && (
-              <p className="leading-relaxed text-stone-700 dark:text-slate-300">{copy.note}</p>
+              <p className="leading-relaxed text-ink-soft">{copy.note}</p>
             )}
           </div>
 
           {(matchedSource?.target || matchedSource?.hidden || matchedSource?.rarity) && (
             <div className="flex flex-wrap items-center gap-1.5">
               {matchedSource.target && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-[#fcfaf5] px-2 py-0.5 font-medium text-stone-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
-                  <Shield
-                    className="h-3 w-3 text-indigo-700 dark:text-indigo-300"
-                    aria-hidden="true"
-                  />
+                <span data-tone="slate" className="law-badge">
+                  <Shield className="h-3 w-3" aria-hidden="true" />
                   Target: {matchedSource.target}
                 </span>
               )}
               {matchedSource.hidden && (
-                <span className="rounded-md border border-indigo-300 bg-indigo-50 px-2 py-0.5 font-medium text-indigo-900 dark:border-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-200">
+                <span data-tone="blue" className="law-badge">
                   Hidden slot — stealable blind, or inspect with Sensor / Mog Peek
                 </span>
               )}
               {matchedSource.rarity && (
-                <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-medium text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/60 dark:text-amber-200">
+                <span data-tone="gold" className="law-badge">
                   {matchedSource.rarity} steal
                 </span>
               )}
@@ -874,19 +813,19 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
           )}
 
           {equipmentPreview && (
-            <div className="rounded-lg border border-stone-300/80 bg-[#fcfaf5] px-2.5 py-2 dark:border-slate-700 dark:bg-[#1b2033]">
+            <div className="rounded-[4px] border border-brass-rule bg-folio px-2.5 py-2">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span className="font-bold text-stone-900 dark:text-slate-100">
+                <span className="font-bold text-ink">
                   {equipmentPreview.name}
                 </span>
-                <span className="text-stone-600 dark:text-slate-300">
+                <span className="text-ink-soft">
                   ({equipmentPreview.category})
                 </span>
-                <span className="text-stone-700 dark:text-slate-200">{equipmentPreview.stats}</span>
+                <span className="font-mono text-xs text-ink">{equipmentPreview.stats}</span>
               </div>
               {equipmentPreview.teaches.length > 0 && (
-                <div className="mt-1 text-stone-700 dark:text-slate-300">
-                  <strong className="text-stone-900 dark:text-slate-100">Teaches:</strong>{" "}
+                <div className="mt-1 text-ink-soft">
+                  <strong className="text-ink">Teaches:</strong>{" "}
                   {equipmentPreview.teaches
                     .map((t) => `${t.job} — ${t.ability} (${t.ap} AP)`)
                     .join(" · ")}
@@ -897,8 +836,8 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
 
           {copy.details.length > 0 && (
             <div>
-              <p className="font-semibold text-stone-900 dark:text-slate-100">Important</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-stone-800 dark:text-slate-200">
+              <p className="font-semibold text-ink">Important</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink">
                 {copy.details.map((detail) => (
                   <li key={detail}>{detail}</li>
                 ))}
@@ -908,12 +847,12 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
 
           {copy.otherOpportunities.length > 0 && (
             <div>
-              <p className="font-semibold text-stone-900 dark:text-slate-100">
+              <p className="font-semibold text-ink">
                 {goal.kind === "capture" || goal.kind === "blue-magic"
                   ? "Available Encounters"
                   : "Other Opportunities"}
               </p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-stone-800 dark:text-slate-200">
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink">
                 {copy.otherOpportunities.map((opportunity) => (
                   <li key={opportunity}>{opportunity}</li>
                 ))}
@@ -922,18 +861,21 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
           )}
 
           {missionSummary && (
-            <div className="rounded-lg border border-stone-300/80 bg-[#fcfaf5] p-2.5 dark:border-slate-700 dark:bg-[#1b2033]">
+            <div className="rounded-[4px] border border-brass-rule bg-folio p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Compass
-                    className="h-3.5 w-3.5 text-indigo-800 dark:text-indigo-300"
+                    className="h-3.5 w-3.5 text-cobalt"
                     aria-hidden="true"
                   />
-                  <span className="font-bold text-stone-950 dark:text-slate-50">
-                    #{String(missionSummary.number).padStart(3, "0")} — {missionSummary.name}
+                  <span className="font-bold text-ink">
+                    <span className="ledger-number">
+                      #{String(missionSummary.number).padStart(3, "0")}
+                    </span>{" "}
+                    — {missionSummary.name}
                   </span>
                   {missionSummary.type && (
-                    <span className="rounded bg-stone-200 px-1.5 py-0.5 text-[11px] font-medium text-stone-800 dark:bg-slate-700 dark:text-slate-200">
+                    <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                       {missionSummary.type}
                     </span>
                   )}
@@ -942,24 +884,25 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
                 {onJumpToMission && (
                   <button
                     type="button"
+                    data-tone="blue"
                     onClick={() => onJumpToMission(missionSummary.number)}
-                    className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-md border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-900 transition hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-200 dark:hover:bg-indigo-900/80 dark:focus-visible:outline-amber-300"
+                    className="clan-btn"
                   >
                     <span>Jump to mission</span>
-                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 )}
               </div>
 
               {missionSummary.location && (
-                <div className="mt-1 text-stone-700 dark:text-slate-300">
-                  <strong className="text-stone-900 dark:text-slate-100">Location:</strong>{" "}
+                <div className="mt-1 text-ink-soft">
+                  <strong className="text-ink">Location:</strong>{" "}
                   {missionSummary.location}
                 </div>
               )}
               {missionSummary.enemies && missionSummary.enemies.length > 0 && (
-                <div className="mt-1 text-stone-700 dark:text-slate-300">
-                  <strong className="text-stone-900 dark:text-slate-100">Enemies:</strong>{" "}
+                <div className="mt-1 text-ink-soft">
+                  <strong className="text-ink">Enemies:</strong>{" "}
                   {missionSummary.enemies.join(", ")}
                 </div>
               )}

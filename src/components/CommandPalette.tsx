@@ -160,59 +160,19 @@ const CATEGORY_META: Record<
   SearchCategory,
   {
     label: string;
-    badgeClasses: string;
+    tone: "gold" | "red" | "blue" | "emerald" | "violet" | "teal" | "copper";
   }
 > = {
-  mission: {
-    label: "Mission",
-    badgeClasses:
-      "border-amber-400/80 bg-amber-100 text-amber-950 dark:border-amber-500/70 dark:bg-amber-950/70 dark:text-amber-200",
-  },
-  goal: {
-    label: "Goal",
-    badgeClasses:
-      "border-rose-400/80 bg-rose-100 text-rose-900 dark:border-rose-600/70 dark:bg-rose-950/70 dark:text-rose-200",
-  },
-  block: {
-    label: "Chapter",
-    badgeClasses:
-      "border-indigo-400/80 bg-indigo-100 text-indigo-900 dark:border-indigo-600/70 dark:bg-indigo-950/70 dark:text-indigo-200",
-  },
-  "blue-magic": {
-    label: "Blue Magic",
-    badgeClasses:
-      "border-sky-400/80 bg-sky-100 text-sky-900 dark:border-sky-600/70 dark:bg-sky-950/70 dark:text-sky-200",
-  },
-  capture: {
-    label: "Capture",
-    badgeClasses:
-      "border-emerald-400/80 bg-emerald-100 text-emerald-900 dark:border-emerald-600/70 dark:bg-emerald-950/70 dark:text-emerald-200",
-  },
-  map: {
-    label: "Map Slot",
-    badgeClasses:
-      "border-violet-400/80 bg-violet-100 text-violet-900 dark:border-violet-600/70 dark:bg-violet-950/70 dark:text-violet-200",
-  },
-  bestiary: {
-    label: "Bestiary",
-    badgeClasses:
-      "border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-700/70 dark:bg-rose-950/60 dark:text-rose-200",
-  },
-  equipment: {
-    label: "Equipment",
-    badgeClasses:
-      "border-teal-400/80 bg-teal-100 text-teal-900 dark:border-teal-600/70 dark:bg-teal-950/70 dark:text-teal-200",
-  },
-  job: {
-    label: "Job",
-    badgeClasses:
-      "border-indigo-300 bg-indigo-50 text-indigo-900 dark:border-indigo-700/70 dark:bg-indigo-950/60 dark:text-indigo-200",
-  },
-  shop: {
-    label: "Shop",
-    badgeClasses:
-      "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/60 dark:text-amber-200",
-  },
+  mission: { label: "Mission", tone: "gold" },
+  goal: { label: "Goal", tone: "red" },
+  block: { label: "Chapter", tone: "blue" },
+  "blue-magic": { label: "Blue Magic", tone: "blue" },
+  capture: { label: "Capture", tone: "emerald" },
+  map: { label: "Map Slot", tone: "violet" },
+  bestiary: { label: "Bestiary", tone: "red" },
+  equipment: { label: "Equipment", tone: "teal" },
+  job: { label: "Job", tone: "blue" },
+  shop: { label: "Shop", tone: "copper" },
 };
 
 const PALETTE_FILTERS: readonly { id: PaletteFilter; label: string }[] = [
@@ -937,7 +897,7 @@ export function CommandPalette({
       maxWidthClass="max-w-2xl"
       closeLabel="Close search"
       headerRight={
-        <kbd className="hidden rounded-md border border-stone-300 bg-stone-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-stone-700 sm:inline-block dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
+        <kbd className="hidden rounded-[3px] border border-[#fbbf24]/50 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#fde68a] sm:inline-block">
           Esc
         </kbd>
       }
@@ -946,7 +906,7 @@ export function CommandPalette({
         {/* Search Box */}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-600 dark:text-slate-300"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft"
             aria-hidden="true"
           />
           <input
@@ -966,7 +926,7 @@ export function CommandPalette({
             onChange={(event) => setQuery(event.currentTarget.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type #010, Cinquedea, Goblin Punch, Galmia Shoes, Estreledge..."
-            className="min-h-11 w-full rounded-xl border border-stone-300 bg-[#fcfaf5] py-2.5 pl-10 pr-11 text-sm text-stone-950 placeholder:text-stone-600 focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 dark:border-slate-600 dark:bg-[#141827] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-amber-400 dark:focus:ring-amber-400/25"
+            className="codex-input min-h-11 w-full py-2.5 pl-10 pr-11"
           />
           {query && (
             <button
@@ -976,7 +936,7 @@ export function CommandPalette({
                 inputRef.current?.focus();
               }}
               aria-label="Clear search query"
-              className="absolute right-0.5 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-stone-600 hover:bg-stone-200 hover:text-stone-950 focus-visible:outline-2 focus-visible:outline-indigo-700 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white dark:focus-visible:outline-amber-300"
+              className="absolute right-0.5 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-ink-soft hover:bg-folio-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -1000,11 +960,7 @@ export function CommandPalette({
                   setCategoryFilter(filter.id);
                   inputRef.current?.focus();
                 }}
-                className={
-                  active
-                    ? "inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-indigo-800 bg-indigo-900 px-3 py-1.5 text-xs font-semibold text-amber-50 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:focus-visible:outline-amber-300"
-                    : "inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-stone-300 bg-[#fcfaf5] px-3 py-1.5 text-xs font-medium text-stone-800 transition hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-slate-700 dark:bg-[#191f33] dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-amber-300"
-                }
+                className="codex-pill"
               >
                 {filter.label}
               </button>
@@ -1018,7 +974,7 @@ export function CommandPalette({
           role="listbox"
           aria-label="Search results"
           hidden={results.length === 0}
-          className="max-h-[55vh] space-y-1 overflow-y-auto rounded-xl border border-stone-300/90 bg-[#f6f1e6] p-1.5 dark:border-slate-700/80 dark:bg-[#121625]"
+          className="folio-recess max-h-[55vh] space-y-1 overflow-y-auto p-1.5"
         >
           {results.map((item, idx) => {
             const isActive = idx === clampedActiveIndex;
@@ -1042,40 +998,40 @@ export function CommandPalette({
                 onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => handleSelectItem(item)}
                 className={[
-                  "flex w-full cursor-pointer items-start justify-between gap-3 rounded-lg px-3 py-2 text-left transition",
+                  "flex w-full cursor-pointer items-start justify-between gap-3 rounded-[4px] border px-3 py-2 text-left transition",
                   isActive
-                    ? "bg-indigo-900 text-amber-50 shadow-xs ring-1 ring-amber-300/50 dark:bg-indigo-600/35 dark:text-slate-50 dark:ring-amber-400/60"
-                    : "bg-[#fcfaf5] text-stone-900 hover:bg-amber-50/80 dark:bg-[#191f33] dark:text-slate-100 dark:hover:bg-slate-800/90",
+                    ? "border-[#1d4ed8] bg-[#153787] text-[#fffbf0] dark:border-[#fbbf24] dark:bg-[#192f5d] dark:text-[#f2ece1]"
+                    : "border-brass-rule bg-folio text-ink hover:border-brass hover:bg-folio-alt",
                 ].join(" ")}
               >
                 <div className="flex min-w-0 flex-1 items-start gap-2.5">
                   <span
                     className={
                       isActive
-                        ? "mt-0.5 text-amber-200 dark:text-amber-300"
-                        : "mt-0.5 text-indigo-800 dark:text-indigo-300"
+                        ? "mt-1 text-[#fde68a]"
+                        : "mt-1 text-cobalt"
                     }
                   >
                     {renderCategoryIcon(item.category)}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="truncate text-sm font-bold">{item.title}</span>
-                      <span
-                        className={
-                          isActive
-                            ? "rounded-full border border-amber-200/50 bg-white/15 px-2 py-0.5 text-[11px] font-semibold text-amber-100 dark:border-amber-300/50 dark:bg-amber-400/20 dark:text-amber-200"
-                            : `rounded-full border px-2 py-0.5 text-[11px] font-semibold ${meta.badgeClasses}`
-                        }
-                      >
-                        {item.badgeText}
-                      </span>
+                      <span className="truncate text-base font-bold">{item.title}</span>
+                      {isActive ? (
+                        <span className="rounded-[3px] border border-[#fbbf24]/70 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-medium text-[#fde68a]">
+                          {item.badgeText}
+                        </span>
+                      ) : (
+                        <span data-tone={meta.tone} className="law-badge">
+                          {item.badgeText}
+                        </span>
+                      )}
                     </div>
                     <p
                       className={
                         isActive
-                          ? "mt-0.5 line-clamp-1 text-xs text-amber-100/95 dark:text-slate-200"
-                          : "mt-0.5 line-clamp-1 text-xs text-stone-700 dark:text-slate-300"
+                          ? "mt-0.5 line-clamp-1 text-sm text-[#dce9ff]"
+                          : "mt-0.5 line-clamp-1 text-sm text-ink-soft"
                       }
                     >
                       {item.subtitle}
@@ -1083,7 +1039,7 @@ export function CommandPalette({
                   </div>
                 </div>
                 {isActive && (
-                  <span className="mt-1 hidden shrink-0 items-center gap-1 text-[11px] font-semibold text-amber-200 sm:inline-flex">
+                  <span className="mt-1 hidden shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-[#fde68a] sm:inline-flex">
                     <CornerDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 )}
@@ -1096,29 +1052,29 @@ export function CommandPalette({
         {results.length === 0 && (
           <div
             role="status"
-            className="rounded-xl border border-stone-300/90 bg-[#f6f1e6] px-4 py-8 text-center text-sm text-stone-700 dark:border-slate-700/80 dark:bg-[#121625] dark:text-slate-300"
+            className="folio-recess px-4 py-8 text-center text-base text-ink-soft"
           >
             No matches found for &ldquo;{query}&rdquo;. Try a mission number, item name, spell, or job.
           </div>
         )}
 
         {/* Keyboard Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700 dark:text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
           <div className="flex flex-wrap items-center gap-3">
             <span>
-              <kbd className="rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-stone-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+              <kbd className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                 ↑↓
               </kbd>{" "}
               Navigate
             </span>
             <span>
-              <kbd className="rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-stone-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+              <kbd className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                 Enter
               </kbd>{" "}
               Open
             </span>
             <span>
-              <kbd className="rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-stone-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">
+              <kbd className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink">
                 Esc
               </kbd>{" "}
               Close
@@ -1126,7 +1082,7 @@ export function CommandPalette({
           </div>
           <span
             aria-live={results.length > 0 ? "polite" : undefined}
-            className="font-medium"
+            className="font-mono font-medium"
           >
             {query.trim()
               ? results.length === MAX_RESULTS

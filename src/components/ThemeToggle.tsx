@@ -137,21 +137,18 @@ export function ThemeToggle({
       onClick={handleToggle}
       aria-label={nextLabel}
       title={nextLabel}
-      className={[
-        "inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["rail-control shrink-0 cursor-pointer", className].filter(Boolean).join(" ")}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+        <Sun className="h-4 w-4 shrink-0 text-[#fbbf24]" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4 shrink-0 text-amber-200" aria-hidden="true" />
+        <Moon className="h-4 w-4 shrink-0 text-[#fde68a]" aria-hidden="true" />
       )}
       {showLabel && (
-        <span className="whitespace-nowrap">{isDark ? "Light mode" : "Dark mode"}</span>
+        <span className="whitespace-nowrap">
+          {isDark ? "Light" : "Dark"}
+          <span className="hidden sm:inline"> mode</span>
+        </span>
       )}
     </button>
   );

@@ -146,14 +146,16 @@ export function AccessibleDialog({
         pointerDownOnBackdropRef.current = false;
         if (shouldClose) onClose();
       }}
-      className={`fixed inset-0 m-auto w-[calc(100%_-_2rem)] overflow-hidden rounded-2xl bg-[#fcfaf5] text-stone-950 shadow-2xl ring-1 ring-amber-950/15 backdrop:bg-slate-950/75 dark:bg-[#191d2e] dark:text-slate-50 dark:ring-amber-200/15 ${maxWidthClass}`}
+      className={`codex-dialog fixed inset-0 m-auto w-[calc(100%_-_2rem)] overflow-hidden ${maxWidthClass}`}
     >
       <div className="flex max-h-[90dvh] flex-col">
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-stone-200 px-5 py-4 dark:border-slate-700">
+        <div className="codex-dialog-header flex shrink-0 items-start justify-between gap-3 px-5 py-4">
           <div className="min-w-0">
-            <h2 id={headingId} className="text-lg font-semibold leading-snug">{title}</h2>
+            <h2 id={headingId} className="font-display text-lg font-bold leading-snug text-[#fffbf0]">
+              {title}
+            </h2>
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm text-stone-600 dark:text-slate-300">
+              <p id={descriptionId} className="mt-1 text-sm leading-snug text-[#dce9ff]">
                 {description}
               </p>
             )}
@@ -166,7 +168,7 @@ export function AccessibleDialog({
                   type="button"
                   onClick={onClose}
                   aria-label={closeLabel}
-                  className="grid size-10 place-items-center rounded-full text-stone-700 transition-colors hover:bg-stone-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:outline-amber-300"
+                  className="grid size-10 cursor-pointer place-items-center rounded-[4px] border border-[#fbbf24]/50 bg-white/10 text-[#fffbf0] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fde68a]"
                 >
                   <X className="size-5" aria-hidden="true" />
                 </button>
@@ -174,7 +176,7 @@ export function AccessibleDialog({
             </div>
           )}
         </div>
-        <div className="min-h-0 overflow-y-auto overscroll-contain px-5 py-4">
+        <div className="min-h-0 overflow-y-auto overscroll-contain bg-folio px-5 py-4 text-ink">
           {children}
         </div>
       </div>

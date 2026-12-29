@@ -26,12 +26,10 @@ const statusLabels = {
 } as const;
 
 const focusOutline =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300";
-const headerButton =
-  "min-h-10 rounded-xl border border-white/25 bg-white/10 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
-const inputClass =
-  "mt-1 min-h-10 w-full rounded-lg border border-stone-400 bg-white px-3 py-2 text-stone-950 focus:border-indigo-700 focus:outline-2 focus:outline-indigo-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 dark:focus:border-amber-300 dark:focus:outline-amber-300";
-const secondaryButton = `inline-flex min-h-10 items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-2 font-semibold text-stone-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 ${focusOutline}`;
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold";
+const headerButton = "rail-control cursor-pointer";
+const inputClass = "codex-input mt-1 w-full px-3 py-2";
+const secondaryButton = "clan-btn-secondary";
 
 function DifferenceList({
   title,
@@ -44,20 +42,20 @@ function DifferenceList({
 }) {
   return (
     <div>
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-stone-600 dark:text-slate-300">{title}</h3>
+      <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-ink-soft">{title}</h3>
       {keys.length === 0 ? (
-        <p className="mt-1 text-sm text-stone-600 dark:text-slate-300">None.</p>
+        <p className="mt-1 text-sm text-ink-soft">None.</p>
       ) : (
         <ul
           tabIndex={0}
           role="region"
           aria-label={title}
-          className={`mt-1 max-h-40 space-y-1 overflow-auto rounded-lg pr-1 text-sm ${focusOutline}`}
+          className={`mt-1 max-h-40 space-y-1 overflow-auto rounded-[4px] pr-1 text-sm ${focusOutline}`}
         >
           {keys.map((key) => {
             const { category, item, subItem } = formatProgressKey(key);
             return (
-              <li key={key} className="rounded-md bg-stone-100 px-2 py-1 text-stone-900 dark:bg-slate-800 dark:text-slate-100">
+              <li key={key} className="rounded-[3px] border border-brass-rule bg-folio-alt px-2.5 py-1 text-ink">
                 {category}: {item}{subItem && ` — ${subItem}`}
               </li>
             );
@@ -96,7 +94,7 @@ function SyncConflictDialog({
       titleId={titleId}
       description="This browser and your account have different progress. Syncing is paused until you choose."
       closeLabel="Close progress comparison"
-      headerRight={<Cloud className="size-5 text-indigo-700 dark:text-amber-300" aria-hidden="true" />}
+      headerRight={<Cloud className="size-5 text-[#fde68a]" aria-hidden="true" />}
     >
       <div className="space-y-4">
         <div className="grid gap-2 sm:grid-cols-3">
@@ -104,13 +102,14 @@ function SyncConflictDialog({
             <button
               key={id}
               type="button"
+              data-tone={id === "merge" ? "blue" : undefined}
               onClick={() => onChoose(id)}
-              className={`min-h-10 rounded-lg border px-3 py-3 text-left text-sm transition-colors ${focusOutline} ${id === "merge"
-                ? "border-indigo-700 bg-indigo-50 text-indigo-950 hover:bg-indigo-100 dark:border-amber-300/70 dark:bg-indigo-950/80 dark:text-amber-100 dark:hover:bg-indigo-900/80"
-                : "border-stone-300 bg-white text-stone-900 hover:bg-stone-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"}`}
+              className={`min-h-11 cursor-pointer rounded-[4px] border px-3 py-3 text-left text-sm transition-colors ${focusOutline} ${id === "merge"
+                ? "border-cobalt bg-[#e8f0fe] text-[#153482] hover:bg-[#dce8fd] dark:border-gold dark:bg-[#13264d] dark:text-[#fde68a] dark:hover:bg-[#193263]"
+                : "border-brass bg-folio text-ink hover:bg-folio-alt"}`}
             >
-              <span className="block font-semibold">{label}</span>
-              <span>{Object.keys(checked).length} checked</span>
+              <span className="block font-display text-sm font-bold">{label}</span>
+              <span className="font-mono text-xs">{Object.keys(checked).length} checked</span>
             </button>
           ))}
         </div>
@@ -119,11 +118,11 @@ function SyncConflictDialog({
           aria-expanded={showDifferences}
           aria-controls={differencesId}
           onClick={() => setShowDifferences((visible) => !visible)}
-          className={`inline-flex min-h-10 items-center rounded-lg px-2 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50 hover:underline dark:text-amber-300 dark:hover:bg-slate-800 ${focusOutline}`}
+          className={`inline-flex min-h-10 cursor-pointer items-center rounded-[4px] px-2.5 py-1.5 text-sm font-semibold text-cobalt hover:bg-folio-alt hover:underline dark:text-gold ${focusOutline}`}
         >
           {showDifferences ? "Hide differences" : "Show differences"}
         </button>
-        <div id={differencesId} hidden={!showDifferences} className="border-t border-stone-200 pt-4 dark:border-slate-700">
+        <div id={differencesId} hidden={!showDifferences} className="border-t border-brass-rule pt-4">
           {showDifferences && (
             <div className="grid gap-4 sm:grid-cols-2">
               <DifferenceList title="Only in this browser" keys={conflict.onlyLocal} formatProgressKey={formatProgressKey} />
@@ -334,7 +333,7 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
               <div
                 id={tooltipId}
                 role="tooltip"
-                className="w-64 max-w-[75vw] rounded-xl border border-amber-200/20 bg-[#191d2e] px-3 py-2 text-left text-xs leading-relaxed text-slate-50 shadow-lg"
+                className="w-64 max-w-[75vw] rounded-[4px] border border-[#c59546] bg-[#0b152c] px-3 py-2 text-left text-xs leading-relaxed text-[#f2ece1] shadow-lg"
               >
                 {tooltip}
               </div>
@@ -349,7 +348,7 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
               onFocus={markTransientFocus}
               onBlur={clearTransientFocusOnBlur}
               onClick={() => void handleSignOut()}
-              className={`grid size-10 shrink-0 place-items-center disabled:opacity-60 ${headerButton}`}
+              className={`grid size-11 shrink-0 place-items-center p-0 disabled:opacity-60 ${headerButton}`}
             >
               <LogOut className="size-4" aria-hidden="true" />
             </button>
@@ -377,7 +376,7 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
           <span
             role="status"
             className={showStatusBadge
-              ? "rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-xs font-medium text-amber-100"
+              ? "rounded-[3px] border border-[#fbbf24]/50 bg-[#081124]/85 px-2.5 py-1 font-mono text-xs font-medium text-[#fde68a]"
               : "sr-only"}
           >
             {statusText}
@@ -410,12 +409,12 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
           )}
         </div>
         {syncStatus === "issue" && syncError && (
-          <p role="status" className="max-w-xs rounded-xl border border-amber-300/30 bg-[#191d2e]/95 px-3 py-2 text-xs leading-snug text-amber-50">
+          <p role="status" className="max-w-xs rounded-[4px] border border-[#fbbf24]/60 bg-[#0b152c] px-3 py-2 text-xs leading-snug text-[#fef3c7]">
             {syncError}
           </p>
         )}
         {user && authError && (
-          <p role="alert" className="max-w-xs rounded-xl border border-rose-300/35 bg-rose-950/95 px-3 py-2 text-xs text-rose-50">
+          <p role="alert" className="max-w-xs rounded-[4px] border border-[#f87171]/70 bg-[#33121b] px-3 py-2 text-xs text-[#fecdd3]">
             {authError}
           </p>
         )}
@@ -430,24 +429,24 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
         maxWidthClass="max-w-sm"
         closeLabel="Close sign-in dialog"
       >
-        <form onSubmit={submitEmail} className="space-y-3 text-sm">
+        <form onSubmit={submitEmail} className="space-y-3 text-base">
           {!firebaseEnabled && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+            <p data-tone="gold" className="law-badge w-full py-2 text-sm font-serif">
               Cloud sync is unavailable. Progress is still saved in this browser.
             </p>
           )}
           {authNotice && (
-            <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">{authNotice}</p>
+            <p role="status" data-tone="emerald" className="law-badge w-full py-2 text-sm font-serif">{authNotice}</p>
           )}
           {authError && (
-            <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-rose-900 dark:bg-rose-950 dark:text-rose-100">{authError}</p>
+            <p role="alert" data-tone="red" className="law-badge w-full py-2 text-sm font-serif">{authError}</p>
           )}
-          <label className="block font-medium text-stone-900 dark:text-slate-100">
+          <label className="block font-semibold text-ink">
             Email
             <input data-autofocus type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className={inputClass} />
           </label>
           <div>
-            <label htmlFor={passwordId} className="block font-medium text-stone-900 dark:text-slate-100">Password</label>
+            <label htmlFor={passwordId} className="block font-semibold text-ink">Password</label>
             <input
               id={passwordId}
               type="password"
@@ -459,21 +458,22 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
               aria-describedby={passwordHintId}
               className={inputClass}
             />
-            <span id={passwordHintId} className="mt-1 block text-xs text-stone-600 dark:text-slate-300">Minimum 6 characters.</span>
+            <span id={passwordHintId} className="mt-1 block text-xs text-ink-soft">Minimum 6 characters.</span>
           </div>
           <button
             type="submit"
+            data-tone="blue"
             disabled={busy || !firebaseEnabled || !email.trim() || password.length < 6}
-            className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-700 px-3 py-2 font-semibold text-white transition-colors hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-amber-300 dark:text-stone-950 dark:hover:bg-amber-200 ${focusOutline}`}
+            className="clan-btn w-full"
           >
             <Mail className="size-4" aria-hidden="true" />
             {busy ? "Please wait…" : createMode ? "Create account" : "Sign in with email"}
           </button>
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <button
               type="button"
               onClick={() => setCreateMode(!createMode)}
-              className={`inline-flex min-h-10 items-center rounded-lg px-2 py-1.5 font-medium text-indigo-700 hover:bg-indigo-50 hover:underline dark:text-amber-300 dark:hover:bg-slate-800 ${focusOutline}`}
+              className={`inline-flex min-h-10 cursor-pointer items-center rounded-[4px] px-2.5 py-1.5 font-semibold text-cobalt hover:bg-folio-alt hover:underline dark:text-gold ${focusOutline}`}
             >
               {createMode ? "Use existing account" : "Create account"}
             </button>
@@ -481,13 +481,13 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
               type="button"
               onClick={() => void runAuthAction(() => resetPassword(email.trim()), false)}
               disabled={!email.trim() || busy || !firebaseEnabled}
-              className={`inline-flex min-h-10 items-center rounded-lg px-2 py-1.5 font-medium text-stone-700 hover:bg-stone-100 hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-200 dark:hover:bg-slate-800 ${focusOutline}`}
+              className={`inline-flex min-h-10 cursor-pointer items-center rounded-[4px] px-2.5 py-1.5 font-semibold text-ink-soft hover:bg-folio-alt hover:text-ink hover:underline disabled:cursor-not-allowed disabled:opacity-50 ${focusOutline}`}
             >
               Reset password
             </button>
           </div>
         </form>
-        <div className="mt-4 space-y-2 border-t border-stone-200 pt-4 text-sm dark:border-slate-700">
+        <div className="mt-4 space-y-2 border-t border-brass-rule pt-4 text-sm">
           <button type="button" onClick={() => void runAuthAction(signInWithGoogle, true)} disabled={busy || !firebaseEnabled} className={`w-full ${secondaryButton}`}>
             Continue with Google
           </button>

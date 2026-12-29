@@ -309,8 +309,8 @@ function renderNode(node: MapNode, highlighted: Set<number>) {
           y={node.y - 3}
           width={node.w + 6}
           height={node.h + 6}
-          rx={10}
-          className="fill-none stroke-rose-700 dark:stroke-amber-300"
+          rx={5}
+          className="fill-none stroke-[#b91c2e] dark:stroke-[#fbbf24]"
           strokeWidth={2.5}
         />
       )}
@@ -319,7 +319,7 @@ function renderNode(node: MapNode, highlighted: Set<number>) {
         y={node.y}
         width={node.w}
         height={node.h}
-        rx={8}
+        rx={3}
         className={`${palette.fill} ${palette.stroke}`}
         strokeWidth={node.isKeyTrigger ? 2 : 1.5}
       />
@@ -329,7 +329,7 @@ function renderNode(node: MapNode, highlighted: Set<number>) {
         textAnchor="middle"
         fontSize={12}
         fontWeight={700}
-        className={palette.title}
+        className={`font-serif ${palette.title}`}
       >
         {node.label}
       </text>
@@ -337,9 +337,9 @@ function renderNode(node: MapNode, highlighted: Set<number>) {
         x={cx}
         y={line2Y}
         textAnchor="middle"
-        fontSize={12}
+        fontSize={11.5}
         fontWeight={node.isKeyTrigger ? 600 : 500}
-        className={palette.subtitle}
+        className={`font-mono ${palette.subtitle}`}
       >
         {node.sublabel}
       </text>
@@ -357,11 +357,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
 
   return (
     <figure
-      className={[
-        "w-full overflow-hidden rounded-2xl border border-stone-300 bg-[#fcfaf5] p-3 shadow-sm",
-        "dark:border-slate-700/80 dark:bg-[#191d2e]",
-        className,
-      ]
+      className={["folio-card brass-corners w-full overflow-hidden p-3", className]
         .filter(Boolean)
         .join(" ")}
     >
@@ -369,7 +365,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
         role="region"
         tabIndex={0}
         aria-label="Perfect Ivalice adjacency map"
-        className="overflow-x-auto rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:focus-visible:outline-amber-300"
+        className="overflow-x-auto rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
       >
         <svg
           viewBox="0 0 980 462"
@@ -397,17 +393,17 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             y={4}
             width={972}
             height={454}
-            rx={14}
-            className="fill-[#f8f3e8] stroke-stone-400 dark:fill-[#131726] dark:stroke-slate-600"
-            strokeWidth={1.5}
+            rx={4}
+            className="fill-[#f6f1e3] stroke-[#96662b] dark:fill-[#0c121e] dark:stroke-[#b88b4a]"
+            strokeWidth={2}
           />
           <rect
             x={10}
             y={10}
             width={960}
             height={442}
-            rx={10}
-            className="fill-none stroke-amber-700/40 dark:stroke-amber-400/30"
+            rx={3}
+            className="fill-none stroke-[#b45309]/45 dark:stroke-[#fbbf24]/35"
             strokeWidth={1}
           />
 
@@ -415,18 +411,18 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
           <text
             x={24}
             y={31}
-            fontSize={15}
+            fontSize={14.5}
             fontWeight={700}
-            className="fill-stone-900 dark:fill-slate-100"
+            className="fill-[#1b2430] font-display dark:fill-[#f2ece1]"
           >
             AstroBlue&apos;s &ldquo;Perfect Ivalice&rdquo; — Treasure Hunt Adjacency Map
           </text>
           <text
             x={24}
             y={49}
-            fontSize={12}
+            fontSize={12.5}
             fontWeight={500}
-            className="fill-stone-700 dark:fill-slate-300"
+            className="fill-[#434d5b] font-serif dark:fill-[#b8c3d6]"
           >
             Slot-adjacency map (not geographic terrain) · Follow placement order for rare Treasure Hunts
           </text>
@@ -436,19 +432,19 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             y={17}
             width={140}
             height={26}
-            rx={13}
-            className="fill-indigo-900 stroke-indigo-700 dark:fill-indigo-500/25 dark:stroke-indigo-400"
-            strokeWidth={1}
+            rx={3}
+            className="fill-[#1d4ed8] stroke-[#102556] dark:fill-[#13264d] dark:stroke-[#60a5fa]"
+            strokeWidth={1.25}
           />
           <text
             x={890}
             y={34}
             textAnchor="middle"
-            fontSize={12}
+            fontSize={11}
             fontWeight={700}
-            className="fill-amber-100 dark:fill-indigo-200"
+            className="fill-[#fffbf0] font-display dark:fill-[#fde68a]"
           >
-            Adjacency Map
+            ADJACENCY MAP
           </text>
 
           {/* Left Panel: Northern Sands Ring */}
@@ -457,16 +453,16 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             y={62}
             width={348}
             height={290}
-            rx={10}
-            className="fill-[#fcfaf5] stroke-stone-300 dark:fill-[#191f33] dark:stroke-slate-700"
+            rx={4}
+            className="fill-[#fffdf7] stroke-[#c9b081] dark:fill-[#131c2e] dark:stroke-[#443a2c]"
             strokeWidth={1.25}
           />
           <text
             x={32}
             y={82}
-            fontSize={13}
+            fontSize={12.5}
             fontWeight={700}
-            className="fill-amber-950 dark:fill-amber-200"
+            className="fill-[#8a3d05] font-display dark:fill-[#fde68a]"
           >
             1. Northern Sands Ring (Hub: #5 Ulei River)
           </text>
@@ -502,16 +498,16 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             y={62}
             width={580}
             height={290}
-            rx={10}
-            className="fill-[#fcfaf5] stroke-stone-300 dark:fill-[#191f33] dark:stroke-slate-700"
+            rx={4}
+            className="fill-[#fffdf7] stroke-[#c9b081] dark:fill-[#131c2e] dark:stroke-[#443a2c]"
             strokeWidth={1.25}
           />
           <text
             x={392}
             y={82}
-            fontSize={13}
+            fontSize={12.5}
             fontWeight={700}
-            className="fill-indigo-950 dark:fill-indigo-200"
+            className="fill-[#153482] font-display dark:fill-[#93c5fd]"
           >
             2. South-Central Towns, Woods &amp; Fields Web (Slots #12–#25)
           </text>
@@ -566,7 +562,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
                   y={366}
                   width={card.w}
                   height={72}
-                  rx={9}
+                  rx={4}
                   className={`${card.fill} ${card.stroke}`}
                   strokeWidth={1.5}
                 />
@@ -601,7 +597,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
         </svg>
       </div>
 
-      <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-stone-200 pt-2 text-xs text-stone-700 dark:border-slate-700/80 dark:text-slate-300">
+      <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-brass-rule pt-2 text-xs text-ink-soft">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <span className="h-2.5 w-2.5 rounded-sm border border-amber-700 bg-amber-100 dark:border-amber-400 dark:bg-amber-950" />
@@ -628,7 +624,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             Highlighted Slot (crimson / gold halo)
           </span>
         </div>
-        <span className="font-medium text-stone-700 dark:text-slate-300">
+        <span className="font-medium text-ink-soft">
           * Galmia Shoes (#2) is Treasure Hunt-only; Gastra Bow (#23) is its only Treasure Hunt source.
         </span>
       </figcaption>
