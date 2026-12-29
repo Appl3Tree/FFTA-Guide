@@ -10,11 +10,16 @@ import React, {
   useState,
 } from "react";
 import {
+  ArrowRight,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Download,
+  Focus,
   Search,
+  ShieldAlert,
+  Sun,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -58,10 +63,35 @@ import {
   type CapRef,
   type QuestRef,
 } from "./data/guide";
+import { SHOP_UPGRADE_TIERS } from "./data/shops";
+import {
+  ALERTS_BY_STOP,
+  BOSS_CARDS_BY_MISSION,
+  CUTOFF_GATE_BY_STOP,
+  PLAYSTYLE_BY_ID,
+  PLAYSTYLE_OPTIONS,
+  SHOP_WINDOWS_BY_STOP,
+  getBlueMagicRecovery,
+  getCaptureRecovery,
+  getGoalRecovery,
+} from "./data/companionData";
+import {
+  completionPercent,
+  computePlaystyleProgress,
+  evaluateCutoffGate,
+  formatStopLabel,
+  getNextCutoffSummary,
+  getNextUncheckedStopKey,
+  getPlaystyleRouteStops,
+  getStepPrimaryCheckKeys,
+} from "./lib/companionLogic";
+import { useCompanion } from "./hooks/useCompanion";
+import { useWakeLock, type WakeLockStatus } from "./hooks/useWakeLock";
 import { AccessibleDialog } from "./components/AccessibleDialog";
 import type { EncyclopediaTab } from "./components/EncyclopediaView";
 import { LedgerText } from "./components/LedgerText";
 import { PerfectIvaliceSvg } from "./components/PerfectIvaliceSvg";
+import { RecoveryBadge } from "./components/RecoveryBadge";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { GameEmblem } from "./components/ui/GameEmblem";
 import {
@@ -94,6 +124,20 @@ const LazyMissionJobDossiers = lazy(() =>
 const LazyInlineAcquisitionDetails = lazy(() =>
   import("./components/InlineDossiers").then((m) => ({ default: m.InlineAcquisitionDetails })),
 );
+const LazyInlineRouteAlerts = lazy(() =>
+  import("./components/InlineCompanionCards").then((m) => ({ default: m.InlineRouteAlerts })),
+);
+const LazyInlineRouteShopDisclosures = lazy(() =>
+  import("./components/InlineCompanionCards").then((m) => ({
+    default: m.InlineRouteShopDisclosures,
+  })),
+);
+const LazyMissionBossQuickCards = lazy(() =>
+  import("./components/InlineCompanionCards").then((m) => ({ default: m.MissionBossQuickCards })),
+);
+const LazyPreCutoffGateCard = lazy(() =>
+  import("./components/InlineCompanionCards").then((m) => ({ default: m.PreCutoffGateCard })),
+);
 
 const STORAGE_KEY_EXPANDED = "fftaProgress.expanded";
 const STORAGE_KEY_VIEW = "fftaProgress.view";
@@ -103,7 +147,12 @@ const CHECKBOX_FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold";
 
 const keyify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const pct = (a: number, b: number) => (b === 0 ? 0 : Math.round((a / b) * 100));
+const WAKE_LOCK_LABEL: Record<WakeLockStatus, string> = {
+  active: "Screen Awake · On",
+  pending: "Screen Awake · Pending",
+  unavailable: "Screen Awake · Blocked",
+  idle: "Screen Awake · Paused",
+};
 
 function readSafeBoolMap(storageKey: string): Record<string, boolean> {
   const safe: Record<string, boolean> = Object.create(null);
@@ -520,7 +569,7 @@ function ProgressBar({
   label: string;
   color: TrackerColor;
 }) {
-  const percent = pct(done, total);
+  const percent = completionPercent(done, total);
   const max = Math.max(total, 1);
   return (
     <div data-tone={color} className="text-xs">
@@ -671,6 +720,7 @@ const AcquisitionGoalCard = memo(function AcquisitionGoalCard({
               {goal.item}
             </label>
             {showPriority && <Tag color={presentation.color}>{copy.label}</Tag>}
+            <RecoveryBadge status={getGoalRecovery(goal)} compact />
           </div>
           <p className="mt-1 text-base leading-relaxed text-ink">
             <LedgerText>{copy.instruction}</LedgerText>
@@ -896,6 +946,7 @@ const ChapterAcquisitionRow = memo(function ChapterAcquisitionRow({
               {goal.item}
             </label>
             <Tag color={presentation.color}>{copy.label}</Tag>
+            <RecoveryBadge status={getGoalRecovery(goal)} compact />
           </div>
           <p className="mt-1 text-sm leading-relaxed text-ink">
             <LedgerText>{copy.instruction}</LedgerText>
@@ -998,6 +1049,7 @@ const BlueMagicRow = memo(function BlueMagicRow({
             <span data-tone="blue" className="law-badge">
               MP {entry.mp}
             </span>
+            <RecoveryBadge status={getBlueMagicRecovery(entry.name)} compact />
           </label>
           {isChecked ? (
             <details className="mt-1">
@@ -1131,6 +1183,7 @@ const CaptureRow = memo(function CaptureRow({
             <span className="font-mono text-xs font-normal text-ink-soft">
               ({entry.family})
             </span>
+            <RecoveryBadge status={getCaptureRecovery(entry.monster)} compact />
           </label>
           {isChecked ? (
             <details className="mt-1">
@@ -1430,6 +1483,18 @@ const formatProgressKey = (key: string): ProgressKeyLabel => {
     };
   }
 
+  const shopTierMatch = key.match(/^shop-tier-(\d+)$/);
+  if (shopTierMatch) {
+    const tierNumber = Number(shopTierMatch[1]);
+    const tier = SHOP_UPGRADE_TIERS.find((entry) => entry.tier === tierNumber);
+    if (tier?.townSpecial) {
+      return {
+        category: "Shop Special",
+        item: `Tier ${tier.tier} · ${tier.townSpecial.item} (${tier.townSpecial.town})`,
+      };
+    }
+  }
+
   const [category = "Progress", ...rest] = key.split("-");
   return { category: titleCase(category), item: titleCase(rest.join(" ") || key) };
 };
@@ -1577,6 +1642,12 @@ type PendingImport = {
 
 const FFTAProgressionGuide: React.FC = () => {
   const { checked, setCheck, replaceChecked, user } = useProgress();
+  const { playstyle, focusMode, setPlaystyle, setFocusMode, toggleFocusMode, syncTelemetry } =
+    useCompanion();
+  const [wakeLockEnabled, setWakeLockEnabled] = useState(false);
+  const wakeLock = useWakeLock(wakeLockEnabled);
+  const [focusedStopKey, setFocusedStopKey] = useState<string | null>(null);
+  const [pinnedStopKey, setPinnedStopKey] = useState<string | null>(null);
   const [activeSurface, setActiveSurface] = useState<"walkthrough" | "encyclopedia">("walkthrough");
   const [encyclopediaTab, setEncyclopediaTab] = useState<EncyclopediaTab>("bestiary");
   const [encyclopediaQuery, setEncyclopediaQuery] = useState("");
@@ -1662,6 +1733,8 @@ const FFTAProgressionGuide: React.FC = () => {
     (blockKey: string) => {
       setActiveSurface("walkthrough");
       setSelectedChapter(blockKey);
+      setFocusedStopKey(blockKey);
+      setPinnedStopKey(blockKey);
       setExpanded((prev) => setSafeKeyTrue(prev, blockKey));
       scrollToElement(`block-${keyify(blockKey)}`);
     },
@@ -1672,6 +1745,8 @@ const FFTAProgressionGuide: React.FC = () => {
     (blockKey: string, slotNumber: number) => {
       setActiveSurface("walkthrough");
       setSelectedChapter(blockKey);
+      setFocusedStopKey(blockKey);
+      setPinnedStopKey(blockKey);
       setExpanded((prev) => setSafeKeyTrue(prev, blockKey));
       setPanelView((prev) => setSafeKeyTrue(prev, `panel:${blockKey}:map`));
       scrollToElement(`map-slot-${slotNumber}`);
@@ -1685,6 +1760,8 @@ const FFTAProgressionGuide: React.FC = () => {
       const block = blockByMissionNumber.get(missionNumber);
       if (block) {
         setSelectedChapter(block.key);
+        setFocusedStopKey(block.key);
+        setPinnedStopKey(block.key);
         setExpanded((prev) => setSafeKeyTrue(prev, block.key));
         if (block.kind === "between") {
           setPanelView((prev) => setSafeKeyTrue(prev, `panel:${block.key}:sideNow`));
@@ -1692,38 +1769,42 @@ const FFTAProgressionGuide: React.FC = () => {
         scrollToElement(`chapter-mission-${missionNumber}`);
         return;
       }
+      setFocusMode(false);
       setShowAllGlobalMissions(true);
       setPanelView((prev) => setSafeKeyTrue(prev, "panel:global:missions"));
       scrollToElement(`global-mission-${missionNumber}`);
     },
-    [scrollToElement],
+    [scrollToElement, setFocusMode],
   );
 
   const navigateToGoal = useCallback(
     (goal: AcquisitionGoal) => {
       setActiveSurface("walkthrough");
+      setFocusMode(false);
       setPanelView((prev) => setSafeKeyTrue(prev, `panel:global:acquisitions:${goal.group}`));
       scrollToElement(`global-goal-${goal.id}`);
     },
-    [scrollToElement],
+    [scrollToElement, setFocusMode],
   );
 
   const navigateToBlueMagic = useCallback(
     (spellName: string) => {
       setActiveSurface("walkthrough");
+      setFocusMode(false);
       setPanelView((prev) => setSafeKeyTrue(prev, "panel:global:blueMagic"));
       scrollToElement(`global-blue-${keyify(spellName)}`);
     },
-    [scrollToElement],
+    [scrollToElement, setFocusMode],
   );
 
   const navigateToCapture = useCallback(
     (monsterName: string) => {
       setActiveSurface("walkthrough");
+      setFocusMode(false);
       setPanelView((prev) => setSafeKeyTrue(prev, "panel:global:captures"));
       scrollToElement(`global-cap-${keyify(monsterName)}`);
     },
-    [scrollToElement],
+    [scrollToElement, setFocusMode],
   );
 
   const navigateToEncyclopedia = useCallback(
@@ -1868,6 +1949,100 @@ const FFTAProgressionGuide: React.FC = () => {
   );
   const storyCompleted = !!checked[questKeyByNumber.get(24) ?? "quest-global-24"];
 
+  const playstyleMeta = PLAYSTYLE_BY_ID[playstyle];
+  const playstyleProgress = useMemo(
+    () => computePlaystyleProgress(playstyle, checked),
+    [playstyle, checked],
+  );
+  const activeRouteStops = useMemo(() => getPlaystyleRouteStops(playstyle), [playstyle]);
+  const autoNextStopKey = useMemo(
+    () => getNextUncheckedStopKey(playstyle, checked),
+    [playstyle, checked],
+  );
+
+  const focusSequence = useMemo(() => {
+    if (!pinnedStopKey || activeRouteStops.some((stop) => stop.key === pinnedStopKey)) {
+      return activeRouteStops;
+    }
+    return ROUTE_STOPS.filter(
+      (stop) => stop.key === pinnedStopKey || activeRouteStops.some((s) => s.key === stop.key),
+    );
+  }, [activeRouteStops, pinnedStopKey]);
+
+  const effectiveFocusKey =
+    focusedStopKey && focusSequence.some((stop) => stop.key === focusedStopKey)
+      ? focusedStopKey
+      : autoNextStopKey;
+
+  const focusedStopIndex = Math.max(
+    0,
+    focusSequence.findIndex((stop) => stop.key === effectiveFocusKey),
+  );
+  const focusedStop = focusSequence[focusedStopIndex] ?? ROUTE_STOPS[0];
+
+  const nextCutoffSummary = useMemo(
+    () => getNextCutoffSummary(playstyle, checked, focusMode ? focusedStop?.key : autoNextStopKey),
+    [playstyle, checked, focusMode, focusedStop, autoNextStopKey],
+  );
+
+  const telemetryStop = useMemo(
+    () =>
+      focusMode
+        ? focusedStop
+        : (ROUTE_STOPS.find((stop) => stop.key === autoNextStopKey) ?? focusedStop),
+    [focusMode, focusedStop, autoNextStopKey],
+  );
+
+  useEffect(() => {
+    syncTelemetry(
+      telemetryStop ? formatStopLabel(telemetryStop) : null,
+      nextCutoffSummary ? nextCutoffSummary.label : null,
+    );
+  }, [syncTelemetry, telemetryStop, nextCutoffSummary]);
+
+  const focusedStopGateEval = useMemo(() => {
+    if (!focusedStop) return null;
+    const gate = CUTOFF_GATE_BY_STOP.get(focusedStop.key);
+    return gate ? evaluateCutoffGate(gate, playstyle, checked) : null;
+  }, [focusedStop, playstyle, checked]);
+
+  const handlePrevStep = useCallback(() => {
+    if (focusedStopIndex <= 0) return;
+    const prevStop = focusSequence[focusedStopIndex - 1];
+    if (!prevStop) return;
+    setFocusedStopKey(prevStop.key);
+    setSelectedChapter(prevStop.key);
+    scrollToElement(`block-${keyify(prevStop.key)}`);
+  }, [focusSequence, focusedStopIndex, scrollToElement]);
+
+  const handleNextStep = useCallback(() => {
+    if (focusedStopIndex >= focusSequence.length - 1) return;
+    const nextStop = focusSequence[focusedStopIndex + 1];
+    if (!nextStop) return;
+    setFocusedStopKey(nextStop.key);
+    setSelectedChapter(nextStop.key);
+    scrollToElement(`block-${keyify(nextStop.key)}`);
+  }, [focusSequence, focusedStopIndex, scrollToElement]);
+
+  const handleCompleteStepAndAdvance = useCallback(() => {
+    if (!focusedStop) return;
+    const primaryKeys = getStepPrimaryCheckKeys(focusedStop.key);
+    for (const key of primaryKeys) {
+      if (!checked[key]) setCheck(key, true);
+    }
+    const nextStop = focusSequence[focusedStopIndex + 1];
+    if (nextStop) {
+      setFocusedStopKey(nextStop.key);
+      setSelectedChapter(nextStop.key);
+      scrollToElement(`block-${keyify(nextStop.key)}`);
+    }
+  }, [focusedStop, checked, setCheck, focusSequence, focusedStopIndex, scrollToElement]);
+
+  const displayedRouteStops = useMemo(() => {
+    if (focusMode && focusedStop) return [focusedStop];
+    return focusSequence;
+  }, [focusMode, focusedStop, focusSequence]);
+
   const nextUncheckedStory = useMemo(() => {
     for (const block of ROUTE_STOPS) {
       if (block.kind !== "story") continue;
@@ -1991,32 +2166,23 @@ const FFTAProgressionGuide: React.FC = () => {
                 </p>
               </div>
 
-              {/* GBA Law-Card & Clan Ledger Summary Strip */}
-              <div className="flex flex-wrap gap-1.5" aria-label="Clan progress summary">
-                <span data-tone="gold" className="law-card-mini">
-                  <PubMissionScrollIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>
-                    Missions {questDone}/{questTotal}
-                  </span>
-                </span>
-                <span data-tone="red" className="law-card-mini">
-                  <LawCardsIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>
-                    Missables {acquisitionProgress.completed.permanent}/{PERMANENT_GOALS.length}
-                  </span>
-                </span>
-                <span data-tone="blue" className="law-card-mini">
-                  <BlueMagicIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>
-                    Blue Magic {blueDone}/{blueTotal}
-                  </span>
-                </span>
-                <span data-tone="emerald" className="law-card-mini">
-                  <CaptureNetIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>
-                    Captures {capDone}/{capTotal}
-                  </span>
-                </span>
+              {/* Active Playstyle Completion Gauge & Mode-Recalculated Summary Strip */}
+              <div className="space-y-2.5" aria-label="Active playstyle completion summary">
+                <ProgressBar
+                  label={`${playstyleMeta.label} Completion`}
+                  done={playstyleProgress.done}
+                  total={playstyleProgress.total}
+                  color={playstyleMeta.tone}
+                />
+                <div className="flex flex-wrap gap-1.5">
+                  {playstyleProgress.breakdown.map((item) => (
+                    <span key={item.label} data-tone={item.tone} className="law-card-mini">
+                      <span>
+                        {item.label} {item.done}/{item.total}
+                      </span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -2176,20 +2342,147 @@ const FFTAProgressionGuide: React.FC = () => {
           </div>
         ) : (
           <div className="folio-shell brass-corners mt-4 space-y-6">
-            {/* Judge Law-Card Legend & Grimoire Note */}
-            <div className="folio-recess flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-base text-ink">
-                Check off tasks as you play — enemy dossiers, AP abilities, and job unlocks open
-                right inside each mission folio.
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                <span data-tone="red" className="law-badge">Red Card · Missable</span>
-                <span data-tone="copper" className="law-badge">Yellow Card · Caution</span>
-                <span data-tone="teal" className="law-badge">Antilaw · Recommended</span>
-              </div>
-            </div>
+            {/* Phase 5 Playstyle Selector, Companion Focus Mode, Wake Lock & Next Cutoff Banner */}
+            <section
+              aria-label="Playstyle mode and side-by-side companion controls"
+              className="folio-card space-y-3.5 p-3.5 sm:p-4"
+            >
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="space-y-1">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-cobalt dark:text-gold">
+                    Playstyle Mode · Local Device Setting
+                  </span>
+                  <div
+                    role="group"
+                    aria-label="Select playthrough playstyle mode"
+                    className="flex flex-wrap gap-1.5"
+                  >
+                    {PLAYSTYLE_OPTIONS.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={playstyle === option.id}
+                        onClick={() => {
+                          setPlaystyle(option.id);
+                          setPinnedStopKey(null);
+                        }}
+                        className="codex-pill text-sm"
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            {/* Section 1: Global Clan Reference Ledgers */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={focusMode}
+                    onClick={() => {
+                      if (!focusMode) setFocusedStopKey(autoNextStopKey);
+                      toggleFocusMode();
+                    }}
+                    className="codex-pill min-h-11"
+                  >
+                    <Focus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{focusMode ? "Focus Mode · On" : "Focus / Current Step"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    aria-pressed={wakeLockEnabled}
+                    disabled={!wakeLock.supported}
+                    onClick={() => setWakeLockEnabled((prev) => !prev)}
+                    className="codex-pill min-h-11 disabled:cursor-not-allowed disabled:opacity-60"
+                    title={
+                      wakeLock.supported
+                        ? "Keep your phone or tablet screen awake while following the walkthrough"
+                        : "Screen Wake Lock is not supported by this browser"
+                    }
+                  >
+                    <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {!wakeLock.supported
+                        ? "Wake Lock Unsupported"
+                        : wakeLockEnabled
+                          ? WAKE_LOCK_LABEL[wakeLock.status]
+                          : "Keep Screen Awake"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 border-t border-brass-rule pt-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-ink-soft">{playstyleMeta.description}</p>
+                <span className="shrink-0 font-mono text-xs font-semibold text-ink">
+                  {playstyleProgress.done}/{playstyleProgress.total} ({playstyleProgress.percent}%)
+                </span>
+              </div>
+
+              {/* Live Next Missable Cutoff Callout */}
+              {nextCutoffSummary ? (
+                <div
+                  role="status"
+                  data-tone={
+                    nextCutoffSummary.evaluation.gate.isHardPointOfNoReturn ||
+                    nextCutoffSummary.evaluation.permanentRemainingCount > 0
+                      ? "red"
+                      : "copper"
+                  }
+                  className="catalog-panel flex flex-col gap-2 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex items-start gap-2 text-sm">
+                    <ShieldAlert
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#b91c2e] dark:text-[#f87171]"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <span className="font-display text-xs font-bold uppercase tracking-wider text-ink">
+                        Next Missable Cutoff:{" "}
+                      </span>
+                      <span className="font-semibold text-ink">
+                        <LedgerText>{nextCutoffSummary.label}</LedgerText>
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-tone={
+                      nextCutoffSummary.evaluation.gate.isHardPointOfNoReturn ? "red" : "copper"
+                    }
+                    onClick={() => navigateToBlock(nextCutoffSummary.evaluation.gate.routeStopKey)}
+                    className="clan-btn shrink-0"
+                  >
+                    <span>Inspect Gate</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <div data-tone="emerald" className="gate-safe-banner text-sm">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>All Pre-Cutoff Gates for {playstyleMeta.shortLabel} are cleared — Safe to Advance!</span>
+                </div>
+              )}
+            </section>
+
+            {/* Judge Law-Card Legend & Grimoire Note */}
+            {!focusMode && (
+              <div className="folio-recess flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-base text-ink">
+                  Check off tasks as you play — enemy dossiers, town shop tiers, boss quick-cards,
+                  and cutoff gates open right inside each mission folio.
+                </p>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <span data-tone="red" className="law-badge">Permanent — Gone Forever</span>
+                  <span data-tone="copper" className="law-badge">Finite / Layout</span>
+                  <span data-tone="emerald" className="law-badge">Repeatable / Recoverable</span>
+                </div>
+              </div>
+            )}
+
+            {/* Section 1: Global Clan Reference Ledgers (tucked away during Focus Mode) */}
+            {!focusMode && (
+            <>
             <div className="space-y-3">
               <div className="section-plate">
                 <span className="section-plate-crest">
@@ -2475,6 +2768,8 @@ const FFTAProgressionGuide: React.FC = () => {
             )}
               </div>
             </div>
+            </>
+            )}
 
             {/* Section 3: Chronological Story & Between-Story Route */}
             <div className="space-y-3">
@@ -2482,10 +2777,12 @@ const FFTAProgressionGuide: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <span className="section-plate-crest">
                     <IvaliceCompassIcon className="h-3.5 w-3.5 shrink-0" />
-                    <span>Folio III</span>
+                    <span>{focusMode ? "Focus Step" : "Folio III"}</span>
                   </span>
                   <h2 className="text-lg font-bold text-ink">
-                    Story &amp; Between-Story Route
+                    {focusMode
+                      ? `Current Step (${focusedStopIndex + 1} of ${focusSequence.length})`
+                      : "Story & Between-Story Route"}
                   </h2>
                 </div>
                 <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
@@ -2493,37 +2790,59 @@ const FFTAProgressionGuide: React.FC = () => {
                     htmlFor="chapter-jump-select"
                     className="shrink-0 font-mono text-xs font-medium text-ink-soft"
                   >
-                    Chapter:
+                    {focusMode ? "Step:" : "Chapter:"}
                   </label>
                   <select
                     id="chapter-jump-select"
-                    value={selectedChapter}
-                    onChange={(event) => setSelectedChapter(event.currentTarget.value)}
+                    value={focusMode ? effectiveFocusKey : selectedChapter}
+                    onChange={(event) => {
+                      const nextKey = event.currentTarget.value;
+                      setSelectedChapter(nextKey);
+                      if (focusMode) setFocusedStopKey(nextKey);
+                    }}
                     className="codex-input min-w-0 flex-1 max-w-full px-2.5 py-1.5 text-sm sm:w-64"
                   >
-                    {ROUTE_STOPS.map((stop) => (
+                    {(focusMode ? focusSequence : ROUTE_STOPS).map((stop) => (
                       <option key={stop.key} value={stop.key}>
                         {stop.title}
                       </option>
                     ))}
                   </select>
-                  <button
-                    type="button"
-                    data-tone="blue"
-                    onClick={() => {
-                      if (selectedChapter) navigateToBlock(selectedChapter);
-                    }}
-                    className="clan-btn shrink-0"
-                  >
-                    Jump
-                  </button>
+                  {!focusMode && (
+                    <button
+                      type="button"
+                      data-tone="blue"
+                      onClick={() => {
+                        if (selectedChapter) navigateToBlock(selectedChapter);
+                      }}
+                      className="clan-btn shrink-0"
+                    >
+                      Jump
+                    </button>
+                  )}
                 </div>
               </div>
 
+              {playstyle === "story" && !focusMode && (
+                <div data-tone="blue" className="folio-recess flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-sm text-ink">
+                  <span>
+                    <strong>Story / Casual · Zero Missables</strong> tracks the 24 story battles and
+                    permanent missables. Map placements, shops, and cutoff warnings stay in the route.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPlaystyle("100%")}
+                    className="cursor-pointer font-semibold text-cobalt underline underline-offset-3 dark:text-gold"
+                  >
+                    Track all collectibles (True 100%)
+                  </button>
+                </div>
+              )}
+
               {/* Walkthrough Blocks */}
               <div className="space-y-2.5">
-            {ROUTE_STOPS.map((b) => {
-              const isOpen = !!expanded[b.key];
+            {displayedRouteStops.map((b) => {
+              const isOpen = focusMode || !!expanded[b.key];
               const blueNames = b.blue ?? [];
               const capNames = b.caps ?? [];
               const quest = b.sidequests ?? [];
@@ -2536,6 +2855,13 @@ const FFTAProgressionGuide: React.FC = () => {
                 highlightSlots,
                 hasNonSchematicSlot,
               } = meta;
+
+              const stopAlerts = ALERTS_BY_STOP.get(b.key) ?? [];
+              const stopShopWindows = SHOP_WINDOWS_BY_STOP.get(b.key) ?? [];
+              const stopCutoffGate = CUTOFF_GATE_BY_STOP.get(b.key);
+              const stopCutoffEval = stopCutoffGate
+                ? evaluateCutoffGate(stopCutoffGate, playstyle, checked)
+                : null;
 
               const localAcquisitionProgress = getAcquisitionProgressCounts(
                 [...localAcquisitions],
@@ -2569,7 +2895,9 @@ const FFTAProgressionGuide: React.FC = () => {
                       aria-expanded={isOpen}
                       aria-controls={`block-content-${keyify(b.key)}`}
                       className="chapter-plate-trigger"
-                      onClick={() => toggleBlock(b.key)}
+                      onClick={() => {
+                        if (!focusMode) toggleBlock(b.key);
+                      }}
                     >
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -2587,6 +2915,27 @@ const FFTAProgressionGuide: React.FC = () => {
                               ({b.subtitle})
                             </span>
                           )}
+                          {stopCutoffEval && (
+                            <Tag
+                              color={
+                                stopCutoffEval.isSafeToAdvance
+                                  ? "emerald"
+                                  : stopCutoffEval.gate.isHardPointOfNoReturn ||
+                                      stopCutoffEval.permanentRemainingCount > 0
+                                    ? "red"
+                                    : "copper"
+                              }
+                            >
+                              {stopCutoffEval.isSafeToAdvance
+                                ? "Safe to Advance"
+                                : `Gate: ${stopCutoffEval.remainingItems.length} left`}
+                            </Tag>
+                          )}
+                          {stopShopWindows.length > 0 && (
+                            <Tag color="gold">
+                              Shop Tier {stopShopWindows.flatMap((w) => w.tiers).join("/") || "Notice"}
+                            </Tag>
+                          )}
                           {highlightSlots.length > 0 && (
                             <Tag color={TRACKER_COLOR.mapPlacements}>
                               <IvaliceCompassIcon className="h-3.5 w-3.5 shrink-0" />
@@ -2603,7 +2952,7 @@ const FFTAProgressionGuide: React.FC = () => {
                               Captures {capDoneLocal}/{capNames.length}
                             </Tag>
                           )}
-                          {b.kind === "between" && quest.length > 0 && (
+                          {b.kind === "between" && quest.length > 0 && playstyle !== "story" && (
                             <Tag color="amber">
                               Sidequests {questDoneLocal}/{quest.length}
                             </Tag>
@@ -2614,19 +2963,19 @@ const FFTAProgressionGuide: React.FC = () => {
                               {localAcquisitionsByGroup.permanent.length}
                             </Tag>
                           )}
-                          {localAcquisitionsByGroup.recommended.length > 0 && (
+                          {playstyle === "100%" && localAcquisitionsByGroup.recommended.length > 0 && (
                             <Tag color={ACQUISITION_TRACKER_COLOR.recommended}>
                               Recommended {localAcquisitionProgress.completed.recommended}/
                               {localAcquisitionsByGroup.recommended.length}
                             </Tag>
                           )}
-                          {localAcquisitionsByGroup.conditional.length > 0 && (
+                          {playstyle !== "story" && localAcquisitionsByGroup.conditional.length > 0 && (
                             <Tag color={ACQUISITION_TRACKER_COLOR.conditional}>
                               Use Caution {localAcquisitionProgress.completed.conditional}/
                               {localAcquisitionsByGroup.conditional.length}
                             </Tag>
                           )}
-                          {localAcquisitionsByGroup.optional.length > 0 && (
+                          {playstyle === "100%" && localAcquisitionsByGroup.optional.length > 0 && (
                             <Tag color={ACQUISITION_TRACKER_COLOR.optional}>
                               Optional {localAcquisitionProgress.completed.optional}/
                               {localAcquisitionsByGroup.optional.length}
@@ -2634,23 +2983,30 @@ const FFTAProgressionGuide: React.FC = () => {
                           )}
                         </div>
                       </div>
-                      {isOpen ? (
-                        <ChevronUp
-                          className="h-5 w-5 shrink-0 text-ink-soft"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <ChevronDown
-                          className="h-5 w-5 shrink-0 text-ink-soft"
-                          aria-hidden="true"
-                        />
-                      )}
+                      {!focusMode &&
+                        (isOpen ? (
+                          <ChevronUp
+                            className="h-5 w-5 shrink-0 text-ink-soft"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <ChevronDown
+                            className="h-5 w-5 shrink-0 text-ink-soft"
+                            aria-hidden="true"
+                          />
+                        ))}
                     </button>
                   </h3>
 
                   <div id={`block-content-${keyify(b.key)}`} hidden={!isOpen}>
                     {isOpen && (
                       <div className="space-y-4 border-t border-brass-rule bg-folio-alt/45 p-3 sm:p-4">
+                        {stopAlerts.length > 0 && (
+                          <Suspense fallback={null}>
+                            <LazyInlineRouteAlerts alerts={stopAlerts} />
+                          </Suspense>
+                        )}
+
                         {b.kind === "story" && (
                           <ul className="space-y-3">
                             {quest.map((num) => {
@@ -2660,6 +3016,7 @@ const FFTAProgressionGuide: React.FC = () => {
                               const tacticalPreview = LATE_STORY_TACTICAL_PREVIEW[num];
                               const gateLateStoryPlot =
                                 num >= 17 && !storyCompleted && !isChecked && !!tacticalPreview;
+                              const bossQuickCards = BOSS_CARDS_BY_MISSION.get(num) ?? [];
 
                               return (
                                 <li
@@ -2730,6 +3087,16 @@ const FFTAProgressionGuide: React.FC = () => {
                                         <p className="mb-2 text-base italic text-ink-soft">
                                           {q.description}
                                         </p>
+                                      )}
+
+                                      {/* Compact Mid-Combat Totema / Boss Quick-Cards */}
+                                      {bossQuickCards.length > 0 && (
+                                        <Suspense fallback={null}>
+                                          <LazyMissionBossQuickCards
+                                            cards={bossQuickCards}
+                                            gateLateStoryPlot={gateLateStoryPlot}
+                                          />
+                                        </Suspense>
                                       )}
 
                                       {/* Acquisition warnings & steals BEFORE strategy */}
@@ -2810,6 +3177,16 @@ const FFTAProgressionGuide: React.FC = () => {
                               );
                             })}
                           </ul>
+                        )}
+
+                        {stopShopWindows.length > 0 && (
+                          <Suspense fallback={null}>
+                            <LazyInlineRouteShopDisclosures
+                              windows={stopShopWindows}
+                              checked={checked}
+                              setCheck={setCheck}
+                            />
+                          </Suspense>
                         )}
 
                         {b.placements && b.placements.length > 0 && (
@@ -3000,6 +3377,13 @@ const FFTAProgressionGuide: React.FC = () => {
                           (group) => {
                             const groupGoals = localAcquisitionsByGroup[group];
                             if (groupGoals.length === 0) return null;
+                            if (
+                              playstyle === "story" &&
+                              group !== "permanent" &&
+                              !groupGoals.some((goal) => goal.missability === "permanent")
+                            ) {
+                              return null;
+                            }
                             const presentation = acquisitionGroupPresentation[group];
                             const subtitle =
                               group === "permanent"
@@ -3039,6 +3423,17 @@ const FFTAProgressionGuide: React.FC = () => {
                             );
                           },
                         )}
+
+                        {/* Live Pre-Cutoff Gate ("Before You Leave / Safe to Advance?") */}
+                        {stopCutoffEval && (
+                          <Suspense fallback={null}>
+                            <LazyPreCutoffGateCard
+                              evaluation={stopCutoffEval}
+                              setCheck={setCheck}
+                              onJumpToMission={navigateToMission}
+                            />
+                          </Suspense>
+                        )}
                       </div>
                     )}
                   </div>
@@ -3046,6 +3441,61 @@ const FFTAProgressionGuide: React.FC = () => {
               );
             })}
               </div>
+
+              {/* Thumb-Friendly Sticky Focus Mode Navigation Bar */}
+              {focusMode && focusedStop && (
+                <nav
+                  aria-label="Focus mode step controls"
+                  className="focus-sticky-nav flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={focusedStopIndex <= 0}
+                      onClick={handlePrevStep}
+                      className="clan-btn-secondary min-h-12 flex-1 sm:flex-initial"
+                    >
+                      <span>← Prev</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={focusedStopIndex >= focusSequence.length - 1}
+                      onClick={handleNextStep}
+                      className="clan-btn-secondary min-h-12 flex-1 sm:flex-initial"
+                    >
+                      <span>Skip →</span>
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+                    {focusedStopGateEval && !focusedStopGateEval.isSafeToAdvance && (
+                      <span
+                        data-tone={
+                          focusedStopGateEval.gate.isHardPointOfNoReturn ||
+                          focusedStopGateEval.permanentRemainingCount > 0
+                            ? "red"
+                            : "copper"
+                        }
+                        className="law-badge justify-center py-1"
+                      >
+                        Gate Open: {focusedStopGateEval.remainingItems.length} left
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      data-tone="emerald"
+                      onClick={handleCompleteStepAndAdvance}
+                      className="clan-btn min-h-12 px-4 text-sm"
+                    >
+                      <span>
+                        {focusedStopIndex >= focusSequence.length - 1
+                          ? "Complete Final Step"
+                          : "Complete Step & Advance →"}
+                      </span>
+                    </button>
+                  </div>
+                </nav>
+              )}
             </div>
           </div>
         )}

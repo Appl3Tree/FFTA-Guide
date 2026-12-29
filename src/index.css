@@ -1233,4 +1233,65 @@
     border-bottom: 2px solid var(--rail-border);
     color: var(--banner-ink);
   }
+
+  /* Phase 5 Companion Mode: Playstyle, Boss Quick-Cards & Pre-Cutoff Gates */
+  .boss-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .boss-quick-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .boss-quick-cell {
+    border-radius: 4px;
+    border: 1px solid var(--brass-rule);
+    background-color: var(--folio);
+    padding: 0.5rem 0.65rem;
+  }
+
+  .boss-quick-danger {
+    border-color: #dfa0a6;
+    background-color: #fff7f7;
+  }
+
+  .dark .boss-quick-danger {
+    border-color: #7f2937;
+    background-color: #22121a;
+  }
+
+  .gate-safe-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--tone-border);
+    background-color: var(--tone-bg);
+    color: var(--tone-ink);
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+  }
+
+  .focus-sticky-nav {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 20;
+    border-radius: 5px;
+    border: 2px solid var(--navy-frame);
+    background-color: var(--folio);
+    box-shadow:
+      inset 0 0 0 2px var(--brass),
+      0 10px 28px rgba(8, 12, 28, 0.28);
+    padding: 0.75rem;
+  }
+
+  .dark .focus-sticky-nav {
+    box-shadow:
+      inset 0 0 0 2px var(--brass),
+      0 12px 32px rgba(3, 5, 14, 0.65);
+  }
 }
