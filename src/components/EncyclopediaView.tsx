@@ -9,22 +9,24 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import {
-  BookOpen,
-  Briefcase,
   ChevronDown,
-  Crown,
   Eye,
   EyeOff,
-  KeyRound,
-  MapPin,
-  Package,
   Search,
-  Skull,
-  Sparkles,
-  Store,
-  TriangleAlert,
   X,
 } from "lucide-react";
+import {
+  BlueMagicIcon,
+  ClanCrestIcon,
+  EquipmentBladeIcon,
+  GbaCursorIcon,
+  GranGrimoireIcon,
+  IvaliceCompassIcon,
+  JudgeScalesIcon,
+  LawCardsIcon,
+  TotemaCrystalIcon,
+  TownShopSignIcon,
+} from "./ui/GameIcons";
 import { BESTIARY, BESTIARY_FAMILIES, type BestiaryEntry } from "../data/bestiary";
 import { EQUIPMENT, EQUIPMENT_CATEGORIES, type EquipmentEntry } from "../data/equipment";
 import { JOBS, JOB_RACES, type JobAbility, type JobEntry, type JobRace } from "../data/jobs";
@@ -403,10 +405,7 @@ const BestiaryCard = memo(function BestiaryCard({
           {entry.blueMagic && (
             <div data-tone="blue" className="rounded-[4px] border border-[#9db7ed] bg-[#f6f9ff] p-2.5 dark:border-[#2a487f] dark:bg-[#111e38]">
               <div className="flex flex-wrap items-center gap-2">
-                <Sparkles
-                  className="h-3.5 w-3.5 text-cobalt"
-                  aria-hidden="true"
-                />
+                <BlueMagicIcon className="h-4 w-4 shrink-0 text-cobalt" />
                 <span className="font-bold text-[#153482] dark:text-[#dbeafe]">
                   Blue Magic: {entry.blueMagic.spell}
                 </span>
@@ -457,7 +456,7 @@ const BestiaryCard = memo(function BestiaryCard({
 
           {entry.missableWarning && (
             <div data-tone="red" className="law-badge w-full items-start py-2 font-serif text-sm">
-              <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <LawCardsIcon className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 <LedgerText>{entry.missableWarning}</LedgerText>
               </span>
@@ -670,7 +669,7 @@ const JobCard = memo(function JobCard({
       {isOpen && (
         <div className="space-y-3 border-t border-brass-rule px-4 py-3 text-sm leading-relaxed text-ink">
           <div data-tone="gold" className="law-badge w-full items-start py-2 font-serif text-sm">
-            <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <JudgeScalesIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <strong>Unlock Requirements: </strong>
               <span>{entry.unlockRequirements}</span>
@@ -1061,13 +1060,13 @@ export function EncyclopediaView({
   const tabIcon = (tab: EncyclopediaTab) => {
     switch (tab) {
       case "bestiary":
-        return <Skull className="h-4 w-4 shrink-0" aria-hidden="true" />;
+        return <TotemaCrystalIcon className="h-4 w-4 shrink-0" />;
       case "equipment":
-        return <Package className="h-4 w-4 shrink-0" aria-hidden="true" />;
+        return <EquipmentBladeIcon className="h-4 w-4 shrink-0" />;
       case "jobs":
-        return <Briefcase className="h-4 w-4 shrink-0" aria-hidden="true" />;
+        return <ClanCrestIcon className="h-4 w-4 shrink-0" />;
       case "shops":
-        return <Store className="h-4 w-4 shrink-0" aria-hidden="true" />;
+        return <TownShopSignIcon className="h-4 w-4 shrink-0" />;
     }
   };
 
@@ -1116,7 +1115,7 @@ export function EncyclopediaView({
       <div className="mb-4 flex flex-col gap-3 border-b-2 border-brass pb-3.5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-widest text-cobalt dark:text-gold">
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <GranGrimoireIcon className="h-4 w-4 shrink-0" />
             <span>St. Ivalice Grimoire</span>
           </div>
           <h2 className="mt-0.5 text-xl font-bold text-ink">
@@ -1183,6 +1182,7 @@ export function EncyclopediaView({
               onKeyDown={(event) => handleTabKeyDown(event, idx)}
               className="codex-tab"
             >
+              {selected && <GbaCursorIcon className="gba-cursor-active h-3.5 w-4 shrink-0" />}
               {tabIcon(tab.id)}
               <span>{tab.label}</span>
               <span
@@ -1491,7 +1491,7 @@ export function EncyclopediaView({
             {/* 5 Town Shop Cards */}
             <div>
               <h3 className="mb-2.5 flex items-center gap-1.5 text-base font-bold text-ink">
-                <MapPin className="h-4 w-4 text-cobalt dark:text-gold" aria-hidden="true" />
+                <IvaliceCompassIcon className="h-4 w-4 shrink-0 text-cobalt dark:text-gold" />
                 <span>Town Shops &amp; Race Discounts ({filteredTownShops.length})</span>
               </h3>
 
@@ -1570,7 +1570,7 @@ export function EncyclopediaView({
             {/* 14-Tier Shop Upgrade Timeline */}
             <div>
               <h3 className="mb-2.5 flex items-center gap-1.5 text-base font-bold text-ink">
-                <Crown className="h-4 w-4 text-gold" aria-hidden="true" />
+                <TownShopSignIcon className="h-4 w-4 shrink-0 text-gold" />
                 <span>
                   Shop Upgrade Timeline (Tiers 0–13 · Showing {filteredUpgradeTiers.length})
                 </span>
@@ -1623,7 +1623,7 @@ export function EncyclopediaView({
                               className="law-badge"
                             >
                               {highlightEstreledge && (
-                                <Crown className="h-3 w-3" aria-hidden="true" />
+                                <EquipmentBladeIcon className="h-3.5 w-3.5 shrink-0" />
                               )}
                               <span>
                                 {tier.townSpecial.item} @ {tier.townSpecial.town}

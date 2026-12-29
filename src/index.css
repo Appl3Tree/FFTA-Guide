@@ -19,141 +19,217 @@
 
 :root {
   color-scheme: light;
-  --paper: #f6f1e3;
-  --folio: #fffdf7;
-  --folio-alt: #f3ecda;
-  --folio-hover: #f8f1df;
-  --ink: #1b2430;
-  --ink-soft: #434d5b;
-  --brass: #96662b;
-  --brass-bright: #b45309;
-  --brass-rule: #d9c59d;
-  --brass-shadow: rgba(66, 42, 14, 0.11);
-  --cobalt: #1d4ed8;
-  --cobalt-deep: #153482;
-  --cobalt-soft: #e8f0fe;
-  --gold: #b45309;
-  --gold-soft: #fef3cf;
-  --focus-ring: #1d4ed8;
+  /* Sunlit St. Ivalice Open Tome Parchment */
+  --paper: #f1e6cc;
+  --folio: #fcf7ea;
+  --folio-alt: #efe3c6;
+  --folio-hover: #f6ebd1;
+  --ink: #1a2130;
+  --ink-soft: #444a59;
+  --brass: #8f6025;
+  --brass-hi: #dfbb68;
+  --brass-rule: #d5bc8a;
+  --brass-shadow: rgba(58, 37, 12, 0.14);
+  --navy-frame: #162b5e;
+  --cobalt: #1b46a8;
+  --cobalt-deep: #13317a;
+  --cobalt-soft: #e6eefc;
+  --gold: #a1520a;
+  --focus-ring: #1b46a8;
   --focus-ring-banner: #fde68a;
-  --rail-bg: #102556;
-  --rail-border: #c59546;
-  --rail-ink: #fffbf0;
-  --banner-from: #102556;
-  --banner-via: #1d4ed8;
-  --banner-to: #153787;
-  --banner-ink: #fffbf0;
-  --banner-muted: #dce9ff;
 
-  --tone-bg: #f3ecda;
-  --tone-ink: #1b2430;
-  --tone-border: #96662b;
-  --tone-card-border: #c9b081;
-  --tone-panel-bg: #fffdf7;
-  --tone-btn: #1d4ed8;
-  --tone-btn-hover: #153c9e;
+  /* Authentic GBA Double-Beveled Brass Header Strip */
+  --gba-bar-top: #cfba65;
+  --gba-bar-bot: #b19842;
+  --gba-bar-hi: #f3e49c;
+  --gba-bar-lo: #6c591c;
+  --gba-bar-ink: #1b1507;
+
+  /* Persistent Royal-Navy & Brass Judge Rail */
+  --rail-bg: #132554;
+  --rail-bg-deep: #0e1c42;
+  --rail-border: #cf9c45;
+  --rail-ink: #fffaf0;
+  --banner-from: #132554;
+  --banner-via: #1c3d8a;
+  --banner-to: #152d6b;
+  --banner-ink: #fffaf0;
+
+  /* Neutral Default Tome Tone */
+  --tone-bg: #efe3c6;
+  --tone-ink: #1a2130;
+  --tone-border: #8f6025;
+  --tone-card-border: #c8ae7d;
+  --tone-panel-bg: #fcf7ea;
+  --tone-btn: #1b46a8;
+  --tone-btn-hover: #133585;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #1d4ed8;
+  --tone-accent: #1b46a8;
 
-  --scene-winter: #dce8f8;
-  --scene-summer: #f5dfb0;
-  --scene-snow: #fffdf7;
-  --scene-sun: #d97706;
-  --scene-ridge: #b7c8dc;
-  --scene-ink: #1e2d44;
-  --scene-ground: #e5d2a7;
-  --scene-tile: rgba(29, 78, 216, 0.14);
+  /* Custom FFTA Icons & GBA Active Cursor */
+  --icon-gold: #c98a1c;
+  --icon-crimson: #b41e31;
+  --icon-cobalt: #1d4ed8;
+  --cursor-fill: #fffef9;
+  --cursor-ink: #122042;
+  --cursor-cuff: #d89b2b;
+  --cursor-shade: #b9c5dc;
+
+  /* Main-Menu Title Emblem (Light Mode: Sunlit Antique Ivalice Parchment) */
+  --emblem-binding: #162854;
+  --emblem-page-edge: #e7d4a8;
+  --emblem-page-main: #fdf6e3;
+  --emblem-page-gutter: #dbc290;
+  --emblem-gutter-ink: #6b4719;
+  --emblem-brass-line: #9a6c29;
+  --emblem-gold-hi: #fce088;
+  --emblem-gold-mid: #cf9028;
+  --emblem-gold-lo: #7a4b0d;
+  --emblem-flame: #e47926;
+  --emblem-navy-hi: #2d55ab;
+  --emblem-navy-mid: #1a3573;
+  --emblem-navy-deep: #0e1e45;
+  --emblem-blade-hi: #fff8e6;
+  --emblem-crimson-hi: #d1293f;
+  --emblem-crimson: #8f1424;
+  --emblem-map-line: #8c6a32;
+  --emblem-tile-fill: rgba(27, 70, 168, 0.08);
+  --emblem-winter-mark: #2856a8;
+  --emblem-castle: #8a5e24;
+  --emblem-wordmark-fill: #131c31;
+  --emblem-wordmark-halo: #fdf6e3;
+  --emblem-advance-fill: #fffbf0;
+  --emblem-advance-outline: #142654;
+  --emblem-sub-ink: #5a3812;
 }
 
 :root.dark {
   color-scheme: dark;
-  --paper: #0c121e;
-  --folio: #131c2e;
-  --folio-alt: #0f1727;
-  --folio-hover: #19253d;
-  --ink: #f2ece1;
-  --ink-soft: #b8c3d6;
-  --brass: #b88b4a;
-  --brass-bright: #fbbf24;
-  --brass-rule: #443a2c;
-  --brass-shadow: rgba(0, 0, 0, 0.45);
-  --cobalt: #60a5fa;
-  --cobalt-deep: #93c5fd;
-  --cobalt-soft: #13264d;
-  --gold: #fbbf24;
-  --gold-soft: #2c1f0a;
-  --focus-ring: #fbbf24;
-  --focus-ring-banner: #fbbf24;
-  --rail-bg: #081124;
-  --rail-border: #b88b4a;
-  --rail-ink: #f2ece1;
-  --banner-from: #0a152e;
-  --banner-via: #163069;
-  --banner-to: #0f2046;
-  --banner-ink: #f2ece1;
-  --banner-muted: #c8daf8;
+  /* Candlelit Royal Ivalice Velvet-Indigo & Antique-Gold Grimoire */
+  --paper: #10142a;
+  --folio: #171d3a;
+  --folio-alt: #131832;
+  --folio-hover: #1f274c;
+  --ink: #f5eddc;
+  --ink-soft: #cac4b8;
+  --brass: #c99742;
+  --brass-hi: #f5cf74;
+  --brass-rule: #4a3d27;
+  --brass-shadow: rgba(4, 6, 16, 0.56);
+  --navy-frame: #2c3e75;
+  --cobalt: #7db4ff;
+  --cobalt-deep: #a5ccff;
+  --cobalt-soft: #1a2954;
+  --gold: #f6c453;
+  --focus-ring: #f6c453;
+  --focus-ring-banner: #fde68a;
 
-  --tone-bg: #1b2538;
-  --tone-ink: #f2ece1;
-  --tone-border: #b88b4a;
-  --tone-card-border: #3a465c;
-  --tone-panel-bg: #131c2e;
-  --tone-btn: #2563eb;
-  --tone-btn-hover: #1d4ed8;
+  /* Authentic GBA Double-Beveled Antique-Gold Header Strip (Candlelit) */
+  --gba-bar-top: #655221;
+  --gba-bar-bot: #4b3c16;
+  --gba-bar-hi: #b59444;
+  --gba-bar-lo: #241b09;
+  --gba-bar-ink: #fff4d6;
+
+  /* Persistent Velvet-Indigo & Antique-Gold Judge Rail */
+  --rail-bg: #0c1126;
+  --rail-bg-deep: #080c1c;
+  --rail-border: #c99742;
+  --rail-ink: #f5eddc;
+  --banner-from: #0e1530;
+  --banner-via: #1c2c5e;
+  --banner-to: #131e42;
+  --banner-ink: #f5eddc;
+
+  /* Neutral Default Tome Tone */
+  --tone-bg: #1e2545;
+  --tone-ink: #f5eddc;
+  --tone-border: #c99742;
+  --tone-card-border: #43496b;
+  --tone-panel-bg: #171d3a;
+  --tone-btn: #2856b8;
+  --tone-btn-hover: #1f4599;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #60a5fa;
+  --tone-accent: #7db4ff;
 
-  --scene-winter: #1a2d52;
-  --scene-summer: #2a2439;
-  --scene-snow: #cfe1ff;
-  --scene-sun: #fbbf24;
-  --scene-ridge: #182542;
-  --scene-ink: #080f1d;
-  --scene-ground: #1c2841;
-  --scene-tile: rgba(96, 165, 250, 0.18);
+  /* Custom FFTA Icons & GBA Active Cursor */
+  --icon-gold: #f6c453;
+  --icon-crimson: #ef5369;
+  --icon-cobalt: #7db4ff;
+  --cursor-fill: #fffaf0;
+  --cursor-ink: #0b132b;
+  --cursor-cuff: #f0b646;
+  --cursor-shade: #96a8cc;
+
+  /* Main-Menu Title Emblem (Dark Mode: Candlelit Royal Velvet-Indigo Grimoire) */
+  --emblem-binding: #090d1f;
+  --emblem-page-edge: #151c39;
+  --emblem-page-main: #1d264a;
+  --emblem-page-gutter: #10162e;
+  --emblem-gutter-ink: #050814;
+  --emblem-brass-line: #c99742;
+  --emblem-gold-hi: #fde68a;
+  --emblem-gold-mid: #e0a63b;
+  --emblem-gold-lo: #8d5c16;
+  --emblem-flame: #f08a34;
+  --emblem-navy-hi: #3b6cd0;
+  --emblem-navy-mid: #23438f;
+  --emblem-navy-deep: #0b1430;
+  --emblem-blade-hi: #fff8e6;
+  --emblem-crimson-hi: #e03c52;
+  --emblem-crimson: #9a1829;
+  --emblem-map-line: #b88c44;
+  --emblem-tile-fill: rgba(246, 196, 83, 0.08);
+  --emblem-winter-mark: #9cc2ff;
+  --emblem-castle: #e0a63b;
+  --emblem-wordmark-fill: #fff6e0;
+  --emblem-wordmark-halo: #121833;
+  --emblem-advance-fill: #fde68a;
+  --emblem-advance-outline: #0c142d;
+  --emblem-sub-ink: #f5d37d;
 }
 
 /* GBA Law-Card & Clan Ledger Tones (WCAG AA across both Light & Dark) */
 [data-tone="blue"] {
-  --tone-bg: #e8f0fe;
-  --tone-ink: #153482;
-  --tone-border: #1d4ed8;
-  --tone-card-border: #9db7ed;
-  --tone-panel-bg: #f6f9ff;
-  --tone-btn: #1d4ed8;
-  --tone-btn-hover: #153c9e;
+  --tone-bg: #e6eefc;
+  --tone-ink: #13317a;
+  --tone-border: #1b46a8;
+  --tone-card-border: #99b4e8;
+  --tone-panel-bg: #f6f8fd;
+  --tone-btn: #1b46a8;
+  --tone-btn-hover: #133585;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #1d4ed8;
+  --tone-accent: #1b46a8;
 }
 .dark [data-tone="blue"] {
-  --tone-bg: #13264d;
-  --tone-ink: #dbeafe;
-  --tone-border: #60a5fa;
-  --tone-card-border: #2a487f;
-  --tone-panel-bg: #111e38;
-  --tone-btn: #2563eb;
-  --tone-btn-hover: #1d4ed8;
+  --tone-bg: #172752;
+  --tone-ink: #dceafe;
+  --tone-border: #7db4ff;
+  --tone-card-border: #314d8a;
+  --tone-panel-bg: #141e40;
+  --tone-btn: #2856b8;
+  --tone-btn-hover: #1f4599;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #60a5fa;
+  --tone-accent: #7db4ff;
 }
 
 [data-tone="emerald"] {
-  --tone-bg: #e5f5ec;
-  --tone-ink: #0e4f34;
+  --tone-bg: #e5f4eb;
+  --tone-ink: #0d4b31;
   --tone-border: #15734b;
-  --tone-card-border: #93ccb0;
-  --tone-panel-bg: #f4fbf7;
+  --tone-card-border: #91cab0;
+  --tone-panel-bg: #f4faf6;
   --tone-btn: #11613f;
   --tone-btn-hover: #0c4b30;
   --tone-btn-ink: #fffdf7;
   --tone-accent: #15734b;
 }
 .dark [data-tone="emerald"] {
-  --tone-bg: #0f2a22;
+  --tone-bg: #122c2a;
   --tone-ink: #bbf7d0;
   --tone-border: #34d399;
-  --tone-card-border: #225c48;
-  --tone-panel-bg: #0f221d;
+  --tone-card-border: #255d52;
+  --tone-panel-bg: #122327;
   --tone-btn: #15734b;
   --tone-btn-hover: #11613f;
   --tone-btn-ink: #fffdf7;
@@ -162,46 +238,46 @@
 
 [data-tone="gold"],
 [data-tone="amber"] {
-  --tone-bg: #fef3cf;
-  --tone-ink: #6d3304;
-  --tone-border: #b45309;
-  --tone-card-border: #d8ad66;
-  --tone-panel-bg: #fffaf0;
+  --tone-bg: #fef1cb;
+  --tone-ink: #6b3204;
+  --tone-border: #a85208;
+  --tone-card-border: #d7ab64;
+  --tone-panel-bg: #fdf8eb;
   --tone-btn: #92400e;
   --tone-btn-hover: #78350f;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #b45309;
+  --tone-accent: #a85208;
 }
 .dark [data-tone="gold"],
 .dark [data-tone="amber"] {
-  --tone-bg: #2c1f0a;
+  --tone-bg: #302310;
   --tone-ink: #fde68a;
-  --tone-border: #fbbf24;
-  --tone-card-border: #78551f;
-  --tone-panel-bg: #1e1911;
+  --tone-border: #f6c453;
+  --tone-card-border: #7a5824;
+  --tone-panel-bg: #221c19;
   --tone-btn: #b45309;
   --tone-btn-hover: #92400e;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #fbbf24;
+  --tone-accent: #f6c453;
 }
 
 [data-tone="red"] {
-  --tone-bg: #fdeceb;
-  --tone-ink: #7f1422;
-  --tone-border: #b91c2e;
-  --tone-card-border: #dfa0a6;
-  --tone-panel-bg: #fff7f7;
+  --tone-bg: #fdebe9;
+  --tone-ink: #7d1321;
+  --tone-border: #b41b2d;
+  --tone-card-border: #dd9fa5;
+  --tone-panel-bg: #fdf6f5;
   --tone-btn: #9e1929;
-  --tone-btn-hover: #7f1422;
+  --tone-btn-hover: #7d1321;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #b91c2e;
+  --tone-accent: #b41b2d;
 }
 .dark [data-tone="red"] {
-  --tone-bg: #33121b;
+  --tone-bg: #361423;
   --tone-ink: #fecdd3;
   --tone-border: #f87171;
-  --tone-card-border: #7f2937;
-  --tone-panel-bg: #22121a;
+  --tone-card-border: #822b3d;
+  --tone-panel-bg: #251523;
   --tone-btn: #b91c2e;
   --tone-btn-hover: #9e1929;
   --tone-btn-ink: #fffdf7;
@@ -209,22 +285,22 @@
 }
 
 [data-tone="teal"] {
-  --tone-bg: #e3f4f3;
-  --tone-ink: #0f4c52;
+  --tone-bg: #e3f3f2;
+  --tone-ink: #0f4b50;
   --tone-border: #0f766e;
-  --tone-card-border: #8ec9c4;
-  --tone-panel-bg: #f3fbfa;
+  --tone-card-border: #8dc8c3;
+  --tone-panel-bg: #f3faf9;
   --tone-btn: #0f655e;
   --tone-btn-hover: #0b4f4a;
   --tone-btn-ink: #fffdf7;
   --tone-accent: #0f766e;
 }
 .dark [data-tone="teal"] {
-  --tone-bg: #0f2830;
+  --tone-bg: #122a38;
   --tone-ink: #99f6e4;
   --tone-border: #2dd4bf;
-  --tone-card-border: #1f5c63;
-  --tone-panel-bg: #0f2027;
+  --tone-card-border: #235d6a;
+  --tone-panel-bg: #122130;
   --tone-btn: #0f766e;
   --tone-btn-hover: #0f655e;
   --tone-btn-ink: #fffdf7;
@@ -232,22 +308,22 @@
 }
 
 [data-tone="copper"] {
-  --tone-bg: #fceddf;
-  --tone-ink: #7c2d09;
-  --tone-border: #b84a14;
-  --tone-card-border: #dda982;
-  --tone-panel-bg: #fff8f2;
+  --tone-bg: #fcecd9;
+  --tone-ink: #7a2c09;
+  --tone-border: #b64914;
+  --tone-card-border: #dca780;
+  --tone-panel-bg: #fdf7f0;
   --tone-btn: #9a3c0e;
-  --tone-btn-hover: #7c2d09;
+  --tone-btn-hover: #7a2c09;
   --tone-btn-ink: #fffdf7;
-  --tone-accent: #b84a14;
+  --tone-accent: #b64914;
 }
 .dark [data-tone="copper"] {
-  --tone-bg: #2f1a10;
+  --tone-bg: #321c16;
   --tone-ink: #fed7aa;
   --tone-border: #fb923c;
-  --tone-card-border: #7a4224;
-  --tone-panel-bg: #211713;
+  --tone-card-border: #7c4428;
+  --tone-panel-bg: #24191b;
   --tone-btn: #b84a14;
   --tone-btn-hover: #9a3c0e;
   --tone-btn-ink: #fffdf7;
@@ -255,22 +331,22 @@
 }
 
 [data-tone="violet"] {
-  --tone-bg: #efeafd;
-  --tone-ink: #43207d;
+  --tone-bg: #efe9fc;
+  --tone-ink: #421f7a;
   --tone-border: #6d28d9;
-  --tone-card-border: #bba5eb;
-  --tone-panel-bg: #f9f6ff;
+  --tone-card-border: #b9a3e8;
+  --tone-panel-bg: #f9f5fe;
   --tone-btn: #5b21b6;
   --tone-btn-hover: #481894;
   --tone-btn-ink: #fffdf7;
   --tone-accent: #6d28d9;
 }
 .dark [data-tone="violet"] {
-  --tone-bg: #22183b;
+  --tone-bg: #251a45;
   --tone-ink: #ddd6fe;
   --tone-border: #a78bfa;
-  --tone-card-border: #523b87;
-  --tone-panel-bg: #18142b;
+  --tone-card-border: #553f8f;
+  --tone-panel-bg: #1b1736;
   --tone-btn: #6d28d9;
   --tone-btn-hover: #5b21b6;
   --tone-btn-ink: #fffdf7;
@@ -278,26 +354,36 @@
 }
 
 [data-tone="slate"] {
-  --tone-bg: #eceae3;
-  --tone-ink: #2e3744;
+  --tone-bg: #ebe6da;
+  --tone-ink: #2c3543;
   --tone-border: #526072;
-  --tone-card-border: #b6b1a3;
-  --tone-panel-bg: #f8f6f0;
+  --tone-card-border: #b5ae9d;
+  --tone-panel-bg: #f8f5ec;
   --tone-btn: #3d4a5c;
   --tone-btn-hover: #2d3847;
   --tone-btn-ink: #fffdf7;
   --tone-accent: #526072;
 }
 .dark [data-tone="slate"] {
-  --tone-bg: #1d2738;
-  --tone-ink: #dce4f0;
+  --tone-bg: #202843;
+  --tone-ink: #e0e5f2;
   --tone-border: #94a3b8;
-  --tone-card-border: #46546b;
-  --tone-panel-bg: #141d2d;
+  --tone-card-border: #4a5575;
+  --tone-panel-bg: #171e38;
   --tone-btn: #475569;
   --tone-btn-hover: #334155;
   --tone-btn-ink: #fffdf7;
   --tone-accent: #94a3b8;
+}
+
+@keyframes gba-cursor-bob {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2.5px);
+  }
 }
 
 @layer base {
@@ -313,17 +399,19 @@
     min-height: 100%;
   }
 
+  /* Sunlit St. Ivalice antique parchment manuscript wash (ZERO cyber grids) */
   body {
     background-color: var(--paper);
     background-image:
-      radial-gradient(circle at 12% 0%, rgba(29, 78, 216, 0.065), transparent 36%),
-      radial-gradient(circle at 88% 4%, rgba(180, 83, 9, 0.075), transparent 40%),
+      radial-gradient(ellipse at 12% 0%, rgba(27, 70, 168, 0.08), transparent 44%),
+      radial-gradient(ellipse at 88% 4%, rgba(196, 128, 32, 0.13), transparent 46%),
+      radial-gradient(ellipse at 50% 100%, rgba(143, 96, 37, 0.11), transparent 55%),
       repeating-linear-gradient(
-        0deg,
+        135deg,
         transparent,
-        transparent 27px,
-        rgba(150, 102, 43, 0.04) 27px,
-        rgba(150, 102, 43, 0.04) 28px
+        transparent 34px,
+        rgba(143, 96, 37, 0.028) 34px,
+        rgba(143, 96, 37, 0.028) 35px
       );
     color: var(--ink);
     font-size: 1.0625rem;
@@ -331,16 +419,18 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Candlelit Royal Ivalice velvet-indigo & antique-gold grimoire wash */
   .dark body {
     background-image:
-      radial-gradient(circle at 14% 0%, rgba(96, 165, 250, 0.1), transparent 38%),
-      radial-gradient(circle at 86% 6%, rgba(251, 191, 36, 0.07), transparent 42%),
+      radial-gradient(ellipse at 16% 0%, rgba(246, 196, 83, 0.11), transparent 42%),
+      radial-gradient(ellipse at 84% 6%, rgba(168, 28, 46, 0.1), transparent 44%),
+      radial-gradient(ellipse at 50% 100%, rgba(44, 62, 117, 0.22), transparent 56%),
       repeating-linear-gradient(
-        0deg,
+        135deg,
         transparent,
-        transparent 27px,
-        rgba(184, 139, 74, 0.045) 27px,
-        rgba(184, 139, 74, 0.045) 28px
+        transparent 34px,
+        rgba(201, 151, 66, 0.035) 34px,
+        rgba(201, 151, 66, 0.035) 35px
       );
   }
 
@@ -374,18 +464,25 @@
     outline-color: var(--focus-ring-banner);
   }
 
-  /* Persistent Top Judge Rail */
+  /* Persistent Top St. Ivalice Judge Rail (GBA Royal-Navy & Double-Beveled Brass) */
   .judge-rail {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 30;
     width: 100%;
-    background-color: var(--rail-bg);
+    background-image: linear-gradient(180deg, var(--rail-bg) 0%, var(--rail-bg-deep) 100%);
     border-bottom: 2px solid var(--rail-border);
     box-shadow:
-      inset 0 -3px 0 rgba(251, 191, 36, 0.18),
-      0 6px 18px rgba(7, 14, 30, 0.22);
+      inset 0 1px 0 rgba(253, 230, 138, 0.24),
+      inset 0 -3px 0 rgba(207, 156, 69, 0.25),
+      0 6px 20px rgba(7, 11, 28, 0.28);
     color: var(--rail-ink);
+  }
+
+  @media (min-width: 640px) {
+    .judge-rail {
+      position: sticky;
+      top: 0;
+    }
   }
 
   .rail-control {
@@ -395,19 +492,20 @@
     justify-content: center;
     gap: 0.45rem;
     border-radius: 4px;
-    border: 1px solid rgba(244, 199, 108, 0.45);
-    background-color: rgba(255, 251, 240, 0.08);
+    border: 1px solid rgba(244, 199, 108, 0.48);
+    background-color: rgba(255, 250, 240, 0.08);
     padding: 0.4rem 0.75rem;
     font-family: var(--font-serif);
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--rail-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.14);
     transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .rail-control:hover {
-    background-color: rgba(244, 199, 108, 0.18);
-    border-color: rgba(251, 191, 36, 0.78);
+    background-color: rgba(244, 199, 108, 0.19);
+    border-color: rgba(253, 230, 138, 0.85);
   }
 
   .rail-control:focus-visible {
@@ -416,8 +514,8 @@
   }
 
   .hub-back-link {
-    border-color: rgba(251, 191, 36, 0.72);
-    background-color: rgba(180, 83, 9, 0.28);
+    border-color: rgba(251, 191, 36, 0.74);
+    background-color: rgba(180, 83, 9, 0.3);
     font-family: var(--font-display);
     font-size: 0.8125rem;
     font-weight: 700;
@@ -430,16 +528,244 @@
     border-color: #fde68a;
   }
 
-  /* Brass-Cornered St. Ivalice Parchment Folio (4px double-framed tome card) */
-  .folio-shell {
+  /* Authentic FFTA GBA Double-Beveled Olive-Gold / Antique-Brass Header Strip */
+  .gba-bar-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background-image: linear-gradient(180deg, var(--gba-bar-top) 0%, var(--gba-bar-bot) 100%);
+    border-top: 1px solid var(--gba-bar-hi);
+    border-bottom: 2px solid var(--gba-bar-lo);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 251, 230, 0.38),
+      inset 0 -1px 0 rgba(36, 27, 9, 0.28);
+    padding: 0.4rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gba-bar-ink);
+  }
+
+  .gba-bar-footer {
+    height: 6px;
+    background-image: linear-gradient(180deg, var(--gba-bar-top) 0%, var(--gba-bar-bot) 100%);
+    border-top: 1px solid var(--gba-bar-hi);
+    border-bottom: 1px solid var(--gba-bar-lo);
+  }
+
+  /* Two-Page Open Grimoire Stage & Tabbed Pub Ledger Shell */
+  .grimoire-stage {
     position: relative;
-    border-radius: 4px;
-    border: 2px solid var(--brass);
+    overflow: hidden;
+    border-radius: 5px;
+    border: 2px solid var(--navy-frame);
     background-color: var(--folio);
     box-shadow:
-      inset 0 0 0 4px var(--folio),
-      inset 0 0 0 5px var(--brass-rule),
-      0 10px 28px var(--brass-shadow);
+      inset 0 0 0 2px var(--brass),
+      inset 0 0 0 5px var(--folio),
+      inset 0 0 0 6px var(--brass-rule),
+      0 12px 30px var(--brass-shadow);
+    color: var(--ink);
+  }
+
+  .grimoire-emblem-stage {
+    position: relative;
+    padding: 0.75rem 0.75rem 0.35rem;
+    background-image:
+      radial-gradient(ellipse at 50% 45%, rgba(207, 144, 40, 0.09), transparent 72%);
+  }
+
+  @media (min-width: 640px) {
+    .grimoire-emblem-stage {
+      padding: 1rem 1.4rem 0.5rem;
+    }
+  }
+
+  /* Sculpted FFTA Title-Screen Emblem & Physically Overlapping Wordmark */
+  .ffta-title-emblem {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 47rem;
+    margin-inline: auto;
+    filter: drop-shadow(0 6px 14px var(--brass-shadow));
+  }
+
+  .ffta-wordmark-main {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    fill: var(--emblem-wordmark-fill);
+    stroke: var(--emblem-wordmark-halo);
+    stroke-width: 7px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+  }
+
+  .ffta-wordmark-accent-halo {
+    fill: var(--emblem-wordmark-halo);
+    stroke: var(--emblem-wordmark-halo);
+    stroke-width: 6.5px;
+    stroke-linejoin: round;
+  }
+
+  .ffta-wordmark-accent-fill {
+    fill: var(--emblem-wordmark-fill);
+  }
+
+  .ffta-wordmark-advance {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    fill: var(--emblem-advance-fill);
+    stroke: var(--emblem-advance-outline);
+    stroke-width: 7.5px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+  }
+
+  .ffta-wordmark-sub {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    fill: var(--emblem-sub-ink);
+    stroke: var(--emblem-wordmark-halo);
+    stroke-width: 4.5px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+  }
+
+  /* Two-Page Open Grimoire Spread below the Emblem */
+  .grimoire-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 2px solid var(--brass);
+    background-color: var(--folio-alt);
+  }
+
+  @media (min-width: 1024px) {
+    .grimoire-spread {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  .grimoire-spread-left {
+    padding: 1rem 1.15rem;
+  }
+
+  .grimoire-spread-right {
+    border-top: 1px solid var(--brass-rule);
+    background-color: var(--folio);
+    padding: 1rem 1.15rem;
+  }
+
+  @media (min-width: 1024px) {
+    .grimoire-spread-left {
+      padding: 1.15rem 1.5rem;
+      box-shadow: inset -10px 0 14px -10px var(--brass-shadow);
+    }
+
+    .grimoire-spread-right {
+      border-top: none;
+      border-left: 2px solid var(--brass-rule);
+      padding: 1.15rem 1.5rem;
+      box-shadow: inset 10px 0 14px -10px var(--brass-shadow);
+    }
+  }
+
+  /* GBA Pub Ledger Active Menu Tab with Pointing-Finger Cursor */
+  .gba-menu-tab {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 2.85rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 4px;
+    border: 1px solid var(--brass);
+    background-color: var(--folio-alt);
+    padding: 0.5rem 0.85rem;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .dark .gba-menu-tab {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .gba-menu-tab:hover {
+    background-color: var(--folio-hover);
+    border-color: var(--cobalt);
+  }
+
+  .gba-menu-tab:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .gba-menu-tab[aria-current="page"] {
+    border-color: var(--brass-hi);
+    background-image: linear-gradient(135deg, #132554 0%, #1d3f8f 65%, #162e6b 100%);
+    color: #fff8e4;
+    box-shadow:
+      inset 0 1px 0 rgba(253, 230, 138, 0.35),
+      inset 0 -2px 0 rgba(207, 156, 69, 0.65),
+      0 3px 10px rgba(13, 25, 62, 0.24);
+  }
+
+  .dark .gba-menu-tab[aria-current="page"] {
+    border-color: #fde68a;
+    background-image: linear-gradient(135deg, #e7b242 0%, #f5c95e 65%, #d69c2c 100%);
+    color: #10152b;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 253, 240, 0.55),
+      inset 0 -2px 0 rgba(120, 68, 12, 0.45),
+      0 3px 12px rgba(4, 6, 16, 0.4);
+  }
+
+  .gba-cursor-slot {
+    display: inline-flex;
+    width: 1.35rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gba-cursor-active {
+    animation: gba-cursor-bob 0.9s ease-in-out 3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gba-cursor-active {
+      animation: none;
+    }
+  }
+
+  /* Royal-Navy & Gilded-Brass GBA Double-Beveled Parchment Folio Shell */
+  .folio-shell {
+    position: relative;
+    border-radius: 5px;
+    border: 2px solid var(--navy-frame);
+    background-color: var(--folio);
+    box-shadow:
+      inset 0 0 0 2px var(--brass),
+      inset 0 0 0 5px var(--folio),
+      inset 0 0 0 6px var(--brass-rule),
+      0 10px 26px var(--brass-shadow);
     padding: 1rem;
   }
 
@@ -449,6 +775,7 @@
     }
   }
 
+  /* Crisp Gilded Corner-Bracket Plaques */
   .brass-corners {
     position: relative;
   }
@@ -457,151 +784,66 @@
   .brass-corners::after {
     content: "";
     position: absolute;
-    inset: 4px;
+    inset: 6px;
     pointer-events: none;
     border-radius: 2px;
+    z-index: 2;
   }
 
   .brass-corners::before {
     background:
-      linear-gradient(var(--brass), var(--brass)) top left / 14px 2px no-repeat,
-      linear-gradient(var(--brass), var(--brass)) top left / 2px 14px no-repeat,
-      linear-gradient(var(--brass), var(--brass)) top right / 14px 2px no-repeat,
-      linear-gradient(var(--brass), var(--brass)) top right / 2px 14px no-repeat;
+      linear-gradient(var(--brass-hi), var(--brass)) top left / 16px 2.5px no-repeat,
+      linear-gradient(var(--brass-hi), var(--brass)) top left / 2.5px 16px no-repeat,
+      linear-gradient(var(--brass-hi), var(--brass)) top right / 16px 2.5px no-repeat,
+      linear-gradient(var(--brass-hi), var(--brass)) top right / 2.5px 16px no-repeat;
   }
 
   .brass-corners::after {
     background:
-      linear-gradient(var(--brass), var(--brass)) bottom left / 14px 2px no-repeat,
-      linear-gradient(var(--brass), var(--brass)) bottom left / 2px 14px no-repeat,
-      linear-gradient(var(--brass), var(--brass)) bottom right / 14px 2px no-repeat,
-      linear-gradient(var(--brass), var(--brass)) bottom right / 2px 14px no-repeat;
+      linear-gradient(var(--brass), var(--brass-hi)) bottom left / 16px 2.5px no-repeat,
+      linear-gradient(var(--brass), var(--brass-hi)) bottom left / 2.5px 16px no-repeat,
+      linear-gradient(var(--brass), var(--brass-hi)) bottom right / 16px 2.5px no-repeat,
+      linear-gradient(var(--brass), var(--brass-hi)) bottom right / 2.5px 16px no-repeat;
   }
 
-  /* Illustrated Grimoire Cover Banner */
-  .grimoire-cover {
-    position: relative;
-    overflow: hidden;
-    border-radius: 4px;
-    border: 2px solid var(--rail-border);
-    background-image: linear-gradient(
-      135deg,
-      var(--banner-from) 0%,
-      var(--banner-via) 55%,
-      var(--banner-to) 100%
-    );
-    box-shadow:
-      inset 0 0 0 4px rgba(10, 21, 46, 0.45),
-      inset 0 0 0 5px rgba(251, 191, 36, 0.35),
-      0 10px 24px rgba(10, 21, 46, 0.25);
-    color: var(--banner-ink);
-  }
-
-  .judge-illumination {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 22rem;
-    margin-inline: auto;
-    filter: drop-shadow(0 6px 14px rgba(7, 14, 30, 0.35));
-  }
-
-  .grimoire-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: 0.04em;
-    font-size: clamp(1.6rem, 3.2vw, 2.45rem);
-    color: #fffbf0;
-    text-shadow: 0 2px 10px rgba(7, 14, 30, 0.45);
-  }
-
-  .grimoire-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #fde68a;
-  }
-
-  .grimoire-nav-tab {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 4px;
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    padding: 0.5rem 0.95rem;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-  }
-
-  .grimoire-nav-tab:focus-visible {
-    outline: 2px solid var(--focus-ring-banner);
-    outline-offset: 2px;
-  }
-
-  .grimoire-nav-tab[aria-current="page"] {
-    background-color: #fbbf24;
-    border-color: #fde68a;
-    color: #131c2e;
-    box-shadow: inset 0 -2px 0 rgba(120, 53, 15, 0.35);
-  }
-
-  .grimoire-nav-tab:not([aria-current="page"]) {
-    background-color: rgba(255, 251, 240, 0.09);
-    color: #fffbf0;
-  }
-
-  .grimoire-nav-tab:not([aria-current="page"]):hover {
-    background-color: rgba(255, 251, 240, 0.19);
-    border-color: rgba(253, 230, 138, 0.85);
-  }
-
-  /* Brass-Bordered Section Rule */
+  /* Brass-Bordered Section Rule (Folio Chapter Plaque) */
   .section-plate {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     border-bottom: 2px solid var(--brass);
-    padding-bottom: 0.45rem;
+    padding-bottom: 0.5rem;
   }
 
   .section-plate-crest {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.35rem;
     border-radius: 3px;
-    border: 1px solid var(--brass);
-    background-color: var(--cobalt-soft);
-    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--navy-frame);
+    background-image: linear-gradient(180deg, var(--gba-bar-top) 0%, var(--gba-bar-bot) 100%);
+    box-shadow: inset 0 1px 0 var(--gba-bar-hi);
+    padding: 0.18rem 0.55rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--cobalt-deep);
+    color: var(--gba-bar-ink);
   }
 
-  .dark .section-plate-crest {
-    color: var(--cobalt);
-  }
-
-  /* Tome Tracker Panel (Brass double frame + colored Judge Law stripe) */
+  /* Tome Tracker Panel (GBA Double-Beveled Brass Frame + Colored Judge Law Stripe) */
   .catalog-panel {
     position: relative;
     border-radius: 4px;
-    border: 1px solid var(--tone-card-border);
+    border: 1.5px solid var(--tone-card-border);
     border-left: 5px solid var(--tone-border);
     background-color: var(--tone-panel-bg);
     box-shadow:
       inset 0 0 0 3px var(--tone-panel-bg),
       inset 0 0 0 4px var(--brass-rule),
-      0 2px 6px var(--brass-shadow);
+      0 2px 7px var(--brass-shadow);
     padding: 0.85rem 1rem;
   }
 
@@ -621,13 +863,12 @@
     color: var(--ink);
   }
 
-  .catalog-heading::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
+  .catalog-heading-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tone-border);
     flex-shrink: 0;
-    transform: rotate(45deg);
-    background-color: var(--tone-border);
   }
 
   /* Inner Parchment Folio Entry */
@@ -641,12 +882,13 @@
 
   .folio-card {
     border-radius: 4px;
-    border: 1px solid var(--brass);
+    border: 1.5px solid var(--navy-frame);
     background-color: var(--folio);
     box-shadow:
-      inset 0 0 0 3px var(--folio),
-      inset 0 0 0 4px var(--brass-rule),
-      0 2px 8px var(--brass-shadow);
+      inset 0 0 0 2px var(--brass),
+      inset 0 0 0 4px var(--folio),
+      inset 0 0 0 5px var(--brass-rule),
+      0 3px 10px var(--brass-shadow);
   }
 
   .folio-recess {
@@ -655,17 +897,17 @@
     background-color: var(--folio-alt);
   }
 
-  /* Chapter Plate (Story & Between-Story Route Cards) */
+  /* Chapter Plate (Story & Pub Interval Route Cards) */
   .chapter-plate {
     overflow: hidden;
     border-radius: 4px;
-    border: 1px solid var(--brass);
+    border: 1.5px solid var(--navy-frame);
     border-left: 5px solid var(--cobalt);
     background-color: var(--folio);
     box-shadow:
-      inset 0 0 0 3px var(--folio),
-      inset 0 0 0 4px var(--brass-rule),
-      0 2px 6px var(--brass-shadow);
+      inset 0 0 0 2px var(--folio),
+      inset 0 0 0 3px var(--brass-rule),
+      0 2px 7px var(--brass-shadow);
   }
 
   .chapter-plate[data-kind="story"] {
@@ -694,7 +936,7 @@
     outline-offset: -3px;
   }
 
-  /* GBA Law-Card Badges (Crisp 3px beveled card with bold top/left Law bar) */
+  /* GBA Law-Card Badges (Crisp 3px beveled card with bold left Law bar) */
   .law-badge {
     display: inline-flex;
     align-items: center;
@@ -704,7 +946,7 @@
     border-left-width: 4px;
     background-color: var(--tone-bg);
     color: var(--tone-ink);
-    padding: 0.15rem 0.5rem;
+    padding: 0.16rem 0.52rem;
     font-family: var(--font-mono);
     font-size: 0.74rem;
     font-weight: 500;
@@ -720,18 +962,19 @@
   .law-card-mini {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.38rem;
     border-radius: 3px;
     border: 1px solid var(--tone-border);
     border-top-width: 3px;
     background-color: var(--tone-bg);
     color: var(--tone-ink);
-    padding: 0.2rem 0.55rem;
+    padding: 0.24rem 0.58rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.73rem;
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    box-shadow: 0 1px 3px var(--brass-shadow);
   }
 
   /* Crisp Tome Buttons */
@@ -751,6 +994,7 @@
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.03em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: background-color 150ms ease, filter 150ms ease;
   }
 
@@ -800,7 +1044,7 @@
     outline-offset: 2px;
   }
 
-  /* Filter Pills & Tabs */
+  /* Filter Pills & GBA Encyclopedia Ledger Tabs */
   .codex-pill {
     display: inline-flex;
     min-height: 2.5rem;
@@ -836,22 +1080,22 @@
   }
 
   .dark .codex-pill[aria-pressed="true"] {
-    border-color: #fbbf24;
-    background-color: #fbbf24;
-    color: #0c121e;
+    border-color: #f6c453;
+    background-color: #f6c453;
+    color: #10142a;
   }
 
   .codex-tab {
     display: inline-flex;
-    min-height: 2.6rem;
+    min-height: 2.65rem;
     cursor: pointer;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     border-radius: 4px;
     border: 1px solid var(--brass);
-    background-color: var(--folio);
+    background-color: var(--folio-alt);
     color: var(--ink);
-    padding: 0.45rem 0.9rem;
+    padding: 0.45rem 0.85rem;
     font-family: var(--font-display);
     font-size: 0.82rem;
     font-weight: 700;
@@ -861,6 +1105,7 @@
 
   .codex-tab:hover {
     background-color: var(--folio-hover);
+    border-color: var(--cobalt);
   }
 
   .codex-tab:focus-visible {
@@ -869,17 +1114,17 @@
   }
 
   .codex-tab[aria-selected="true"] {
-    border-color: var(--cobalt-deep);
-    background-color: var(--cobalt);
-    color: #fffdf7;
-    box-shadow: inset 0 -2px 0 rgba(251, 191, 36, 0.75);
+    border-color: var(--brass-hi);
+    background-image: linear-gradient(135deg, #132554 0%, #1d3f8f 75%, #162e6b 100%);
+    color: #fff8e4;
+    box-shadow: inset 0 -2px 0 rgba(246, 196, 83, 0.8);
   }
 
   .dark .codex-tab[aria-selected="true"] {
-    border-color: #fbbf24;
-    background-color: #fbbf24;
-    color: #0c121e;
-    box-shadow: inset 0 -2px 0 rgba(120, 53, 15, 0.4);
+    border-color: #fde68a;
+    background-image: linear-gradient(135deg, #e7b242 0%, #f5c95e 75%, #d69c2c 100%);
+    color: #10142a;
+    box-shadow: inset 0 -2px 0 rgba(120, 68, 12, 0.45);
   }
 
   /* Inputs & Selects */
@@ -958,23 +1203,24 @@
 
   .dark .codex-ability {
     color: #fde68a;
-    text-decoration-color: rgba(251, 191, 36, 0.45);
+    text-decoration-color: rgba(246, 196, 83, 0.48);
   }
 
-  /* Accessible Dialog Tome Frame */
+  /* Accessible Dialog Tome Frame (Royal Navy & Double-Beveled Brass) */
   .codex-dialog {
-    border-radius: 4px;
-    border: 2px solid var(--brass);
+    border-radius: 5px;
+    border: 2px solid var(--navy-frame);
     background-color: var(--folio);
     color: var(--ink);
     box-shadow:
-      inset 0 0 0 4px var(--folio),
-      inset 0 0 0 5px var(--brass-rule),
-      0 20px 50px rgba(7, 14, 30, 0.55);
+      inset 0 0 0 2px var(--brass),
+      inset 0 0 0 5px var(--folio),
+      inset 0 0 0 6px var(--brass-rule),
+      0 22px 54px rgba(7, 11, 28, 0.62);
   }
 
   .codex-dialog::backdrop {
-    background-color: rgba(8, 13, 25, 0.78);
+    background-color: rgba(8, 12, 28, 0.78);
   }
 
   .codex-dialog-header {

@@ -10,14 +10,10 @@ import React, {
   useState,
 } from "react";
 import {
-  BookOpen,
   Check,
   ChevronDown,
   ChevronUp,
-  Compass,
   Download,
-  MapPin,
-  Scale,
   Search,
   Trash2,
   Upload,
@@ -64,10 +60,21 @@ import {
 } from "./data/guide";
 import { AccessibleDialog } from "./components/AccessibleDialog";
 import type { EncyclopediaTab } from "./components/EncyclopediaView";
-import { JudgeIllumination } from "./components/JudgeIllumination";
 import { LedgerText } from "./components/LedgerText";
 import { PerfectIvaliceSvg } from "./components/PerfectIvaliceSvg";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { GameEmblem } from "./components/ui/GameEmblem";
+import {
+  BlueMagicIcon,
+  CaptureNetIcon,
+  ClanCrestIcon,
+  GbaCursorIcon,
+  GranGrimoireIcon,
+  IvaliceCompassIcon,
+  JudgeScalesIcon,
+  LawCardsIcon,
+  PubMissionScrollIcon,
+} from "./components/ui/GameIcons";
 
 const LazyEncyclopediaView = lazy(() =>
   import("./components/EncyclopediaView").then((m) => ({ default: m.EncyclopediaView })),
@@ -540,6 +547,7 @@ function Panel({
   id,
   title,
   subtitle,
+  icon,
   border: _border,
   buttonColor,
   children,
@@ -552,6 +560,7 @@ function Panel({
   id?: string;
   title: string;
   subtitle?: string;
+  icon?: React.ReactNode;
   border: string;
   buttonColor: string;
   children: React.ReactNode;
@@ -573,7 +582,12 @@ function Panel({
     >
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <HeadingTag className="catalog-heading">{title}</HeadingTag>
+          <HeadingTag className="catalog-heading">
+            <span className="catalog-heading-marker" aria-hidden="true">
+              {icon ?? <span className="block h-2 w-2 rotate-45 bg-current" />}
+            </span>
+            <span>{title}</span>
+          </HeadingTag>
           {subtitle && (
             <p className="mt-0.5 text-sm leading-snug text-ink-soft">
               <LedgerText>{subtitle}</LedgerText>
@@ -1912,7 +1926,7 @@ const FFTAProgressionGuide: React.FC = () => {
               ← All Guides
             </a>
             <span className="hidden items-center gap-1.5 border-l border-[#fbbf24]/35 pl-2.5 font-display text-xs font-bold uppercase tracking-widest text-[#fde68a] md:inline-flex">
-              <Scale className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <JudgeScalesIcon className="h-4 w-4 shrink-0" />
               <span>St. Ivalice Judge Codex</span>
             </span>
           </div>
@@ -1940,89 +1954,137 @@ const FFTAProgressionGuide: React.FC = () => {
         id="guide-content"
         className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 sm:py-7 lg:px-8"
       >
-        {/* St. Ivalice Illustrated Grimoire Cover */}
+        {/* Two-Page Open St. Ivalice Gran Grimoire & Tabbed Pub Ledger Header */}
         <section
           aria-label="St. Ivalice Grimoire overview"
-          className="grimoire-cover brass-corners p-5 sm:p-7"
+          className="grimoire-stage"
         >
-          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center">
-            <div className="min-w-0">
-              <p className="grimoire-eyebrow">
-                St. Ivalice Illustrated Grimoire · GBA 100% Clan &amp; Law Codex
-              </p>
-              <h1 className="grimoire-title mt-1.5">
-                Final Fantasy Tactics Advance
-              </h1>
-              <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-[#dce9ff]">
-                From the winter snows of St. Ivalice to the sun-lit turfs of Ambervale — track all{" "}
-                <span className="ledger-number text-[#fde68a]">#001–#300</span> Clan Missions,
-                permanent Law &amp; steal cutoffs, Blue Magic, Monster Bank captures, AstroBlue&apos;s
-                Perfect Ivalice map, and the full Ivalice Encyclopedia.
-              </p>
+          {/* Authentic GBA Olive-Gold / Antique-Brass Double-Beveled Header Strip */}
+          <div className="gba-bar-header">
+            <span className="inline-flex items-center gap-2">
+              <GranGrimoireIcon className="h-4 w-4 shrink-0" />
+              <span>Gran Grimoire · Cyril Pub Ledger</span>
+            </span>
+            <span className="hidden sm:inline">GBA 100% Clan &amp; Law Codex · #001–#300</span>
+          </div>
+
+          {/* Open Illustrated Ivalice Parchment Title Stage */}
+          <div className="grimoire-emblem-stage brass-corners">
+            <h1 className="sr-only">
+              Final Fantasy Tactics Advance — 100% Progression &amp; Completion Guide
+            </h1>
+            <GameEmblem />
+          </div>
+
+          {/* Two-Page Open Grimoire Spread: Overview & Law Cards (Left) + Tabbed Pub Menu (Right) */}
+          <div className="grimoire-spread">
+            <div className="grimoire-spread-left flex flex-col justify-between gap-3.5">
+              <div>
+                <p className="font-mono text-xs font-medium uppercase tracking-widest text-cobalt dark:text-gold">
+                  Folio Overview · Snows of St. Ivalice to Ambervale
+                </p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink">
+                  Track all <span className="ledger-number font-semibold text-gold">#001–#300</span>{" "}
+                  Pub Missions, permanent Judge Law &amp; steal cutoffs, Blue Magic, Monster Bank
+                  captures, AstroBlue&apos;s Perfect Ivalice map, and the full Reference
+                  Encyclopedia.
+                </p>
+              </div>
 
               {/* GBA Law-Card & Clan Ledger Summary Strip */}
-              <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Clan progress summary">
+              <div className="flex flex-wrap gap-1.5" aria-label="Clan progress summary">
                 <span data-tone="gold" className="law-card-mini">
-                  Missions {questDone}/{questTotal}
+                  <PubMissionScrollIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Missions {questDone}/{questTotal}
+                  </span>
                 </span>
                 <span data-tone="red" className="law-card-mini">
-                  Missables {acquisitionProgress.completed.permanent}/{PERMANENT_GOALS.length}
+                  <LawCardsIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Missables {acquisitionProgress.completed.permanent}/{PERMANENT_GOALS.length}
+                  </span>
                 </span>
                 <span data-tone="blue" className="law-card-mini">
-                  Blue Magic {blueDone}/{blueTotal}
+                  <BlueMagicIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Blue Magic {blueDone}/{blueTotal}
+                  </span>
                 </span>
                 <span data-tone="emerald" className="law-card-mini">
-                  Captures {capDone}/{capTotal}
+                  <CaptureNetIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Captures {capDone}/{capTotal}
+                  </span>
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center justify-center">
-              <JudgeIllumination />
-            </div>
-          </div>
-
-          {/* Mode Navigation Tabs */}
-          <nav
-            aria-label="Guide sections"
-            className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#fbbf24]/30 pt-4"
-          >
-            <button
-              type="button"
-              onClick={() => setActiveSurface("walkthrough")}
-              aria-current={activeSurface === "walkthrough" ? "page" : undefined}
-              className="grimoire-nav-tab cursor-pointer"
+            {/* Right Folio: GBA Tabbed Pub Ledger Command Menu with Pointing-Finger Cursor */}
+            <nav
+              aria-label="Guide sections"
+              className="grimoire-spread-right flex flex-col justify-center gap-2"
             >
-              <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Walkthrough &amp; Checklists</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveSurface("encyclopedia")}
-              aria-current={activeSurface === "encyclopedia" ? "page" : undefined}
-              className="grimoire-nav-tab cursor-pointer"
-            >
-              <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                Encyclopedia{" "}
-                <span className="hidden sm:inline">(Bestiary · Items · Jobs · Shops)</span>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-ink-soft">
+                Pub Command · Select Folio
               </span>
-            </button>
-            {nextUncheckedStory && activeSurface === "walkthrough" && (
               <button
                 type="button"
-                onClick={() => navigateToMission(nextUncheckedStory.num)}
-                className="rail-control ml-auto min-h-11 cursor-pointer border-[#fbbf24]/70 bg-[#b45309]/35 font-display text-xs font-bold uppercase tracking-wide text-[#fffbf0]"
+                onClick={() => setActiveSurface("walkthrough")}
+                aria-current={activeSurface === "walkthrough" ? "page" : undefined}
+                className="gba-menu-tab"
               >
-                <span>Resume: {nextUncheckedStory.block.title}</span>
+                <span className="gba-cursor-slot" aria-hidden="true">
+                  {activeSurface === "walkthrough" ? (
+                    <GbaCursorIcon className="gba-cursor-active h-4 w-5" />
+                  ) : (
+                    <span className="block h-1.5 w-1.5 rotate-45 bg-brass/65" />
+                  )}
+                </span>
+                <IvaliceCompassIcon className="h-4 w-4 shrink-0" />
+                <span>Walkthrough &amp; Checklists</span>
               </button>
-            )}
-          </nav>
+              <button
+                type="button"
+                onClick={() => setActiveSurface("encyclopedia")}
+                aria-current={activeSurface === "encyclopedia" ? "page" : undefined}
+                className="gba-menu-tab"
+              >
+                <span className="gba-cursor-slot" aria-hidden="true">
+                  {activeSurface === "encyclopedia" ? (
+                    <GbaCursorIcon className="gba-cursor-active h-4 w-5" />
+                  ) : (
+                    <span className="block h-1.5 w-1.5 rotate-45 bg-brass/65" />
+                  )}
+                </span>
+                <GranGrimoireIcon className="h-4 w-4 shrink-0" />
+                <span>
+                  Encyclopedia{" "}
+                  <span className="hidden text-xs font-semibold opacity-90 sm:inline">
+                    (Bestiary · Items · Jobs · Shops)
+                  </span>
+                </span>
+              </button>
+              {nextUncheckedStory && activeSurface === "walkthrough" && (
+                <button
+                  type="button"
+                  data-tone="gold"
+                  onClick={() => navigateToMission(nextUncheckedStory.num)}
+                  className="clan-btn mt-0.5 w-full justify-start"
+                >
+                  <PubMissionScrollIcon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">Resume: {nextUncheckedStory.block.title}</span>
+                </button>
+              )}
+            </nav>
+          </div>
+          <div className="gba-bar-footer" aria-hidden="true" />
         </section>
 
         {/* Clan Ledger Backup Toolbar */}
         <div className="folio-card mt-4 flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
+            <ClanCrestIcon className="h-4 w-4 shrink-0 text-cobalt dark:text-gold" />
             <span className="font-display text-xs font-bold uppercase tracking-wider text-cobalt dark:text-gold">
               Cyril Pub Clan Ledger
             </span>
@@ -2130,7 +2192,10 @@ const FFTAProgressionGuide: React.FC = () => {
             {/* Section 1: Global Clan Reference Ledgers */}
             <div className="space-y-3">
               <div className="section-plate">
-                <span className="section-plate-crest">Folio I</span>
+                <span className="section-plate-crest">
+                  <GranGrimoireIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>Folio I</span>
+                </span>
                 <h2 className="text-lg font-bold text-ink">Clan Reference Ledgers</h2>
               </div>
               <div className="grid grid-cols-1 gap-3">
@@ -2138,6 +2203,7 @@ const FFTAProgressionGuide: React.FC = () => {
               id="global-blue-panel"
               title="Blue Magic Reference"
               subtitle="Equip the Blue Mage support ability Learning (Blue Saber, 400 AP) on any Human job to learn all 20 spells."
+              icon={<BlueMagicIcon className="h-4 w-4" />}
               border={TRACKER_PALETTE[TRACKER_COLOR.blueMagic].border}
               buttonColor={TRACKER_PALETTE[TRACKER_COLOR.blueMagic].button}
               tone={TRACKER_COLOR.blueMagic}
@@ -2171,6 +2237,7 @@ const FFTAProgressionGuide: React.FC = () => {
               id="global-captures-panel"
               title="Capturable Monsters Reference"
               subtitle="A monster cannot be captured while asleep or charmed, or when it is the last enemy on the field."
+              icon={<CaptureNetIcon className="h-4 w-4" />}
               border={TRACKER_PALETTE[TRACKER_COLOR.captures].border}
               buttonColor={TRACKER_PALETTE[TRACKER_COLOR.captures].button}
               tone={TRACKER_COLOR.captures}
@@ -2221,6 +2288,7 @@ const FFTAProgressionGuide: React.FC = () => {
               id="global-missions-panel"
               title="Mission Reference (All 300 Missions)"
               subtitle="Only 16 missions appear at the pub at once. Complete or abandon one to make room if the mission you want is missing."
+              icon={<PubMissionScrollIcon className="h-4 w-4" />}
               border={TRACKER_PALETTE[TRACKER_COLOR.missions].border}
               buttonColor={TRACKER_PALETTE[TRACKER_COLOR.missions].button}
               tone={TRACKER_COLOR.missions}
@@ -2299,7 +2367,10 @@ const FFTAProgressionGuide: React.FC = () => {
             {/* Section 2: Judge's Acquisition & Law Warnings */}
             <div className="space-y-3">
               <div className="section-plate">
-                <span className="section-plate-crest">Folio II</span>
+                <span className="section-plate-crest">
+                  <LawCardsIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>Folio II</span>
+                </span>
                 <h2 className="text-lg font-bold text-ink">
                   Judge&apos;s Law &amp; Missable Acquisition Ledgers
                 </h2>
@@ -2309,6 +2380,7 @@ const FFTAProgressionGuide: React.FC = () => {
               id="global-acquisitions-permanent"
               title="Missables"
               subtitle="These characters, abilities, or items can become permanently unavailable. Complete them before passing their cutoff points."
+              icon={<LawCardsIcon className="h-4 w-4" />}
               border={acquisitionGroupPresentation.permanent.border}
               buttonColor={acquisitionGroupPresentation.permanent.button}
               tone={acquisitionGroupPresentation.permanent.tone}
@@ -2332,6 +2404,7 @@ const FFTAProgressionGuide: React.FC = () => {
               id="global-acquisitions-recommended"
               title="Recommended Acquisitions"
               subtitle="Collect these when you encounter them to save late-game farming or shop grinding."
+              icon={<ClanCrestIcon className="h-4 w-4" />}
               border={acquisitionGroupPresentation.recommended.border}
               buttonColor={acquisitionGroupPresentation.recommended.button}
               tone={acquisitionGroupPresentation.recommended.tone}
@@ -2355,6 +2428,7 @@ const FFTAProgressionGuide: React.FC = () => {
               id="global-acquisitions-conditional"
               title="Use Caution"
               subtitle="These depend on map placement layouts, negotiation choices, or limited steal windows. Check their instructions before moving on."
+              icon={<LawCardsIcon className="h-4 w-4" />}
               border={acquisitionGroupPresentation.conditional.border}
               buttonColor={acquisitionGroupPresentation.conditional.button}
               tone={acquisitionGroupPresentation.conditional.tone}
@@ -2379,6 +2453,7 @@ const FFTAProgressionGuide: React.FC = () => {
                 id="global-acquisitions-optional"
                 title="Optional Collectibles & Recruitment"
                 subtitle="Optional goals with guaranteed shop or repeatable clan alternatives."
+                icon={<PubMissionScrollIcon className="h-4 w-4" />}
                 border={acquisitionGroupPresentation.optional.border}
                 buttonColor={acquisitionGroupPresentation.optional.button}
                 tone={acquisitionGroupPresentation.optional.tone}
@@ -2405,7 +2480,10 @@ const FFTAProgressionGuide: React.FC = () => {
             <div className="space-y-3">
               <div className="section-plate flex-wrap justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="section-plate-crest">Folio III</span>
+                  <span className="section-plate-crest">
+                    <IvaliceCompassIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>Folio III</span>
+                  </span>
                   <h2 className="text-lg font-bold text-ink">
                     Story &amp; Between-Story Route
                   </h2>
@@ -2511,7 +2589,7 @@ const FFTAProgressionGuide: React.FC = () => {
                           )}
                           {highlightSlots.length > 0 && (
                             <Tag color={TRACKER_COLOR.mapPlacements}>
-                              <MapPin className="h-3 w-3" aria-hidden="true" />
+                              <IvaliceCompassIcon className="h-3.5 w-3.5 shrink-0" />
                               Place #{highlightSlots.join(", #")}
                             </Tag>
                           )}
@@ -2739,6 +2817,7 @@ const FFTAProgressionGuide: React.FC = () => {
                             headingLevel="h4"
                             title="World Map Placements (AstroBlue's Perfect Ivalice)"
                             subtitle="Place new symbols on these numbered slots to unlock Galmia Shoes, Mindu Gem, Materia Blade, Gastra Bow, and Zeus Mace in one save."
+                            icon={<IvaliceCompassIcon className="h-4 w-4" />}
                             border={TRACKER_PALETTE[TRACKER_COLOR.mapPlacements].border}
                             buttonColor={TRACKER_PALETTE[TRACKER_COLOR.mapPlacements].button}
                             tone={TRACKER_COLOR.mapPlacements}
@@ -2810,6 +2889,7 @@ const FFTAProgressionGuide: React.FC = () => {
                           <Panel
                             headingLevel="h4"
                             title="Blue Magic Now Available"
+                            icon={<BlueMagicIcon className="h-4 w-4" />}
                             border={TRACKER_PALETTE[TRACKER_COLOR.blueMagic].border}
                             buttonColor={TRACKER_PALETTE[TRACKER_COLOR.blueMagic].button}
                             tone={TRACKER_COLOR.blueMagic}
@@ -2846,6 +2926,7 @@ const FFTAProgressionGuide: React.FC = () => {
                           <Panel
                             headingLevel="h4"
                             title="Capturable Monsters Now Available"
+                            icon={<CaptureNetIcon className="h-4 w-4" />}
                             border={TRACKER_PALETTE[TRACKER_COLOR.captures].border}
                             buttonColor={TRACKER_PALETTE[TRACKER_COLOR.captures].button}
                             tone={TRACKER_COLOR.captures}
@@ -2882,6 +2963,7 @@ const FFTAProgressionGuide: React.FC = () => {
                           <Panel
                             headingLevel="h4"
                             title="Side Missions Now Available"
+                            icon={<PubMissionScrollIcon className="h-4 w-4" />}
                             border={TRACKER_PALETTE[TRACKER_COLOR.sidequests].border}
                             buttonColor={TRACKER_PALETTE[TRACKER_COLOR.sidequests].button}
                             tone={TRACKER_COLOR.sidequests}
@@ -2934,6 +3016,7 @@ const FFTAProgressionGuide: React.FC = () => {
                                 headingLevel="h4"
                                 title={presentation.chapterTitle}
                                 subtitle={subtitle}
+                                icon={<LawCardsIcon className="h-4 w-4" />}
                                 border={presentation.border}
                                 buttonColor={presentation.button}
                                 tone={presentation.tone}

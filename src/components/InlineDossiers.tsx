@@ -1,16 +1,17 @@
 import { memo, useMemo, useState } from "react";
 import {
   ArrowRight,
-  Briefcase,
   ChevronDown,
-  Compass,
-  KeyRound,
-  Shield,
-  Skull,
-  Sparkles,
-  Sword,
-  TriangleAlert,
 } from "lucide-react";
+import {
+  BlueMagicIcon,
+  ClanCrestIcon,
+  EquipmentBladeIcon,
+  IvaliceCompassIcon,
+  JudgeScalesIcon,
+  LawCardsIcon,
+  TotemaCrystalIcon,
+} from "./ui/GameIcons";
 import type { AcquisitionGoal, AcquisitionPlayerCopy } from "../acquisitions";
 import { lookupBestiaryByEnemyString, type BestiaryEntry } from "../data/bestiary";
 import { lookupEquipmentByName, type EquipmentEntry } from "../data/equipment";
@@ -133,10 +134,7 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
           {entry.blueMagic && (
             <div data-tone="blue" className="rounded-[4px] border border-[#9db7ed] bg-[#f6f9ff] p-2.5 dark:border-[#2a487f] dark:bg-[#111e38]">
               <div className="flex flex-wrap items-center gap-1.5">
-                <Sparkles
-                  className="h-3.5 w-3.5 text-cobalt"
-                  aria-hidden="true"
-                />
+                <BlueMagicIcon className="h-4 w-4 shrink-0 text-cobalt" />
                 <span className="font-bold text-[#153482] dark:text-[#dbeafe]">
                   Blue Magic: {entry.blueMagic.spell}
                 </span>
@@ -186,7 +184,7 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
 
           {entry.missableWarning && (
             <div data-tone="red" className="law-badge w-full items-start py-1.5 font-serif text-sm">
-              <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <LawCardsIcon className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{entry.missableWarning}</span>
             </div>
           )}
@@ -244,7 +242,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
       className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
       <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
-        <Skull className="h-3.5 w-3.5 text-[#b91c2e] dark:text-[#f87171]" aria-hidden="true" />
+        <TotemaCrystalIcon className="h-4 w-4 shrink-0 text-[#b91c2e] dark:text-[#f87171]" />
         <span>Enemy Dossiers ({matched.length})</span>
       </div>
 
@@ -330,10 +328,7 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
       >
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           {compact && (
-            <Sword
-              className="h-3.5 w-3.5 shrink-0 text-gold"
-              aria-hidden="true"
-            />
+            <EquipmentBladeIcon className="h-3.5 w-3.5 shrink-0 text-gold" />
           )}
           <span className="font-bold text-ink">{entry.name}</span>
           <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink-soft">
@@ -491,7 +486,7 @@ export const MissionEquipmentDossiers = memo(function MissionEquipmentDossiers({
       className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
       <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
-        <Sword className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+        <EquipmentBladeIcon className="h-4 w-4 shrink-0 text-gold" />
         <span>
           {title} ({matched.length})
         </span>
@@ -583,7 +578,7 @@ const JobDossierDisclosure = memo(function JobDossierDisclosure({ role, job }: R
       {isOpen && (
         <div className="space-y-2 border-t border-brass-rule px-3 py-2.5 text-sm text-ink">
           <div data-tone="gold" className="law-badge w-full items-start py-1.5 font-serif text-sm">
-            <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <JudgeScalesIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <strong>Unlock:</strong> <span>{job.unlockRequirements}</span>
             </div>
@@ -687,7 +682,7 @@ export const MissionJobDossiers = memo(function MissionJobDossiers({
       className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
       <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
-        <Briefcase className="h-3.5 w-3.5 text-cobalt" aria-hidden="true" />
+        <ClanCrestIcon className="h-4 w-4 shrink-0 text-cobalt" />
         <span>Job Unlock &amp; Role Dossiers ({resolved.length})</span>
       </div>
 
@@ -795,7 +790,7 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
             <div className="flex flex-wrap items-center gap-1.5">
               {matchedSource.target && (
                 <span data-tone="slate" className="law-badge">
-                  <Shield className="h-3 w-3" aria-hidden="true" />
+                  <ClanCrestIcon className="h-3.5 w-3.5 shrink-0" />
                   Target: {matchedSource.target}
                 </span>
               )}
@@ -864,10 +859,7 @@ export const InlineAcquisitionDetails = memo(function InlineAcquisitionDetails({
             <div className="rounded-[4px] border border-brass-rule bg-folio p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <Compass
-                    className="h-3.5 w-3.5 text-cobalt"
-                    aria-hidden="true"
-                  />
+                  <IvaliceCompassIcon className="h-4 w-4 shrink-0 text-cobalt" />
                   <span className="font-bold text-ink">
                     <span className="ledger-number">
                       #{String(missionSummary.number).padStart(3, "0")}

@@ -1,6 +1,7 @@
 import React from "react";
 import FFTAProgressionGuide from "./fftaprogression_guide";
 import { Github, Coffee } from "lucide-react";
+import { GranGrimoireIcon } from "./components/ui/GameIcons";
 
 type ErrorBoundaryState = { hasError: boolean };
 
@@ -56,8 +57,9 @@ export default function App() {
       <footer className="mt-auto border-t border-brass/50 bg-folio-alt/80 px-4 py-6 text-sm text-ink-soft">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-xs font-bold uppercase tracking-wider text-ink">
-              St. Ivalice Grimoire
+            <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
+              <GranGrimoireIcon className="h-4 w-4 shrink-0 text-cobalt dark:text-gold" />
+              <span>St. Ivalice Grimoire</span>
             </span>
             <span aria-hidden="true">·</span>
             <span>Final Fantasy Tactics Advance — 100% Progression &amp; Completion Guide</span>

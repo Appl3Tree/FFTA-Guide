@@ -15,7 +15,7 @@ function productionCspPlugin(): Plugin {
         "default-src 'self'",
         "script-src 'self' https://apis.google.com",
         "style-src 'self'",
-        "img-src 'self' data:",
+        "img-src 'self'",
         "font-src 'self'",
         `connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ${safeAuthHost}`,
         `frame-src 'self' ${safeAuthHost} https://accounts.google.com`,

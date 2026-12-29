@@ -9,20 +9,22 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import {
-  BookOpen,
-  Briefcase,
-  Compass,
   CornerDownLeft,
-  Flag,
-  MapPin,
-  Package,
-  ScrollText,
   Search,
-  Skull,
-  Sparkles,
-  Store,
   X,
 } from "lucide-react";
+import {
+  BlueMagicIcon,
+  CaptureNetIcon,
+  ClanCrestIcon,
+  EquipmentBladeIcon,
+  GbaCursorIcon,
+  IvaliceCompassIcon,
+  LawCardsIcon,
+  PubMissionScrollIcon,
+  TotemaCrystalIcon,
+  TownShopSignIcon,
+} from "./ui/GameIcons";
 import {
   ACQUISITION_GOALS,
   getAcquisitionPlayerCopy,
@@ -192,25 +194,25 @@ const PALETTE_FILTERS: readonly { id: PaletteFilter; label: string }[] = [
 function renderCategoryIcon(category: SearchCategory) {
   switch (category) {
     case "mission":
-      return <ScrollText className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <PubMissionScrollIcon className="h-4 w-4 shrink-0" />;
     case "goal":
-      return <Flag className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <LawCardsIcon className="h-4 w-4 shrink-0" />;
     case "block":
-      return <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <IvaliceCompassIcon className="h-4 w-4 shrink-0" />;
     case "blue-magic":
-      return <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <BlueMagicIcon className="h-4 w-4 shrink-0" />;
     case "capture":
-      return <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <CaptureNetIcon className="h-4 w-4 shrink-0" />;
     case "map":
-      return <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <IvaliceCompassIcon className="h-4 w-4 shrink-0" />;
     case "bestiary":
-      return <Skull className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <TotemaCrystalIcon className="h-4 w-4 shrink-0" />;
     case "equipment":
-      return <Package className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <EquipmentBladeIcon className="h-4 w-4 shrink-0" />;
     case "job":
-      return <Briefcase className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <ClanCrestIcon className="h-4 w-4 shrink-0" />;
     case "shop":
-      return <Store className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      return <TownShopSignIcon className="h-4 w-4 shrink-0" />;
   }
 }
 
@@ -1005,6 +1007,16 @@ export function CommandPalette({
                 ].join(" ")}
               >
                 <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                  <span
+                    className="mt-1 inline-flex w-4 shrink-0 items-center justify-center"
+                    aria-hidden="true"
+                  >
+                    {isActive ? (
+                      <GbaCursorIcon className="h-3.5 w-4" />
+                    ) : (
+                      <span className="block h-1.5 w-1.5 rotate-45 bg-brass/45" />
+                    )}
+                  </span>
                   <span
                     className={
                       isActive
