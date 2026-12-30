@@ -23,6 +23,10 @@ const tabStopSelector = [
 
 let scrollLocks = 0;
 let bodyWasLocked = false;
+let rootInertLocks = 0;
+let rootWasInert = false;
+let rootPrevAriaHidden: string | null = null;
+const dialogStack: HTMLDivElement[] = [];
 
 export function AccessibleDialog({
   open,
@@ -40,43 +44,70 @@ export function AccessibleDialog({
   const generatedTitleId = useId();
   const descriptionId = useId();
   const headingId = titleId ?? generatedTitleId;
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const pointerDownOnBackdropRef = useRef(false);
-  const closingFromEffectRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const restoreFocusOnCloseRef = useRef(restoreFocusOnClose);
   restoreFocusOnCloseRef.current = restoreFocusOnClose;
 
+  // Body-portaled role="dialog" overlay instead of <dialog>.showModal() so browser password-manager
+  // popups (e.g. iCloud Passwords) injected onto <body>/<html> are never marked inert.
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
 
     const previousFocus = document.activeElement;
     pointerDownOnBackdropRef.current = false;
-    closingFromEffectRef.current = false;
-    if (!dialog.open) {
-      dialog.showModal();
+    dialogStack.push(dialog);
+
+    const appRoot = document.getElementById("root") as (HTMLElement & { inert?: boolean }) | null;
+    if (rootInertLocks++ === 0 && appRoot) {
+      rootWasInert = appRoot.inert ?? false;
+      rootPrevAriaHidden = appRoot.getAttribute("aria-hidden");
+      appRoot.inert = true;
+      appRoot.setAttribute("aria-hidden", "true");
     }
-    dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
 
     if (scrollLocks++ === 0) {
       bodyWasLocked = document.body.classList.contains("overflow-hidden");
       document.body.classList.add("overflow-hidden");
     }
 
-    return () => {
-      closingFromEffectRef.current = true;
-      if (dialog.open) {
-        dialog.close();
+    const preferredTarget =
+      dialog.querySelector<HTMLElement>("[data-autofocus]") ??
+      dialog.querySelector<HTMLElement>(tabStopSelector) ??
+      dialog;
+    preferredTarget.focus({ preventScroll: true });
+
+    const handleGlobalKeyDown = (event: KeyboardEvent) => {
+      if (dialogStack[dialogStack.length - 1] !== dialog) return;
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        event.preventDefault();
+        onCloseRef.current();
       }
+    };
+    document.addEventListener("keydown", handleGlobalKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleGlobalKeyDown);
+      const idx = dialogStack.lastIndexOf(dialog);
+      if (idx !== -1) dialogStack.splice(idx, 1);
+
+      if (--rootInertLocks === 0 && appRoot) {
+        appRoot.inert = rootWasInert;
+        if (rootPrevAriaHidden === null) appRoot.removeAttribute("aria-hidden");
+        else appRoot.setAttribute("aria-hidden", rootPrevAriaHidden);
+      }
+
       if (--scrollLocks === 0 && !bodyWasLocked) {
         document.body.classList.remove("overflow-hidden");
       }
-      // If React removed the dialog before cleanup, the browser may not restore focus.
+
       if (
         restoreFocusOnCloseRef.current &&
         previousFocus instanceof HTMLElement &&
-        previousFocus.isConnected &&
-        document.activeElement === document.body
+        previousFocus.isConnected
       ) {
         previousFocus.focus({ preventScroll: true });
       }
@@ -86,50 +117,8 @@ export function AccessibleDialog({
   if (!open) return null;
 
   return createPortal(
-    <dialog
-      ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={headingId}
-      aria-describedby={description ? descriptionId : undefined}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-      onClose={(event) => {
-        if (closingFromEffectRef.current || event.currentTarget.open) return;
-        onClose();
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== "Tab" || event.defaultPrevented) return;
-        const dialog = event.currentTarget;
-        if (!(event.target instanceof Node) || !dialog.contains(event.target)) return;
-
-        const stops = Array.from(dialog.querySelectorAll<HTMLElement>(tabStopSelector))
-          .filter((node) => {
-            if (
-              node.tabIndex < 0 ||
-              node.matches(":disabled") ||
-              node.closest('[inert], [aria-hidden="true"]')
-            ) {
-              return false;
-            }
-            return typeof node.checkVisibility === "function"
-              ? node.checkVisibility({ visibilityProperty: true })
-              : node.getClientRects().length > 0 &&
-                window.getComputedStyle(node).visibility === "visible";
-          });
-        if (stops.some((node) => node.tabIndex > 0)) {
-          stops.sort((a, b) => (a.tabIndex || Infinity) - (b.tabIndex || Infinity));
-        }
-
-        const active = document.activeElement;
-        if (!stops.some((node) => node === active) ||
-            active === (event.shiftKey ? stops[0] : stops.at(-1))) {
-          event.preventDefault();
-          (event.shiftKey ? stops.at(-1) : stops[0])?.focus();
-        }
-      }}
+    <div
+      className="codex-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
       onPointerDown={(event) => {
         pointerDownOnBackdropRef.current = event.target === event.currentTarget;
       }}
@@ -146,9 +135,47 @@ export function AccessibleDialog({
         pointerDownOnBackdropRef.current = false;
         if (shouldClose) onClose();
       }}
-      className={`codex-dialog fixed inset-0 m-auto w-[calc(100%_-_2rem)] overflow-hidden ${maxWidthClass}`}
     >
-      <div className="flex max-h-[90dvh] flex-col">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
+        aria-labelledby={headingId}
+        aria-describedby={description ? descriptionId : undefined}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab" || event.defaultPrevented) return;
+          const dialog = event.currentTarget;
+          if (!(event.target instanceof Node) || !dialog.contains(event.target)) return;
+
+          const stops = Array.from(dialog.querySelectorAll<HTMLElement>(tabStopSelector))
+            .filter((node) => {
+              if (
+                node.tabIndex < 0 ||
+                node.matches(":disabled") ||
+                node.closest('[inert], [aria-hidden="true"]')
+              ) {
+                return false;
+              }
+              return typeof node.checkVisibility === "function"
+                ? node.checkVisibility({ visibilityProperty: true })
+                : node.getClientRects().length > 0 &&
+                  window.getComputedStyle(node).visibility === "visible";
+            });
+          if (stops.some((node) => node.tabIndex > 0)) {
+            stops.sort((a, b) => (a.tabIndex || Infinity) - (b.tabIndex || Infinity));
+          }
+
+          const active = document.activeElement;
+          if (!stops.some((node) => node === active) ||
+              active === (event.shiftKey ? stops[0] : stops.at(-1))) {
+            event.preventDefault();
+            (event.shiftKey ? stops.at(-1) : stops[0])?.focus();
+          }
+        }}
+        className={`codex-dialog relative w-full overflow-hidden ${maxWidthClass}`}
+      >
+        <div className="flex max-h-[90dvh] flex-col">
         <div className="codex-dialog-header flex shrink-0 items-start justify-between gap-3 px-5 py-4">
           <div className="min-w-0">
             <h2 id={headingId} className="font-display text-lg font-bold leading-snug text-[#fffbf0]">
@@ -178,9 +205,10 @@ export function AccessibleDialog({
         </div>
         <div className="min-h-0 overflow-y-auto overscroll-contain bg-folio px-5 py-4 text-ink">
           {children}
+          </div>
         </div>
       </div>
-    </dialog>,
+    </div>,
     document.body,
   );
 }

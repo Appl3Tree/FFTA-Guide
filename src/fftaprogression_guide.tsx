@@ -1693,7 +1693,7 @@ const FFTAProgressionGuide: React.FC = () => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.repeat || event.altKey || event.isComposing || event.defaultPrevented) return;
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        if (!paletteOpen && document.querySelector("dialog[open]")) return;
+        if (!paletteOpen && document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return;
         event.preventDefault();
         setPaletteEverOpened(true);
         setPaletteOpen((open) => !open);

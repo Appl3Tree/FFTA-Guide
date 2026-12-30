@@ -1219,7 +1219,7 @@
       0 22px 54px rgba(7, 11, 28, 0.62);
   }
 
-  .codex-dialog::backdrop {
+  .codex-dialog-backdrop {
     background-color: rgba(8, 12, 28, 0.78);
   }
 
