@@ -17,7 +17,7 @@ type AuthSyncControlProps = {
 };
 
 const statusLabels = {
-  local: "Progress saved locally",
+  local: "Saved on this device",
   "loading-cloud": "Loading cloud progress",
   syncing: "Syncing to cloud",
   saved: "Cloud progress saved",
@@ -81,8 +81,8 @@ function SyncConflictDialog({
   const titleId = useId();
   const differencesId = useId();
   const choices = [
-    { id: "local", label: "Use Local", checked: conflict.local },
-    { id: "cloud", label: "Use Cloud", checked: conflict.cloud },
+    { id: "local", label: "Use This Device", checked: conflict.local },
+    { id: "cloud", label: "Use Cloud Account", checked: conflict.cloud },
     { id: "merge", label: "Merge Both", checked: conflict.merged },
   ] as const;
 
@@ -327,7 +327,7 @@ export function AuthSyncControl({ formatProgressKey }: AuthSyncControlProps) {
             >
               {user ? <ShieldCheck className="size-4 shrink-0" aria-hidden="true" /> :
                 <HelpCircle className="size-4 shrink-0" aria-hidden="true" />}
-              <span className="truncate">{user ? user.email ?? "Signed in" : "Progress saved locally"}</span>
+              <span className="truncate">{user ? user.email ?? "Signed in" : "Saved on this device"}</span>
             </button>
             <div className="absolute left-0 top-full z-20 pt-2 sm:right-0 sm:left-auto" hidden={!tooltipOpen}>
               <div

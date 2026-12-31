@@ -14,18 +14,18 @@ export type PlaystyleOption = {
 export const PLAYSTYLE_OPTIONS: readonly PlaystyleOption[] = [
   {
     id: "story",
-    label: "Story / Casual · Zero Missables",
-    shortLabel: "Story · Zero Missables",
+    label: "Story & Missables",
+    shortLabel: "Story & Missables",
     description:
-      "Tracks all 24 story battles (#001–#024) plus every permanent missable and Point of No Return cutoff.",
+      "Follow the 24 story missions (#001–#024) and get warnings about things you could miss for good.",
     tone: "blue",
   },
   {
     id: "platinum",
-    label: "Platinum / Key Collectibles",
-    shortLabel: "Platinum · Key Collectibles",
+    label: "Missions & Key Collectibles",
+    shortLabel: "Missions & Collectibles",
     description:
-      "Tracks all 300 numbered Pub Missions (unlocking Cid #J01) plus every permanent missable and finite layout collectible.",
+      "Follow all 300 numbered missions and collect things you can miss or only get in a few ways.",
     tone: "gold",
   },
   {
@@ -33,7 +33,7 @@ export const PLAYSTYLE_OPTIONS: readonly PlaystyleOption[] = [
     label: "True 100%",
     shortLabel: "True 100%",
     description:
-      "Tracks all 300 Pub Missions, 20 Blue Magic spells, 20 Monster Bank captures, all 78 acquisition goals, and all 11 Turf Shop Specials (Tiers 3–13).",
+      "Check off all 300 missions, 20 Blue Magic spells, 20 monster captures, 78 pickups and recruits, and 11 shop specials (Tiers 3–13).",
     tone: "emerald",
   },
 ];
@@ -78,78 +78,78 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
   {
     id: "shop-pre-001-tier-0",
     routeStopKey: "pre-001",
-    title: "Cyril & Sprohm Opening Shops · Tier 0 Stock",
-    thresholdBadge: "Tier 0 · Start (Cyril & Sprohm)",
+    title: "First Shopping Trip: Cyril and Sprohm",
+    thresholdBadge: "Tier 0",
     thresholdKind: "start",
     townId: "cyril",
     tiers: [0],
     summary:
-      "Cyril is open from the start (Human 10% weapon discount) and Sprohm opens as soon as you place slot #14 (Bangaa 10% weapon discount). Buy early job-enabling AP weapons and recovery supplies — Snowball Fight and Lizard Men!? already count as 2 of the 10 battles toward Tier 1.",
-    discountNote: "Buy Human arms in Cyril and Bangaa arms in Sprohm for 10% off regular weapons.",
+      "Cyril is open now. Put Sprohm in slot #14 to open its shop, too. The Snowball Fight and Lizard Men!? count as 2 of the 10 battles needed for the first stock upgrade.",
+    discountNote: "Get 10% off regular Human weapons in Cyril or regular Bangaa weapons in Sprohm.",
     recommendedBuys: [
-      { item: "War Trumpet", reason: "Teaches Beastmaster Control (Goblin & Panther) — essential for learning missable Goblin Punch!" },
-      { item: "Sweep Blade", reason: "Fastest AP starter for Fighter / Gladiator (Rush)." },
-      { item: "Scramasax", reason: "Teaches Thief Steal: Shield (200 AP) early toward steal chains." },
-      { item: "Jambiya", reason: "Teaches Thief Steal: Access. (300 AP) for early Ribbons & armlets." },
+      { item: "War Trumpet", reason: "Pick one up if you want your Nu Mou to work with monsters later." },
+      { item: "Sweep Blade", reason: "Teaches Rush, a good first ability for a Fighter or Gladiator." },
+      { item: "Scramasax", reason: "Teaches Steal: Shield (200 AP) to a Thief." },
+      { item: "Jambiya", reason: "Teaches Thief Steal: Access. (300 AP) for stealing rare accessories later." },
       { item: "White Staff", reason: "Teaches White Mage Cure (100 AP)." },
-      { item: "Guard Staff", reason: "Teaches White Mage Protect (100 AP) & Summoner Ifrit." },
-      { item: "Judge Staff", reason: "Teaches White Mage Shell (100 AP) & Bishop Aero." },
-      { item: "Glass Bell", reason: "Teaches Beastmaster Control (Flan & Lamia) and Nulls Sleep." },
-      { item: "Thorn Bow", reason: "Teaches Archer Aim: Legs (Immobilize) to lock down melee bosses." },
-      { item: "Phoenix Down", reason: "Stock 5+ for early battles and Jagd emergencies." },
-      { item: "Antidote", reason: "Cures Poison and +5 Monster Bank affection for Flankind." },
-      { item: "Bandage", reason: "Cures Immobilize & Disable (Cureall later will NOT cure these)." },
-      { item: "Soft", reason: "Cures Petrify and +5 affection for Antlionkind." },
+      { item: "Guard Staff", reason: "Teaches White Mage Protect (100 AP) and Summoner Ifrit." },
+      { item: "Judge Staff", reason: "Teaches White Mage Shell (100 AP) and Bishop Aero." },
+      { item: "Glass Bell", reason: "Keeps its wearer from falling asleep." },
+      { item: "Thorn Bow", reason: "Teaches Archer Aim: Legs (Immobilize) to pin down melee enemies." },
+      { item: "Phoenix Down", reason: "Buy at least five so you can revive knocked-out allies." },
+      { item: "Antidote", reason: "Cures Poison." },
+      { item: "Bandage", reason: "Cures Immobilize and Disable." },
+      { item: "Soft", reason: "Cures Petrify." },
     ],
   },
   {
     id: "shop-post-001-tier-1",
-    routeStopKey: "post-001",
-    title: "Tier 1 Shop Upgrade · Key AP & Collector Weapons",
-    thresholdBadge: "Dynamic Threshold · Complete 10 Battles (All 5 Shops)",
+    routeStopKey: "post-002",
+    title: "First Shop Upgrade: New Gear for Learning Abilities",
+    thresholdBadge: "After 10 battles",
     thresholdKind: "battles",
     tiers: [1],
     summary:
-      "Tier 1 is battle-count driven — NOT tied to a fixed story mission. As soon as your clan finishes 10 total engagements (Snowball Fight and Lizard Men!? count as 2), every town shop adds these vital AP weapons.",
+      "All five town shops get the same new stock once you reach 10 battles, including the two opening fights. Fight some roaming clans if Blue Saber and Ranger Bow are not in stock yet.",
     recommendedBuys: [
-      { item: "Blue Saber", reason: "Teaches Blue Mage Learning (400 AP) — buy immediately so Humans can learn all 20 Blue Magic!", highlight: true },
-      { item: "Ranger Bow", reason: "Teaches Hunter Capture (200 AP) — buy immediately before finite Blue Goblins disappear!", highlight: true },
-      { item: "Earth Bell", reason: "Teaches Beastmaster Control (Dragon, 200 AP) — use it or Charm to direct Mighty Guard (#007) and Dragon Force onto your learner.", highlight: true },
+      { item: "Blue Saber", reason: "Teaches Learning to a Blue Mage (400 AP). Equip Learning on a Human who needs to learn monster spells.", highlight: true },
+      { item: "Ranger Bow", reason: "Teaches Capture to a Hunter (200 AP). Bring it to a Goblin fight before you run out of chances.", highlight: true },
+      { item: "Earth Bell", reason: "Teaches Dragon (200 AP). Use it under a Beastmaster's Control command to make dragons cast helpful spells on your learner.", highlight: true },
       { item: "Firewheel Rod", reason: "Teaches Time Mage Haste (200 AP) and Black Mage Fira." },
       { item: "Thunder Rod", reason: "Teaches Time Mage Reflect (300 AP) and Black Mage Thundara." },
       { item: "Sleet Rod", reason: "Teaches Time Mage Silence (200 AP) and Black Mage Blizzara." },
-      { item: "Pure Staff", reason: "Teaches White Mage Esuna (200 AP) to clear status locks." },
+      { item: "Pure Staff", reason: "Teaches White Mage Esuna (200 AP) to clear status ailments." },
       { item: "Bless Staff", reason: "Teaches White Mage Life (200 AP) and Bishop Dispel." },
-      { item: "Satyr Flute", reason: "Nulls Charm — huge protection heading into #008 Ultima Crystal." },
-      { item: "Shadow Blade", reason: "Teaches Beatdown (Fighter / Gladiator) & Mog Rush." },
-      { item: "Buster Sword", reason: "Teaches Soldier/Warrior Mindbreak & Dragoon Wyrmtamer." },
+      { item: "Satyr Flute", reason: "Blocks Charm — great protection for boss fights that try to turn your allies against you." },
+      { item: "Shadow Blade", reason: "Teaches Beatdown (Fighter / Gladiator) and Mog Rush." },
+      { item: "Buster Sword", reason: "Teaches Soldier/Warrior Mindbreak and Dragoon Wyrmtamer." },
       { item: "Ninja Knife", reason: "Unlocks Ninja Throw (100 AP)." },
-      { item: "Murasame", reason: "Teaches Ninja Water Veil & Assassin Aphonia (Silence)." },
+      { item: "Murasame", reason: "Teaches Ninja Water Veil and Assassin Aphonia (Silence)." },
     ],
   },
   {
     id: "shop-post-003-tier-2",
     routeStopKey: "post-003",
-    title: "Tier 2 Shop Upgrade · Steal-Prep, Hidden-Slot & Holy-Absorb Gear",
-    thresholdBadge: "Dynamic Threshold · Complete 20 Battles (All 5 Shops)",
+    title: "Second Shop Upgrade: Stealing Tools and Protective Gear",
+    thresholdBadge: "After 20 battles",
     thresholdKind: "battles",
     tiers: [2],
     summary:
-      "Tier 2 unlocks across all town shops as soon as your clan completes 20 total battles. Grab Thief steal gear, hidden-item scanners, and Holy-absorbing armor before midgame bosses.",
+      "After 20 battles, all five town shops sell more gear. Pick up knives that teach new Steal abilities, weapons that reveal hidden items, and armor that absorbs Holy damage.",
     recommendedBuys: [
-      { item: "Rondell Dagger", reason: "Teaches Thief Steal: Armor (300 AP) & Nulls Immobilize/Disable — essential for Babus, Llednar & Ritz!", highlight: true },
-      { item: "Kard", reason: "Teaches Thief Steal: Helm (300 AP) — use it for Llednar’s Bangaa Helm. For Ribbons, bring Jambiya’s Steal: Access.", highlight: true },
+      { item: "Rondell Dagger", reason: "Teaches Thief Steal: Armor (300 AP) and blocks Immobilize and Disable — essential for stealing rare armor from mid- and late-game bosses!", highlight: true },
+      { item: "Kard", reason: "Teaches Thief Steal: Helm (300 AP) for stealing rare helmets from later bosses. (For accessories like Ribbons, bring Jambiya's Steal: Access.)", highlight: true },
       { item: "Burglar Sword", reason: "Teaches Soldier Sensor (300 AP) to inspect hidden enemy steal slots.", highlight: true },
       { item: "Paraiba Blade", reason: "Teaches Mog Knight Mog Peek (300 AP) to inspect hidden enemy steal slots." },
-      { item: "Mistle Robe", reason: "Absorbs Holy & Nulls KO — turns Mateus's Star Cross into a party heal and blocks Assassin Last Breath!", highlight: true },
-      { item: "Garnet Staff", reason: "Teaches Summoner Carbuncle (party Reflect) & Bishop Barrier." },
+      { item: "Mistle Robe", reason: "Absorbs Holy damage and blocks instant KO — turns late-game Holy attacks into free healing and protects against instant-KO moves!", highlight: true },
+      { item: "Garnet Staff", reason: "Teaches Summoner Carbuncle (party Reflect) and Bishop Barrier." },
       { item: "Cure Staff", reason: "Teaches White Mage/Bishop Cura (200 AP)." },
-      { item: "Dash Boots", reason: "Move +1 for Thieves rushing Llednar in #018 or closing on mages." },
-      { item: "Fortune Ring", reason: "Nulls Sleep & Doom (never discounted)." },
-      { item: "Scarab", reason: "Nulls Immobilize, Disable & Frog (never discounted)." },
-      { item: "Lohengrin", reason: "Teaches Templar Haste (200 AP) & Defender Aura." },
-      { item: "Twin Bow", reason: "Teaches Sniper Doubleshot (300 AP) & Hunter Advice." },
-      { item: "Heaven's Cloud", reason: "Absorbs Holy & teaches Ninja Unspell." },
+      { item: "Dash Boots", reason: "Adds Move +1 — great for Thieves closing in on mages or racing short steal windows in later fights." },
+      { item: "Fortune Ring", reason: "Blocks Sleep and Doom (never discounted)." },
+      { item: "Scarab", reason: "Blocks Immobilize, Disable, and Frog (never discounted)." },
+      { item: "Lohengrin", reason: "Teaches Templar Haste (200 AP) and Defender Aura." },
+      { item: "Twin Bow", reason: "Teaches Sniper Doubleshot (300 AP) and Hunter Advice." },
+      { item: "Heaven's Cloud", reason: "Absorbs Holy and teaches Ninja Unspell." },
     ],
   },
   {
@@ -161,15 +161,15 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
     townId: "cadoan",
     tiers: [4, 11],
     summary:
-      "Clearing #006 Antilaws opens Ezel's Card Shop in Cadoan to exchange Law and Antilaw cards (and later Gossip for Ezel's Reconciliation before #024). Cadoan's regular shop (Nu Mou 10% weapon discount) opens by #007 Diamond Rain and hosts the 15-turf & 26-turf specials.",
-    discountNote: "Nu Mou 10% discount on staves, rods, maces & instruments. Turf specials never receive discounts.",
+      "Visit Ezel's Card Shop after #006 to trade cards, then check in with Gossip as you play. Cadoan's regular shop opens by #007 and later sells special stock when you control 15 and 26 areas.",
+    discountNote: "Nu Mou 10% discount on staves, rods, maces, and instruments. Turf specials never receive discounts.",
     recommendedBuys: [
-      { item: "Star Armlet", reason: "Tier 4 (15 turfs · 15,000 Gil): Nulls Stop & Slow — shuts down Babus's Stillness!", highlight: true },
-      { item: "Tiptaptwo", reason: "Tier 11 (26 turfs · 27,000 Gil): Knife with Speed +15 & Nulls Slow." },
+      { item: "Star Armlet", reason: "Tier 4 (15 turfs · 15,000 Gil): Blocks Stop and Slow — great protection against time-stopping boss spells.", highlight: true },
+      { item: "Tiptaptwo", reason: "Tier 11 (26 turfs · 27,000 Gil): Knife with Speed +15 and Slow immunity." },
     ],
     turfSpecialTiers: [4, 11],
     extraNotes: [
-      "Visit Ezel's Card Shop whenever you need Antilaw cards or want to bank Law Cards (like forbidding Missiles in #023 or Charm in #008).",
+      "Visit Ezel's Card Shop whenever you need Antilaw cards or want to stock Law Cards (such as forbidding Charm or Missile attacks in tough boss fights), and check his Gossip menu as the story advances.",
       "Turf specials remain in stock only while your clan controls enough turfs — retake any lost turf if a special disappears.",
     ],
   },
@@ -264,13 +264,13 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
   {
     id: "shop-post-024-tier-13-elixir",
     routeStopKey: "post-024",
-    title: "Endgame 30-Turf Mastery · Tier 13 Cyril Elixir & Full Turf Special Ledger",
-    thresholdBadge: "Tier 13 · Control All 30 Turfs (Cyril Shop)",
+    title: "Elixir and the Shop Checklist",
+    thresholdBadge: "Tier 13 · Control all 30 areas",
     thresholdKind: "turfs",
     townId: "cyril",
     tiers: [13],
     summary:
-      "Holding all 30 turfs unlocks Cyril's final Tier 13 special: infinite Elixirs (20,000 Gil — full HP/MP restore and +10 Monster Bank affection up to 100). Verify every earlier turf special (Tiers 3–13) while you control all 30 areas.",
+      "Holding all 30 turfs unlocks Cyril's final Tier 13 special: infinite Elixirs (20,000 Gil — full HP/MP restore and +10 Monster Bank affection up to 100). Check off every earlier turf special (Tiers 3–13) while you control all 30 areas.",
     recommendedBuys: [
       { item: "Elixir", reason: "Tier 13 · Cyril (30 turfs · 20,000 Gil): Full HP/MP recovery & fastest Monster Bank affection booster.", highlight: true },
       { item: "Estreledge", reason: "Tier 7 · Cyril (22 turfs · 25,000 Gil): Confirm you picked up Cyril's 77 ATK Broadsword while holding turfs." },
@@ -280,7 +280,7 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
   },
 ];
 
-export type RouteAlertCategory = "steal" | "law" | "blue-magic" | "capture" | "recruit" | "warning";
+export type RouteAlertCategory = "guide" | "steal" | "law" | "blue-magic" | "capture" | "recruit" | "warning";
 
 export type RouteTacticalAlert = {
   id: string;
@@ -288,27 +288,92 @@ export type RouteTacticalAlert = {
   category: RouteAlertCategory;
   title: string;
   detail: string;
-  recovery: RecoveryStatus;
+  recovery?: RecoveryStatus;
 };
 
 export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
+  {
+    id: "alert-isekai-laws-cards",
+    routeStopKey: "isekai",
+    category: "guide",
+    title: "Battle Laws and the Judge",
+    detail:
+      "Press L on the world map to see which moves the Judge has banned. A Yellow Card lets you keep fighting but can cost you Gil, items, or stats afterward; a second violation in the same fight or a knockout with a banned move earns a Red Card and sends the unit to Sprohm Prison. A Red Card for Marche ends the game.",
+  },
+  {
+    id: "alert-pre-001-ap-gear",
+    routeStopKey: "pre-001",
+    category: "guide",
+    title: "Learn Abilities From Gear",
+    detail:
+      "Earn Ability Points (AP) by finishing missions while wearing gear that teaches your job an ability, such as a White Staff for a White Mage's Cure. When the ability's bar fills, you can keep using it without that gear.",
+  },
+  {
+    id: "alert-001-mission-items",
+    routeStopKey: "001",
+    category: "warning",
+    title: "Keep Your Mission Items",
+    detail:
+      "Mission Items go in a separate 64-slot bag; some open new missions, and others are used up when you take a job. Never throw away a one-time Mission Item: if the bag fills up, make room only with something you know you can get again.",
+    recovery: "permanent",
+  },
+  {
+    id: "alert-post-001-dispatch-intro",
+    routeStopKey: "post-001",
+    category: "guide",
+    title: "Send a Clan Member on a Dispatch Mission",
+    detail:
+      "Look for the scroll icon at the Pub: on a Dispatch Mission, you send one clan member away for the listed days or battles instead of fighting the mission yourself. Dueling Sub (#115) needs a Soldier; pick one who jumps on the selection screen, since walking and kneeling mean lower odds of success.",
+  },
+  {
+    id: "alert-post-001-save-snow-in-lutia",
+    routeStopKey: "post-001",
+    category: "warning",
+    title: "Leave Snow in Lutia for Later",
+    detail:
+      "If you are collecting everything, do not finish Snow in Lutia (#044) yet. Leave it on the Pub list and finish Thesis Hunt (#002) first; the next stop shows you how to make the most of this one-time fight.",
+  },
+  {
+    id: "alert-post-002-blue-magic-intro",
+    routeStopKey: "post-002",
+    category: "guide",
+    title: "Learn Blue Magic From Monsters",
+    detail:
+      "After the 10-battle shop upgrade, buy a Blue Saber and master Learning (400 AP) as a Human Blue Mage, then equip it so that unit learns a monster spell when it lands on them. A Nu Mou Beastmaster can use Control to make a monster use the spell on your learner; equip an instrument that teaches Control for that monster's family, such as War Trumpet for Goblins.",
+  },
+  {
+    id: "alert-post-002-monster-capture-intro",
+    routeStopKey: "post-002",
+    category: "guide",
+    title: "Catch Monsters for the Monster Bank",
+    detail:
+      "Equip a Ranger Bow on a Hunter to use Capture, then lower the monster's HP while leaving at least one other enemy alive. Keep the target awake and uncharmed; after a successful catch, visit it at the Monster Bank in Cyril.",
+  },
+  {
+    id: "alert-post-001-goblin-punch-blowup",
+    routeStopKey: "post-002",
+    category: "blue-magic",
+    title: "Catch a Goblin and Learn Goblin Punch Before They Disappear",
+    detail:
+      "Catch a Goblin before finishing #032, #037, #044, #049, and #055. The Goblin in White Flowers (#055) has no action abilities, so learn Goblin Punch in one of the other four fights first. For Blowup, bring a Bomb to critical HP and box it in beside your learner so it uses the move on its own. Control cannot make it use Blowup.",
+    recovery: "permanent",
+  },
   {
     id: "alert-post-002-pub-queue",
     routeStopKey: "post-002",
     category: "warning",
     title: "A Missing Pub Posting May Be Waiting in the Queue",
     detail:
-      "The game tracks up to 64 eligible jobs but the Pub only shows up to 16, including accepted jobs. Check the posting month and town, then finish a listed job or accept and cancel a low-priority one to free a slot. Most listings cycle through 40 days posted and 20 days off; travel a short loop and recheck, watching accepted deadlines. Fees here are base prices: an unfreed town adds 50%, while liberated town Pubs can give a turf discount.",
+      "The game tracks up to 64 eligible jobs, but the Pub only shows up to 16 at once (including accepted jobs). Check the posting month and town, then finish a listed job or accept and cancel a low-priority one to free a slot. Most listings cycle through 40 days posted and 20 days off; travel a short loop and recheck while watching accepted deadlines. Fees here are base prices: an unfreed town adds 50%, while liberated town Pubs can give a turf discount.",
     recovery: "recoverable",
   },
   {
     id: "alert-post-002-dispatch-steal-setup",
     routeStopKey: "post-002",
-    category: "steal",
-    title: "Dispatch Safely and Train an Early Weapon Thief",
+    category: "guide",
+    title: "Train a Thief for Early Steals",
     detail:
-      "Before paying for a dispatch, pick a spare clanner who jumps on the selection screen; walking or kneeling signals worse odds. Match any required job, avoid a forbidden job and use recommended jobs as a bonus. Send out Negotiation-building jobs rather than grinding levels if you want an early Cinquedea at Negotiation Lv. 30. Equip it on a Thief for Steal: Ability, then copy Steal: Weapon in #027, or learn it from the Sword Breaker stolen in #026.",
-    recovery: "recoverable",
+      "Choose Dispatch Missions that raise Negotiation if you want the Cinquedea at Negotiation Lv. 30. It teaches Steal: Ability, which lets your Thief copy Steal: Weapon from the enemy Thief in Wanted! (#027). If a dispatch lists a required or forbidden job, check it before paying the fee.",
   },
   {
     id: "alert-post-003-mythril-pick",
@@ -320,13 +385,39 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     recovery: "permanent",
   },
   {
+    id: "alert-post-003-lv3-defless",
+    routeStopKey: "004",
+    category: "blue-magic",
+    title: "Learn LV3 Def-Less by Lv. 48",
+    detail:
+      "Use Beastmaster Control (Bug) to make an Antlion or Jawbreaker cast the spell on your Human with Learning. It only lands at levels divisible by 3, so Lv. 48 is your last chance before the Lv. 50 cap.",
+    recovery: "permanent",
+  },
+  {
+    id: "alert-006-card-shop",
+    routeStopKey: "006",
+    category: "law",
+    title: "Use Law Cards and Antilaws",
+    detail:
+      "Keep Ezel alive in #006, then visit his Card Shop in Cadoan to trade cards. In battle, a white Law Card adds a ban; a dark Antilaw removes a ban, and ranked Antilaws remove all bans of their rank.",
+  },
+  {
     id: "alert-post-006-pub-cycle",
     routeStopKey: "post-006",
     category: "law",
     title: "Visit Ezel and Rotate the Pub List",
     detail:
-      "If Cadoan’s Pub is full, clear or cancel a blocking posting or advance through its cooldown. Check the town and month for the missing job. At the separate Card Shop, stock the Antilaws your party will need. During battle press B, then Start → Law Cards: use an Antilaw to remove the relevant ban, or add a Law Card to limit an enemy command. Check the laws before every engagement; cards do not work in Jagds or card-banned tourneys.",
+      "If a mission is missing, check its town and month, then finish or cancel another job to make room. At Ezel's Card Shop, stock up on Antilaws. During an ally's turn in battle, press B, then Start, and choose Law Cards to add or remove a Law.",
     recovery: "recoverable",
+  },
+  {
+    id: "alert-post-011-jagd-warning",
+    routeStopKey: "post-011",
+    category: "warning",
+    title: "Jagd Dorsa: Revive Everyone Before You Win",
+    detail:
+      "Visit the Pub in Baguba Port to meet Nono, then place Jagd Dorsa; a Jagd has no Judges, no Laws, and no way to flee. Revive every knocked-out ally before the fight ends or they are lost for good; if that ally is Marche, it's Game Over.",
+    recovery: "permanent",
   },
   {
     id: "alert-post-013-adaman-alloy",
@@ -345,33 +436,6 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     detail:
       "Save the Rusty Sword from #155 for #290 or #098; #188 supplies the second. Save the Broken Sword from #156 for #289 or #285; #189 supplies the second. Reserve the Bent Sword from #157 for #286 or #097; #190 supplies the second. These rewards do not repeat. If a job needs the second copy, return after the finale rather than discarding any sword.",
     recovery: "permanent",
-  },
-  {
-    id: "alert-post-001-goblin-punch-blowup",
-    routeStopKey: "post-001",
-    category: "blue-magic",
-    title: "Finite Blue Goblins: Learn Goblin Punch & Capture Early (+ Blowup Setup)",
-    detail:
-      "Blue Goblins disappear permanently once #032, #037, #044, #049, and #055 are cleared — and #055 White Flowers' Lv. 7 Goblin has NO A-abilities (capture-only!). Learn Goblin Punch in #044/#037/#049/#032 using War Trumpet's Beastmaster Control (Goblin). For Blowup, Beastmaster Control CANNOT trigger it: reduce a Bomb to critical HP so it self-casts naturally on your learner.",
-    recovery: "permanent",
-  },
-  {
-    id: "alert-post-003-lv3-defless",
-    routeStopKey: "post-003",
-    category: "blue-magic",
-    title: "Hard Level-Cap Cutoff: LV3 Def-Less (Humans Must Be ≤ Lv. 48)",
-    detail:
-      "Because the level cap is 50, Lv. 48 is the final multiple of 3. Any Human Blue Mage who passes Lv. 48 can NEVER learn LV3 Def-Less! Use Beastmaster Control (Bug) on an Antlion or Jawbreaker while your Human's level is divisible by 3.",
-    recovery: "permanent",
-  },
-  {
-    id: "alert-006-card-shop",
-    routeStopKey: "006",
-    category: "law",
-    title: "Ezel's Card Shop Opens After #006 Antilaws",
-    detail:
-      "Keep Ezel alive during #006. Afterward, visit his Cadoan Card Shop to swap Law/Antilaw cards — stock Missile-ban and Charm-ban Law Cards for major boss fights.",
-    recovery: "recoverable",
   },
   {
     id: "alert-post-006-lini-eldena",
@@ -404,9 +468,9 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     id: "alert-008-charm-law",
     routeStopKey: "008",
     category: "law",
-    title: "Law Card Cheese: Forbid Charm to Lock Down All 8 Ultima Crystals",
+    title: "Law Card Tip: Forbid Charm to Lock Down All 8 Ultima Crystals",
     detail:
-      "Ultima Crystals only cast Logos (range 1–3 + 1-tile splash, inflicts Charm). Entering #008 Hot Awakening on a Charm-forbidden Law day completely shuts them down!",
+      "Ultima Crystals only cast Logos (range 1–3 plus 1-tile splash, which inflicts Charm). Entering #008 Hot Awakening on a Charm-forbidden Law day completely shuts them down!",
     recovery: "recoverable",
   },
   {
@@ -431,9 +495,9 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     id: "alert-010-babus-steals",
     routeStopKey: "010",
     category: "steal",
-    title: "Priority Steals Before KO'ing Babus",
+    title: "Priority Steals Before Defeating Babus",
     detail:
-      "Strip Babus (Lotus Mace, Mirage Vest, rare Aegis Shield), the Alchemist (Mandragora, hidden rare Cactus Stick), and the Gunner (Stopshot ability) before ending the mission.",
+      "Steal from Babus (Lotus Mace, Mirage Vest, rare Aegis Shield), the Alchemist (Mandragora, hidden rare Cactus Stick), and the Gunner (Stopshot ability) before ending the mission.",
     recovery: "recoverable",
   },
   {
@@ -448,10 +512,10 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
   {
     id: "alert-012-jagd-permadeath-tulwar",
     routeStopKey: "012",
-    category: "law",
-    title: "First Jagd Permadeath Zone + Hidden Tulwar Steal!",
+    category: "steal",
+    title: "Steal the Hidden Tulwar",
     detail:
-      "NO JUDGE IN JAGD DORSA: revive every KO'd ally before their 3-turn countdown expires AND before winning, or they are lost permanently! Also steal the Blue Mage's very rare hidden Tulwar (Perfect Ivalice does not place Tulwar on Treasure Hunt) plus Mirage Vest and the Ninja's Genji Armlets / Dark Gear / Petalchaser.",
+      "Steal the Blue Mage's equipped weapon and let him take a turn to equip the hidden Tulwar. Take it before winning; the Perfect Ivalice map doesn't have the Treasure Hunt that gives you another copy. You can also take his Mirage Vest or steal the Ninja's Genji Armlets, Dark Gear, and Petalchaser.",
     recovery: "conditional",
   },
   {
@@ -502,10 +566,10 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
   {
     id: "alert-post-015-cheney-sflare",
     routeStopKey: "post-015",
-    category: "blue-magic",
-    title: "Protect Snake Shield (#165 Cheney) + LV? S-Flare Ones-Digit Setup",
+    category: "recruit",
+    title: "Save the Snake Shield for Cheney",
     detail:
-      "Never discard Snake Shield from #165 Hundred-Eye — losing it permanently blocks Cheney! For LV? S-Flare (Vampire), match your Blue Mage's ONES-DIGIT level to the Vampire's level (e.g. Lv. 22 hits Lv. 12/22/32) and equip Dark-mitigating or high-HP gear.",
+      "Never discard the Snake Shield from Hundred-Eye (#165). There is no replacement, and you need it to recruit Cheney.",
     recovery: "permanent",
   },
   {
@@ -595,7 +659,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "steal",
     title: "DO NOT Defeat Ritz First + Ban Missiles Law Card!",
     detail:
-      "KO'ing Ritz ends #023 immediately! Use a Missile-ban Law Card (or Maintenance) so Shara cannot permanently destroy your gear with Aim: Weapon/Armor. Strip Summoner (Silver Coat — sole backup is 4-Woods Treasure Hunt! + Nirvana Staff), Assassin (Rubber Suit, Max's Oathbow), Shara (Seventh Heaven, Galmia Set, Ribbon), and Ritz (Femme Fatale, Brint Set, Ribbon) BEFORE defeating Ritz.",
+      "Defeating Ritz ends #023 immediately! Use a Missile-ban Law Card (or Maintenance) so Shara cannot permanently destroy your gear with Aim: Weapon or Aim: Armor. Steal from the Summoner (Silver Coat — sole backup is 4-Woods Treasure Hunt — plus Nirvana Staff), Assassin (Rubber Suit, Max's Oathbow), Shara (Seventh Heaven, Galmia Set, Ribbon), and Ritz (Femme Fatale, Brint Set, Ribbon) BEFORE defeating Ritz.",
     recovery: "conditional",
   },
   {
@@ -611,9 +675,9 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     id: "alert-024-steals-not-saved",
     routeStopKey: "024",
     category: "warning",
-    title: "Royal Valley #024 Battle 1 Steals Are NOT Retained on Your Postgame Save!",
+    title: "Royal Valley: You Cannot Keep Stolen Gear",
     detail:
-      "Any equipment stolen inside #024 Royal Valley (including Llednar's Excalibur, Peytral, and Genji Armlets in Battle 1) is discarded when the postgame clear file saves — do NOT waste turns stealing or count them as permanent pickups! Also prepare for Li-Grim's Genesis: Lawshift randomizing all Laws in Battle 3.",
+      "The save you get after Royal Valley (#024) does not keep equipment stolen in any of its three fights. Spend those turns on winning instead.",
     recovery: "not-saved",
   },
   {
@@ -674,7 +738,7 @@ export const BOSS_QUICK_CARDS: readonly BossQuickCardEntry[] = [
     weakness: "None (vulnerable to Silence / Stop once stripped)",
     immuneOrAbsorb: "Counter reaction & Weapon Def+",
     mustStealOrBlueMagic: "Babus: Lotus Mace, Mirage Vest, rare Aegis Shield · Alchemist: Mandragora, hidden Cactus Stick · Gunner: Stopshot",
-    strategy: "Wear Fire protection (Blaze Robe/Flame Shield) & Stop immunity (Dark Gear/Star Armlet/Astra). Complete steals before KO'ing Babus.",
+    strategy: "Wear Fire protection (Blaze Robe/Flame Shield) and Stop immunity (Dark Gear/Star Armlet/Astra). Complete steals before defeating Babus.",
     killMoveWarning: "Explode (heavy Fire AoE), Stillness (Stop), Quarter (25% HP cut), and Counter in melee.",
     recovery: "recoverable",
   },
@@ -748,9 +812,9 @@ export const BOSS_QUICK_CARDS: readonly BossQuickCardEntry[] = [
     phaseLabel: "Clan Ritz · Defeat Boss Ends Battle Immediately",
     weakness: "Ritz loses status immunity once Ribbon is stolen",
     immuneOrAbsorb: "Ritz & Shara wear Ribbons (full status immunity until stolen); Ritz has Doublecast",
-    mustStealOrBlueMagic: "BEFORE KO'ing Ritz: Ritz (Femme Fatale, Brint Set, Ribbon) · Shara (Seventh Heaven, Galmia Set, Ribbon) · Summoner (Silver Coat — finite!, Nirvana Staff) · Assassin (Rubber Suit, Max's Oathbow)",
+    mustStealOrBlueMagic: "BEFORE defeating Ritz: Ritz (Femme Fatale, Brint Set, Ribbon) · Shara (Seventh Heaven, Galmia Set, Ribbon) · Summoner (Silver Coat — finite!, Nirvana Staff) · Assassin (Rubber Suit, Max's Oathbow)",
     strategy: "Enter with a Missile-ban Law Card (or Maintenance) so Shara cannot destroy gear! Cast Carbuncle (Reflect) to bounce Ritz's Red Magic and leave Ritz alive until every rare item is stolen.",
-    killMoveWarning: "KO'ing Ritz ends #023 on the spot; Shara's Aim: Weapon/Armor permanently breaks gear; Assassin Last Breath instant-KOs.",
+    killMoveWarning: "Defeating Ritz ends #023 on the spot; Shara's Aim: Weapon and Aim: Armor permanently break gear; Assassin Last Breath causes instant KO.",
     recovery: "conditional",
     spoilerGated: true,
   },
@@ -829,7 +893,7 @@ export const PRE_CUTOFF_GATES: readonly PreCutoffGateDef[] = [
     permanentGoalIds: ["cheney", "galmia-shoes", "thundrake", "dragon-force", "lv3-def-less"],
     turfShopTiers: [4, 5, 6],
     summary:
-      "Confirm Cheney (keep Snake Shield from #165), Galmia Shoes (Gotor Sands #2 3-Sands Treasure Hunt), finite Thundrake capture, and Dragon Force before entering Llednar & Mateus's two-part battle.",
+      "Confirm Cheney (keep Snake Shield from #165), Galmia Shoes (Gotor Sands #2 3-Sands Treasure Hunt), finite Thundrake capture, and Dragon Force before entering #018 Quiet Sands's two-part battle.",
   },
   {
     id: "gate-post-020",

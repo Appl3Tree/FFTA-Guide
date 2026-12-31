@@ -200,18 +200,42 @@ function setSafeKeyTrue(prev: Record<string, boolean>, key: string): Record<stri
 }
 
 function renderStrategyParagraph(paragraph: string, keyPrefix: string): React.ReactNode {
-  const parts = paragraph.split(/\*([^*]+)\*/g);
-  return parts.map((segment, index) =>
-    index % 2 === 1 ? (
-      <em key={`${keyPrefix}-em-${index}`} className="codex-ability">
-        {segment}
-      </em>
-    ) : (
-      <React.Fragment key={`${keyPrefix}-tx-${index}`}>
-        <LedgerText>{segment}</LedgerText>
-      </React.Fragment>
-    ),
-  );
+  const nodes: React.ReactNode[] = [];
+  const tokenPattern = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let idx = 0;
+  while ((match = tokenPattern.exec(paragraph)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(
+        <React.Fragment key={`${keyPrefix}-tx-${idx++}`}>
+          <LedgerText>{paragraph.slice(lastIndex, match.index)}</LedgerText>
+        </React.Fragment>,
+      );
+    }
+    if (match[1] !== undefined) {
+      nodes.push(
+        <strong key={`${keyPrefix}-st-${idx++}`} className="font-bold text-ink">
+          <LedgerText>{match[1]}</LedgerText>
+        </strong>,
+      );
+    } else if (match[2] !== undefined) {
+      nodes.push(
+        <em key={`${keyPrefix}-em-${idx++}`} className="codex-ability">
+          {match[2]}
+        </em>,
+      );
+    }
+    lastIndex = tokenPattern.lastIndex;
+  }
+  if (lastIndex < paragraph.length) {
+    nodes.push(
+      <React.Fragment key={`${keyPrefix}-tx-${idx}`}>
+        <LedgerText>{paragraph.slice(lastIndex)}</LedgerText>
+      </React.Fragment>,
+    );
+  }
+  return nodes;
 }
 
 function renderStrategyBlocks(strategy: string, mission: string | number): React.ReactNode {
@@ -228,14 +252,14 @@ function renderStrategyBlocks(strategy: string, mission: string | number): React
 }
 
 const LATE_STORY_TACTICAL_PREVIEW: Readonly<Record<number, string>> = {
-  17: "Party of 6 vs. mostly physical Bangaa & Humans plus one Bishop with Return Magic. Eliminate the Bishop first, then focus the Gladiator and Dragoon with magic.",
-  18: "Two-part battle: Battle 1 ends automatically after ~2 rounds via Red Card (rush thieves immediately for Bangaa Helm / Maximillian / Save the Queen). Battle 2: cast Protect & Shell, control Vampires (watch LV? S-Flare ones-digit levels), and focus-fire the Totema.",
-  19: "Party of 6 vs. all-Viera clan. Equip instant-KO protection against the Assassin (Shadowbind / Last Breath), disable the Sniper (Aim: Armor / Aim: Weapon) early, steal the Red Mage's Madu to remove Doublecast, and spread out against Summoner Madeen.",
-  20: "Two-part battle in a tight arena. Battle 1: watch Bonecrusher/Strikeback reactions, steal hidden Materia Blade from the Mog Knight and Life Crosier from the Alchemist (removes Death). Battle 2: solo Marche survival for 5 turns — keep maximum distance to avoid close-range Omega.",
-  21: "Split 3 units on each flank. Neutralize the Juggler (steal knife), ban Color Magic or Skills with Law Cards to cripple the Blue Mage and Giga Flare Sage, and avoid lining up against White Monk Earth Render.",
-  22: "Advance front-to-back: burst the Coeurl (Blaster petrify) first, check unit levels against Jawbreaker's LV3 Def-Less / LV5 Death, cleanse Big Malboro's Bad Breath, and capture the Thundrake if you still need it.",
-  23: "Hold short of the bridge vs. an all-Viera clan. Neutralize the fast Ninja-Tabi Assassin first (Last Breath), steal the rare Silver Coat from the Summoner before finishing the boss, and spread out against Madeen.",
-  24: "Finish Ezel's Reconciliation at Koringwood before entering Ambervale. Items stolen inside #024 are not kept on the clear save. Three consecutive battles: bring White Mage support; focus each boss instead of its summons; recheck the active bans immediately after Lawshift in the final battle.",
+  17: "Bring six units. Take out the Bishop first to stop enemy healing, but watch for Return Magic. Use spells on the Gladiator and Dragoon once the Bishop is down.",
+  18: "Send thieves forward right away if you want Bangaa Helm, Maximillian, or Save the Queen; a Red Card ends the first fight after about two rounds. In the second fight, cast Protect and Shell. A Vampire's LV? S-Flare hits units whose levels end in the same digit as its own. Keep the Vampires busy while you attack the boss.",
+  19: "Bring six units and equip gear that blocks instant knockouts. Take out the Assassin and stop the Sniper before Aim: Armor or Aim: Weapon can break your gear. Steal the Red Mage's Madu to take away Doublecast. Spread out so Madeen hits fewer allies.",
+  20: "In the first fight, watch for Bonecrusher and Strikeback. Steal the Mog Knight's hidden Materia Blade and take the Alchemist's Life Crosier to stop Death. In the second fight, keep Marche far away from Omega and survive five turns.",
+  21: "Put three units on each side. Steal the Juggler's knife early. Use a Law Card to ban Color Magic against the Blue Mage or Skills against the Sage's Giga Flare. Don't line up in front of the White Monk's Earth Render.",
+  22: "Defeat the Coeurl first so Blaster cannot turn anyone to stone. Check which units have levels divisible by 3 or 5 before moving toward the Jawbreaker. Keep someone ready to cure Bad Breath and capture the Thundrake if you still need one.",
+  23: "Stop just short of the bridge and let the enemy come to you. Take out the fast Assassin before she can use Last Breath, and stay spread out against Madeen. Steal the Summoner's Silver Coat before you beat the boss.",
+  24: "Finish Ezel's Reconciliation at Koringwood before going to Ambervale. Bring a White Mage for three fights in a row and focus on each boss rather than its helpers. When the Laws change during the last fight, check the new bans before taking another action.",
 };
 
 type Row = Record<string, unknown>;
@@ -1056,7 +1080,7 @@ const BlueMagicRow = memo(function BlueMagicRow({
           {isChecked ? (
             <details className="mt-1">
               <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
-                Show spell sources &amp; enemy dossier
+                Show spell sources &amp; enemy info
               </summary>
               <div className="mt-1">{body}</div>
             </details>
@@ -1293,7 +1317,7 @@ function SpecialMissionSection({ ids, storyCompleted }: { ids?: readonly string[
   return (
     <details className="folio-recess p-3" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary className="min-h-10 cursor-pointer py-2 font-display text-sm font-bold text-ink">
-        Unnumbered &amp; Judge Missions
+        Extra Missions
       </summary>
       {missions && (
         <div className="space-y-3">
@@ -1398,7 +1422,7 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
           {isChecked ? (
             <details className="mt-1">
               <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
-                Show completed mission details &amp; dossiers
+                Show completed mission details &amp; enemy info
               </summary>
               <div className="mt-1">{detailsBody}</div>
             </details>
@@ -1418,6 +1442,7 @@ const SideMissionRow = memo(function SideMissionRow({
   acqMask,
   setCheck,
   chronologicallyAvailable,
+  showMonsterSystems = true,
 }: {
   num: number;
   mission: QuestRef | undefined;
@@ -1425,6 +1450,7 @@ const SideMissionRow = memo(function SideMissionRow({
   acqMask: string;
   setCheck: (key: string, next?: boolean) => void;
   chronologicallyAvailable: boolean;
+  showMonsterSystems?: boolean;
 }) {
   const inputId = useId();
   const storeKey = questKeyByNumber.get(num) ?? keyify(`quest-global:${num}`);
@@ -1457,7 +1483,11 @@ const SideMissionRow = memo(function SideMissionRow({
         <BulletList l="Enemies" a={mission.enemies} />
         {mission.strategy && renderStrategyBlocks(mission.strategy, num)}
         <Suspense fallback={null}>
-          <LazyMissionEnemyDossiers enemies={mission.enemies} missionNumber={num} />
+          <LazyMissionEnemyDossiers
+            enemies={mission.enemies}
+            missionNumber={num}
+            showMonsterSystems={showMonsterSystems}
+          />
           <LazyMissionEquipmentDossiers items={itemDossierNames} title="Items & Rewards" />
           <LazyMissionJobDossiers reqJob={mission.req_job} forbiddenJob={mission.forbidden_job} />
         </Suspense>
@@ -1521,7 +1551,7 @@ const SideMissionRow = memo(function SideMissionRow({
               {isChecked ? (
                 <details className="mt-1">
                   <summary className="inline-flex min-h-9 cursor-pointer items-center text-sm font-semibold text-cobalt underline underline-offset-3 dark:text-gold">
-                    Show completed mission details &amp; dossiers
+                    Show completed mission details &amp; enemy info
                   </summary>
                   <div className="mt-1">{missionBody}</div>
                 </details>
@@ -1539,13 +1569,6 @@ const SideMissionRow = memo(function SideMissionRow({
     </li>
   );
 });
-
-const titleCase = (value: string) =>
-  value
-    .replace(/[-_]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 const formatProgressKey = (key: string): ProgressKeyLabel => {
   const blue = BLUE_MAGIC_REF.find((entry) => blueKeyByName.get(entry.name) === key);
@@ -1593,8 +1616,7 @@ const formatProgressKey = (key: string): ProgressKeyLabel => {
     }
   }
 
-  const [category = "Progress", ...rest] = key.split("-");
-  return { category: titleCase(category), item: titleCase(rest.join(" ") || key) };
+  return { category: "Checklist", item: "Other saved item" };
 };
 
 const AFFECTION_RANGES = [
@@ -1945,12 +1967,14 @@ const FFTAProgressionGuide: React.FC = () => {
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setBackupFeedback({
         tone: "ok",
-        text: "Exported progress backup to ffta_progress_backup.json.",
+        text: "Saved your progress backup file.",
       });
     } catch (error) {
       setBackupFeedback({
         tone: "error",
-        text: error instanceof Error ? error.message : "Could not export save file.",
+        text: error instanceof Error && error.message === "Save file exceeds maximum key count"
+          ? "There are too many entries to save a backup file. Close some sections and try again."
+          : "Could not save your backup file. Please try again.",
       });
     }
   };
@@ -1962,13 +1986,14 @@ const FFTAProgressionGuide: React.FC = () => {
     const startUid = activeUidRef.current;
     try {
       if (file.size > MAX_SAVE_BYTES) {
-        throw new Error("Save file exceeds the 1 MB backup size limit.");
+        setBackupFeedback({ tone: "error", text: "Choose a backup file that is 1 MB or smaller." });
+        return;
       }
       const text = await file.text();
       if (activeUidRef.current !== startUid) {
         setBackupFeedback({
           tone: "error",
-          text: "Account changed while reading the backup file. Please retry loading the file.",
+          text: "Your account changed while reading the backup file. Please try loading it again.",
         });
         return;
       }
@@ -1980,13 +2005,16 @@ const FFTAProgressionGuide: React.FC = () => {
         applyImportedSave(file.name, parsed);
       }
     } catch (error) {
-      setBackupFeedback({
-        tone: "error",
-        text:
-          error instanceof Error
-            ? `Failed to load save file: ${error.message}`
-            : "Failed to load save file.",
-      });
+      const message = error instanceof Error ? error.message : "";
+      let text = "Could not read the backup file. Try choosing it again.";
+      if (error instanceof SyntaxError || message.startsWith("Invalid save format")) {
+        text = "This file is not a valid backup for this guide.";
+      } else if (message === "Save file exceeds maximum allowed size (1 MiB)") {
+        text = "Choose a backup file that is 1 MB or smaller.";
+      } else if (message === "Save file exceeds maximum key count") {
+        text = "Could not load the backup file because it has too many entries.";
+      }
+      setBackupFeedback({ tone: "error", text });
     } finally {
       input.value = "";
     }
@@ -2236,7 +2264,7 @@ const FFTAProgressionGuide: React.FC = () => {
           <div className="gba-bar-header">
             <span className="inline-flex items-center gap-2">
               <GranGrimoireIcon className="h-4 w-4 shrink-0" />
-              <span>Gran Grimoire · Cyril Pub Ledger</span>
+              <span>Gran Grimoire · Cyril Pub Guide</span>
             </span>
             <span className="hidden sm:inline">GBA 100% Clan &amp; Law Codex · #001–#300</span>
           </div>
@@ -2254,13 +2282,12 @@ const FFTAProgressionGuide: React.FC = () => {
             <div className="grimoire-spread-left flex flex-col justify-between gap-3.5">
               <div>
                 <p className="font-mono text-xs font-medium uppercase tracking-widest text-cobalt dark:text-gold">
-                  Folio Overview · Snows of St. Ivalice to Ambervale
+                  Guide Overview · Snows of St. Ivalice to Ambervale
                 </p>
                 <p className="mt-1.5 text-base leading-relaxed text-ink">
                   Track all <span className="ledger-number font-semibold text-gold">#001–#300</span>{" "}
-                  Pub Missions, permanent Judge Law &amp; steal cutoffs, Blue Magic, Monster Bank
-                  captures, AstroBlue&apos;s Perfect Ivalice map, and the full Reference
-                  Encyclopedia.
+                  Pub Missions, permanent missables and steal cutoffs, Blue Magic, Monster Bank
+                  captures, the Perfect Ivalice world map, and the full Reference Encyclopedia.
                 </p>
               </div>
 
@@ -2290,7 +2317,7 @@ const FFTAProgressionGuide: React.FC = () => {
               className="grimoire-spread-right flex flex-col justify-center gap-2"
             >
               <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-ink-soft">
-                Pub Command · Select Folio
+                Pub Command · Select Section
               </span>
               <button
                 type="button"
@@ -2345,12 +2372,12 @@ const FFTAProgressionGuide: React.FC = () => {
           <div className="gba-bar-footer" aria-hidden="true" />
         </section>
 
-        {/* Clan Ledger Backup Toolbar */}
+        {/* Progress Backup Toolbar */}
         <div className="folio-recess mt-3 flex flex-col gap-2 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
             <ClanCrestIcon className="h-4 w-4 shrink-0 text-cobalt dark:text-gold" />
             <span className="font-display text-xs font-bold uppercase tracking-wider text-cobalt dark:text-gold">
-              Cyril Pub Clan Ledger
+              Save &amp; Backup Progress
             </span>
             <span aria-hidden="true" className="text-ink-soft">·</span>
             <span className="font-mono text-xs font-medium text-ink-soft">
@@ -2365,7 +2392,7 @@ const FFTAProgressionGuide: React.FC = () => {
               className="clan-btn-secondary text-sm"
             >
               <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Save Progress</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -2373,7 +2400,7 @@ const FFTAProgressionGuide: React.FC = () => {
               className="clan-btn-secondary text-sm"
             >
               <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Load Progress</span>
+              <span>Load Backup File</span>
             </button>
             <input
               ref={loadInputRef}
@@ -2543,14 +2570,14 @@ const FFTAProgressionGuide: React.FC = () => {
                     onClick={() => navigateToBlock(nextCutoffSummary.evaluation.gate.routeStopKey)}
                     className="clan-btn shrink-0"
                   >
-                    <span>Inspect Gate</span>
+                    <span>Review Cutoff</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
               ) : (
                 <div data-tone="emerald" className="gate-safe-banner text-sm">
                   <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>All Pre-Cutoff Gates for {playstyleMeta.shortLabel} are cleared — Safe to Advance!</span>
+                  <span>No remaining cutoffs on the {playstyleMeta.shortLabel} checklist.</span>
                 </div>
               )}
             </section>
@@ -2559,33 +2586,33 @@ const FFTAProgressionGuide: React.FC = () => {
             {!focusMode && (
               <div className="folio-recess flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-base text-ink">
-                  Check off tasks as you play — enemy dossiers, town shop tiers, boss quick-cards,
-                  and cutoff gates open right inside each mission folio.
+                  Check off tasks as you play — enemy info, town shop upgrades, boss quick-cards,
+                  and cutoff checklists open right inside each mission section.
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                   <span data-tone="red" className="law-badge">Permanent — Gone Forever</span>
-                  <span data-tone="copper" className="law-badge">Finite / Layout</span>
-                  <span data-tone="emerald" className="law-badge">Repeatable / Recoverable</span>
+                  <span data-tone="copper" className="law-badge">Limited Chances</span>
+                  <span data-tone="emerald" className="law-badge">Available Again Later</span>
                 </div>
               </div>
             )}
 
-            {/* Section 1: Global Clan Reference Ledgers (tucked away during Focus Mode) */}
+            {/* Section 1: Global Clan Reference Lists (tucked away during Focus Mode) */}
             {!focusMode && (
             <>
             <div className="space-y-3">
               <div className="section-plate">
                 <span className="section-plate-crest">
                   <GranGrimoireIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>Folio I</span>
+                  <span>Part I</span>
                 </span>
-                <h2 className="text-lg font-bold text-ink">Clan Reference Ledgers</h2>
+                <h2 className="text-lg font-bold text-ink">Clan Reference Lists</h2>
               </div>
               <div className="grid grid-cols-1 gap-3">
             <Panel
               id="global-blue-panel"
               title="Blue Magic Reference"
-              subtitle="Equip the Blue Mage support ability Learning (Blue Saber, 400 AP) on any Human job to learn all 20 spells."
+              subtitle="Find where to learn each of the 20 spells."
               icon={<BlueMagicIcon className="h-4 w-4" />}
               border={TRACKER_PALETTE[TRACKER_COLOR.blueMagic].border}
               buttonColor={TRACKER_PALETTE[TRACKER_COLOR.blueMagic].button}
@@ -2603,6 +2630,9 @@ const FFTAProgressionGuide: React.FC = () => {
                 </div>
               }
             >
+              <p className="mb-2 text-sm text-ink-soft">
+                Teach a Blue Mage Learning (Blue Saber, 400 AP), then equip it on any Human to learn the spells.
+              </p>
               <ul className="space-y-2">
                 {BLUE_MAGIC_REF.map((entry) => (
                   <BlueMagicRow
@@ -2758,10 +2788,10 @@ const FFTAProgressionGuide: React.FC = () => {
               <div className="section-plate">
                 <span className="section-plate-crest">
                   <LawCardsIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>Folio II</span>
+                  <span>Part II</span>
                 </span>
                 <h2 className="text-lg font-bold text-ink">
-                  Judge&apos;s Law &amp; Missable Acquisition Ledgers
+                  Missables &amp; Rare Gear Checklists
                 </h2>
               </div>
               <div className="grid grid-cols-1 gap-3">
@@ -2873,7 +2903,7 @@ const FFTAProgressionGuide: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <span className="section-plate-crest">
                     <IvaliceCompassIcon className="h-3.5 w-3.5 shrink-0" />
-                    <span>{focusMode ? "Focus Step" : "Folio III"}</span>
+                    <span>{focusMode ? "Focus Step" : "Part III"}</span>
                   </span>
                   <h2 className="text-lg font-bold text-ink">
                     {focusMode
@@ -2922,7 +2952,7 @@ const FFTAProgressionGuide: React.FC = () => {
               {playstyle === "story" && !focusMode && (
                 <div data-tone="blue" className="folio-recess flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-sm text-ink">
                   <span>
-                    <strong>Story / Casual · Zero Missables</strong> tracks the 24 story battles and
+                    <strong>Story &amp; Missables</strong> tracks the 24 story missions and
                     permanent missables. Map placements, shops, and cutoff warnings stay in the route.
                   </span>
                   <button
@@ -3024,7 +3054,7 @@ const FFTAProgressionGuide: React.FC = () => {
                             >
                               {stopCutoffEval.isSafeToAdvance
                                 ? "Safe to Advance"
-                                : `Gate: ${stopCutoffEval.remainingItems.length} left`}
+                                : `Cutoff: ${stopCutoffEval.remainingItems.length} left`}
                             </Tag>
                           )}
                           {stopShopWindows.length > 0 && (
@@ -3138,11 +3168,13 @@ const FFTAProgressionGuide: React.FC = () => {
                                       </h4>
                                       {q && (
                                         <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-soft">
-                                          <span data-tone="gold" className="law-badge">
-                                            {q.type}
-                                          </span>
+                                          {num >= 0 && (
+                                            <span data-tone="gold" className="law-badge">
+                                              {q.type}
+                                            </span>
+                                          )}
                                           {q.location && <span>Location: {q.location}</span>}
-                                          {q.difficulty && <span>· Difficulty: {q.difficulty}</span>}
+                                          {q.difficulty && <span>{num >= 0 || q.location ? "· " : ""}Difficulty: {q.difficulty}</span>}
                                           {q.cost && <span>· Base fee: {q.cost}</span>}
                                         </div>
                                       )}
@@ -3242,7 +3274,7 @@ const FFTAProgressionGuide: React.FC = () => {
                                       {num === 24 && gateLateStoryPlot ? (
                                         <details className="folio-recess mt-2.5 p-2.5">
                                           <summary className="inline-flex min-h-10 cursor-pointer items-center font-display text-xs font-bold uppercase tracking-wider text-cobalt underline underline-offset-3 dark:text-gold">
-                                            Reveal #024 enemy &amp; final-boss dossiers
+                                            Reveal #024 enemy &amp; final-boss info
                                           </summary>
                                           <div className="mt-2">
                                             <Suspense fallback={null}>
@@ -3288,8 +3320,12 @@ const FFTAProgressionGuide: React.FC = () => {
                         {b.placements && b.placements.length > 0 && (
                           <Panel
                             headingLevel="h4"
-                            title="World Map Placements (AstroBlue's Perfect Ivalice)"
-                            subtitle="Place new symbols on these numbered slots to unlock Galmia Shoes, Mindu Gem, Materia Blade, Gastra Bow, and Zeus Mace in one save."
+                            title="World Map Placements (Perfect Ivalice)"
+                            subtitle={
+                              b.key === "pre-001"
+                                ? "Place each new map symbol on its numbered slot below. Surrounding a spot with matching terrain types triggers bonus Treasure Hunts for rare gear."
+                                : "Place new symbols on these numbered slots to unlock Galmia Shoes, Mindu Gem, Materia Blade, Gastra Bow, and Zeus Mace in one save."
+                            }
                             icon={<IvaliceCompassIcon className="h-4 w-4" />}
                             border={TRACKER_PALETTE[TRACKER_COLOR.mapPlacements].border}
                             buttonColor={TRACKER_PALETTE[TRACKER_COLOR.mapPlacements].button}
@@ -3329,9 +3365,7 @@ const FFTAProgressionGuide: React.FC = () => {
                               </div>
                               {hasNonSchematicSlot && (
                                 <p data-tone="violet" className="law-badge w-full py-2 font-serif text-sm">
-                                  This chapter places a slot outside the 15-node Treasure Hunt hubs
-                                  below — the full 26-slot numbered map is expanded underneath for
-                                  exact slot placement.
+                                  This location is not on the Treasure Hunt map. Use the full 26-slot map below to find where it goes.
                                 </p>
                               )}
                               <PerfectIvaliceSvg highlightSlots={highlightSlots} />
@@ -3467,6 +3501,7 @@ const FFTAProgressionGuide: React.FC = () => {
                                   acqMask={missionAcquisitionMask(num, checked)}
                                   setCheck={setCheck}
                                   chronologicallyAvailable={chapterMissionSet.has(num)}
+                                  showMonsterSystems={b.key !== "post-001"}
                                 />
                               ))}
                             </ul>
@@ -3582,7 +3617,7 @@ const FFTAProgressionGuide: React.FC = () => {
                         }
                         className="law-badge justify-center py-1"
                       >
-                        Gate Open: {focusedStopGateEval.remainingItems.length} left
+                        Cutoff: {focusedStopGateEval.remainingItems.length} left
                       </span>
                     )}
                     <button
@@ -3621,8 +3656,8 @@ const FFTAProgressionGuide: React.FC = () => {
           <div className="space-y-4">
             <p className="text-base text-ink-soft">
               {user
-                ? "Because you are signed in to cloud sync, confirming this import will replace your synced cloud progress as well."
-                : "This replaces your current browser progress with the imported backup file."}
+                ? "Because you are signed in to your cloud account, loading this backup file will replace your synced cloud progress too."
+                : "This replaces the progress saved on this device with your backup file."}
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
@@ -3651,13 +3686,13 @@ const FFTAProgressionGuide: React.FC = () => {
         open={clearDialogOpen}
         onClose={() => setClearDialogOpen(false)}
         title="Clear Saved Progress?"
-        description="This removes all checked missions, Blue Magic, captures, acquisition goals, and expanded panel states saved in this browser."
+        description="This removes all checked missions, Blue Magic, captures, rare gear goals, and open section settings saved on this device."
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4">
           <p className="text-base text-ink-soft">
-            Consider exporting a backup first. If you are signed in to cloud sync, clearing local
-            progress will also sync the empty checklist unless you sign out first.
+            Consider saving a backup file first. If you are signed in to your cloud account, clearing
+            this checklist will also clear your synced cloud progress unless you sign out first.
           </p>
           <div className="flex items-center justify-end gap-2">
             <button

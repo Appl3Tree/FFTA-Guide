@@ -40,8 +40,9 @@ const ALERT_META: Record<
   RouteAlertCategory,
   { label: string; defaultTone: "red" | "copper" | "blue" | "emerald" | "teal" | "gold" }
 > = {
+  guide: { label: "New Mechanic", defaultTone: "blue" },
   steal: { label: "Steal Alert", defaultTone: "teal" },
-  law: { label: "Law / Jagd Alert", defaultTone: "gold" },
+  law: { label: "Law Alert", defaultTone: "gold" },
   "blue-magic": { label: "Blue Magic Setup", defaultTone: "blue" },
   capture: { label: "Monster Bank Capture", defaultTone: "emerald" },
   recruit: { label: "Recruit Alert", defaultTone: "red" },
@@ -89,7 +90,7 @@ export const InlineRouteAlerts = memo(function InlineRouteAlerts({
                 )}
                 <span>{meta.label}</span>
               </span>
-              <RecoveryBadge status={alert.recovery} compact />
+              {alert.recovery && <RecoveryBadge status={alert.recovery} compact />}
               <span className="font-display text-sm font-bold text-ink">
                 <LedgerText>{alert.title}</LedgerText>
               </span>
@@ -548,8 +549,8 @@ export const PreCutoffGateCard = memo(function PreCutoffGateCard({
               {isSafeToAdvance
                 ? "Safe to Advance"
                 : gate.isHardPointOfNoReturn
-                  ? "Point of No Return Gate"
-                  : "Before You Leave Gate"}
+                  ? "Point of No Return"
+                  : "Cutoff Check"}
             </span>
             <span className="font-mono text-xs font-medium text-ink-soft">
               {checkedItems.length}/{totalCount} cleared

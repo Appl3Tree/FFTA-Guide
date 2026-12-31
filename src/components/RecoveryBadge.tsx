@@ -11,18 +11,18 @@ const RECOVERY_META: Record<
     tone: "red",
   },
   conditional: {
-    label: "Finite / Layout — Limited Backup",
-    shortLabel: "Finite / Layout Backup",
+    label: "Limited Chances",
+    shortLabel: "Limited Chances",
     tone: "copper",
   },
   recoverable: {
-    label: "Repeatable / Recoverable",
-    shortLabel: "Repeatable / Recoverable",
+    label: "Available Again Later",
+    shortLabel: "Available Again Later",
     tone: "emerald",
   },
   "not-saved": {
-    label: "Not Retained on Postgame Save",
-    shortLabel: "Not Saved Postgame",
+    label: "Not Kept After the Story",
+    shortLabel: "Not Kept After the Story",
     tone: "red",
   },
 };

@@ -1091,7 +1091,7 @@ export function EncyclopediaView({
         <p className="text-ink-soft">
           {hiddenLateBossCount > 0
             ? `${hiddenLateBossCount} final-battle ${hiddenLateBossCount === 1 ? "entry is" : "entries are"} concealed to avoid story spoilers.`
-            : "Final-battle boss dossiers stay concealed until Mission #024 is complete or revealed."}
+            : "Final-battle boss guides stay concealed until Mission #024 is complete or revealed."}
         </p>
       </div>
       <button

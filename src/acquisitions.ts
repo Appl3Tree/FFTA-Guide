@@ -95,7 +95,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Monster Bank",
     missable: ["Goblin"],
     warning: "Blue Goblins disappear once their finite missions are completed.",
-    note: "Capture ASAP in A Lost Ring (#049), Snow in Lutia (#044), White Flowers (#055), Village Hunt (#037), or Tower Ruins (#032). Herb Picking (#001) also has Goblins before Hunter and Blue Mage are available.",
+    note: "Capture early in A Lost Ring (#049), Snow in Lutia (#044), White Flowers (#055), Village Hunt (#037), or Tower Ruins (#032). Herb Picking (#001) also has Goblins before Hunter and Blue Mage are available.",
     mission: [49, 44, 55, 37, 32],
   },
   {
@@ -103,7 +103,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Blue Magic",
     missable: ["Goblin Punch"],
     warning: "Blue Goblins disappear once their finite missions are completed.",
-    note: "Learn ASAP in Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), or A Lost Ring (#049). White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, Herb Picking (#001) occurs pre-Blue Mage, and the Paladin in The Dark Blade (#097) is an unreliable one-time edge case.",
+    note: "Learn early in Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), or A Lost Ring (#049). White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, Herb Picking (#001) occurs before Blue Mage is available, and the Paladin in The Dark Blade (#097) is an unreliable one-time fight.",
     mission: [49, 44, 37, 32],
   },
   {
@@ -111,7 +111,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Monster Bank",
     missable: ["Thundrake"],
     warning: "Thundrakes disappear once their finite missions are completed.",
-    note: "Capture ASAP in Pale Company (#011), Wyrms Awaken (#102), A Dragon's Aid (#066), Ruby Red (#031), or To Ambervale (#022). Thundrakes in Wind Sigil (#079), Magewyrm (#034), and The Worldwyrm (#088) wear class ribbons and cannot be captured.",
+    note: "Capture early in Pale Company (#011), Wyrms Awaken (#102), A Dragon's Aid (#066), Ruby Red (#031), or To Ambervale (#022). Thundrakes in Wind Sigil (#079), Magewyrm (#034), and The Worldwyrm (#088) wear class ribbons and cannot be captured.",
     mission: [11, 102, 66, 31, 22],
   },
   {
@@ -714,7 +714,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
   },
   "free-bervenia-087": {
     instruction: "Save before Free Bervenia! (#087), then complete the mission.",
-    note: "Some players report that failing this mission keeps it from returning; keeping a backup save avoids any risk.",
+    note: "If the mission fails, reload your save and try again rather than waiting for another posting.",
   },
   "full-life-ability": {
     note: "Convenient early steal; also learnable from Nirvana Staff in repeatable Type 7 rewards (#043, #116, #118).",
@@ -779,7 +779,6 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
   },
   littlevilli: {
     instruction: "Recruit Littlevilli during Clan League (#043). If the random join offer does not appear, replay the mission.",
-    details: ["In-game name is also seen spelled Littlevili."],
   },
   longbarrel: {
     note: "Great early gun; also guaranteed at Appraise Lv. 25 and in repeatable Type 6 rewards (#057, #117, #119, #236).",
@@ -1095,7 +1094,7 @@ const assessments: Record<string, Assessment> = {
   // --- Conditional / Caution (Legacy + Upgraded Finite Map-Layout Steals) ---
   pallanza: assessment("conditional", "recoverable", "recommended", "verified", "Carry Wyrmstone (from #031 Ruby Red) into any mission that does not consume it.", ["A Dragon's Aid (#066) marks Wyrmstone UNUSED, so #066 does not consume it.", "Fast dispatch missions are the quickest way to trigger Pallanza's join offer; just do not discard Wyrmstone."], ["Carry Wyrmstone into any non-consuming mission until Pallanza offers to join."], "Corrects the old warning that #066 consumes Wyrmstone; still retain Wyrmstone until recruited.", ["quest", "chars", "guild"]),
   ritz: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Mortal Snow (requires #107 Old Friends); re-recruitable via Ritz's Offer in Kingmoon.", ["Keep at least one open clan slot (< 24 members) when finishing Mortal Snow.", "No verified link exists between Ritz's recruitment and Reconciliation."], ["Re-recruitable in Kingmoon via Ritz's Offer (re-joining also gives fresh copies of her gear)."], "Recoverable postgame recruit; main failure mode is a full 24-member clan.", ["chars", "quest", "guild"]),
-  babus: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Left Behind -> enter a town -> immediately accept With Babus before wandering.", ["Do not finish Left Behind and A Maiden's Cry together. Keep an open clan slot.", "Save the Stuffed Bear reward for Memories before clearing A Maiden's Cry if you want to replay the ending."], ["Doned Here! (Bardmoon) can re-recruit Babus after With Babus."], "Postgame recruit with a recurring re-recruitment dispatch.", ["chars", "quest", "guild"]),
+  babus: assessment("conditional", "recoverable", "recommended", "verified", "Postgame: finish Left Behind, enter a town, and immediately accept With Babus before wandering.", ["Do not finish Left Behind and A Maiden's Cry together. Keep an open clan slot.", "Save the Stuffed Bear reward for Memories before clearing A Maiden's Cry if you want to replay the ending."], ["Doned Here! (Bardmoon) can re-recruit Babus after With Babus."], "Postgame recruit with a recurring re-recruitment dispatch.", ["chars", "quest", "guild"]),
   shara: assessment("conditional", "recoverable", "recommended", "verified", "Postgame A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.", ["Complete With Babus first. Clearing this dispatch closes the Memories replay branch."], ["Recurring Huntmoon mission A Maiden's Cry also re-recruits Shara if missed or dismissed."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
   cid: assessment("conditional", "conditional", "recommended", "verified", "Complete all 300 numbered missions, visit Bervenia Palace, and finish Cleanup Time (#J01).", ["All 300 numbered missions are solo-completable without linking.", "Avoid discarding required mission items needed to unlock numbered quests."], ["Once recruited, Cid is re-recruitable via Cid's Mission."], "Depends on finishing all 300 numbered missions.", ["quest", "chars", "guild"]),
   "r4-anti-law": assessment("conditional", "conditional", "recommended", "verified", "Trade a Phoenix Down during Resistance (#106) negotiation to receive R4 Antilaw.", ["Winning Resistance (#106) by combat yields R3 Antilaw instead.", "R4 Antilaw is a consumable card (not unique permanent equipment)."], ["One-time negotiation reward in #106; higher-rank Antilaw cards exist in later missions and Ezel's shop."], "Depends on choosing negotiation over combat in #106.", ["quest", "wiki"]),
@@ -1124,7 +1123,7 @@ const assessments: Record<string, Assessment> = {
   "calling-gun": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #053; guaranteed fixed reward from #284.", ["Very Rare early steal on the Gunner in Flesh & Bones (#053)."], ["Guaranteed fixed mission reward from #284."], "Guaranteed fixed mission reward.", ["guild", "quest", "prizes"]),
   "cheer-staff": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #017 and #019; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also stealable in recurring Clan League (#043B/C) and Clan Law (#090)."], ["Repeatable Type 6 rewards (#057, #117, #119, #236) and recurring Clan League (#043)."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
   "chill-rod": assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early steals in #045 (hidden) and #061; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Stealing in #045 or #061 avoids random-pool grinding."], ["Repeatable Type 6 mission rewards (#057 Prison Break, #117 Water City, #119 A Barren Land, #236 One More Tail)."], "Verified repeatable Type 6 pool; early steal remains strongly recommended.", ["guild", "prizes", "quest"]),
-  cinqueda: assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early hidden steal in #009; guaranteed at Negotiation Lv. 30.", ["Canonical in-game name is Cinquedea (teaches Steal: Ability).", "Also via 2 Woods + 2 Sands Treasure Hunt (+FFDD) or Catch (Lv. 35–39)."], ["Guaranteed Negotiation Lv. 30 prize, 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39)."], "Guaranteed Clan Skill prize; early steal gives Steal: Ability much sooner.", ["guild", "mech", "wiki"]),
+  cinqueda: assessment("recommended", "recoverable", "strongly-recommended", "verified", "Early hidden steal in #009; guaranteed at Negotiation Lv. 30.", ["In-game name is Cinquedea (teaches Steal: Ability).", "Also via 2 Woods + 2 Sands Treasure Hunt (+FFDD) or Catch (Lv. 35–39)."], ["Guaranteed Negotiation Lv. 30 prize, 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39)."], "Guaranteed Clan Skill prize; early steal gives Steal: Ability much sooner.", ["guild", "mech", "wiki"]),
   "dark-gear": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #012 and #082; recurring Clan League (#043D) and roaming clans.", ["Also stealable in #059, #096, #J03, and #J06."], ["Recurring Clan League (#043D), roaming clans, #059, #096, #J03, #J06."], "Verified renewable via recurring battles and roaming clans.", ["guild", "quest"]),
   "femme-fatale": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal from Ritz in #023; Ritz's starting gear (re-recruitable).", ["Dismissing and re-recruiting Ritz via Ritz's Offer yields fresh copies."], ["Ritz's starting gear (re-recruitable via Ritz's Offer)."], "Infinitely recoverable via Ritz.", ["guild", "chars"]),
   "full-life-ability": assessment("recommended", "recoverable", "recommended", "verified", "Early steal from White Mage in #019; learnable from Nirvana Staff (repeatable Type 7).", ["Nirvana Staff teaches Full-Life and appears in repeatable Type 7 mission rewards (#043, #116, #118)."], ["Learn from Nirvana Staff (repeatable Type 7: #043, #116, #118)."], "Verified renewable via Nirvana Staff.", ["guild", "prizes", "mech"]),

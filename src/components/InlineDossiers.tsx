@@ -21,6 +21,7 @@ export type MissionEnemyDossiersProps = {
   enemies?: readonly string[];
   enemy?: string;
   missionNumber?: number;
+  showMonsterSystems?: boolean;
   className?: string;
 };
 
@@ -29,6 +30,7 @@ type MatchedEnemy = {
   countTag?: string;
   capturable: boolean;
   blueMagic?: BestiaryEntry["blueMagic"];
+  hidePreUnlockSystems?: boolean;
 };
 
 const missionEnemyExceptions: Readonly<Record<number, { id: string; noCapture?: true; noBlueMagic?: true }>> = {
@@ -55,9 +57,13 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
   countTag,
   capturable,
   blueMagic,
+  hidePreUnlockSystems = false,
 }: MatchedEnemy) {
   const [isOpen, setIsOpen] = useState(false);
-  const blowup = blueMagic ? /\bblowup\b/i.test(blueMagic.spell) : false;
+  const showBlueMagic = !hidePreUnlockSystems ? blueMagic : undefined;
+  const showCapturable = !hidePreUnlockSystems && capturable;
+  const showMissable = !hidePreUnlockSystems ? entry.missableWarning : undefined;
+  const blowup = showBlueMagic ? /\bblowup\b/i.test(showBlueMagic.spell) : false;
 
   return (
     <details
@@ -78,17 +84,17 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
               {CATEGORY_LABEL[entry.category]}
             </span>
           )}
-          {capturable && (
+          {showCapturable && (
             <span data-tone="emerald" className="law-badge">
               Capturable
             </span>
           )}
-          {blueMagic && (
+          {showBlueMagic && (
             <span data-tone="blue" className="law-badge">
-              Blue: {blueMagic.spell}
+              Blue: {showBlueMagic.spell}
             </span>
           )}
-          {entry.missableWarning && (
+          {showMissable && (
             <span data-tone="red" className="law-badge">
               Missable
             </span>
@@ -114,10 +120,12 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
                 <strong className="font-serif text-ink">Evade:</strong> {entry.evade}
               </span>
             )}
-            <span>
-              <strong className="font-serif text-ink">Capture:</strong>{" "}
-              {capturable ? "Yes (Hunter)" : "No"}
-            </span>
+            {!hidePreUnlockSystems && (
+              <span>
+                <strong className="font-serif text-ink">Capture:</strong>{" "}
+                {showCapturable ? "Yes (Hunter)" : "No"}
+              </span>
+            )}
           </div>
 
           {(entry.weaknesses.length > 0 ||
@@ -148,18 +156,18 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
             </div>
           )}
 
-          {blueMagic && (
+          {showBlueMagic && (
             <div data-tone="blue" className="rounded-[4px] border border-[#9db7ed] bg-[#f6f9ff] p-2.5 dark:border-[#2a487f] dark:bg-[#111e38]">
               <div className="flex flex-wrap items-center gap-1.5">
                 <BlueMagicIcon className="h-4 w-4 shrink-0 text-cobalt" />
                 <span className="font-bold text-[#153482] dark:text-[#dbeafe]">
-                  Blue Magic: {blueMagic.spell}
+                  Blue Magic: {showBlueMagic.spell}
                 </span>
                 {blowup ? (
                   <span data-tone="red" className="law-badge">
                     Natural Cast Only
                   </span>
-                ) : blueMagic.requiresControl ? (
+                ) : showBlueMagic.requiresControl ? (
                   <span data-tone="blue" className="law-badge">
                     Beastmaster Control
                   </span>
@@ -169,9 +177,9 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
                   </span>
                 )}
               </div>
-              {blueMagic.note ? (
+              {showBlueMagic.note ? (
                 <p className="mt-1 leading-relaxed text-[#153482] dark:text-[#dbeafe]">
-                  {blueMagic.note}
+                  {showBlueMagic.note}
                 </p>
               ) : blowup ? (
                 <p className="mt-1 leading-relaxed text-[#153482] dark:text-[#dbeafe]">
@@ -190,26 +198,26 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
             </div>
           )}
 
-          {entry.abilities.length > 0 && (
+          {entry.abilities.length > 0 && !hidePreUnlockSystems && (
             <div>
               <span className="font-semibold text-ink">
                 Abilities:{" "}
               </span>
-              <span>{(blueMagic || !entry.blueMagic
+              <span>{(showBlueMagic || !entry.blueMagic
                 ? entry.abilities
                 : entry.abilities.filter((ability) => ability !== entry.blueMagic?.spell)
               ).join(", ")}</span>
             </div>
           )}
 
-          {entry.missableWarning && (
+          {showMissable && (
             <div data-tone="red" className="law-badge w-full items-start py-1.5 font-serif text-sm">
               <LawCardsIcon className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{entry.missableWarning}</span>
+              <span>{showMissable}</span>
             </div>
           )}
 
-          {entry.tacticalTip && (
+          {entry.tacticalTip && !(hidePreUnlockSystems && entry.id === "sprite") && (
             <p className="rounded-[3px] border-l-3 border-gold bg-folio-alt px-2.5 py-1.5 leading-relaxed text-ink">
               <strong className="text-gold">Tactical Tip:</strong>{" "}
               {entry.tacticalTip}
@@ -225,11 +233,16 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
   enemies,
   enemy,
   missionNumber,
+  showMonsterSystems,
   className = "",
 }: MissionEnemyDossiersProps) {
   const matched = useMemo<MatchedEnemy[]>(() => {
     const seen = new Map<string, MatchedEnemy>();
     const exception = missionNumber === undefined ? undefined : missionEnemyExceptions[missionNumber];
+    const hidePreUnlockSystems =
+      showMonsterSystems !== undefined
+        ? !showMonsterSystems
+        : missionNumber !== undefined && missionNumber <= 1;
     const collect = (raw: string) => {
       const entry = lookupBestiaryByEnemyString(raw);
       if (!entry) return;
@@ -243,6 +256,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
           countTag,
           capturable: entry.capturable && !rule?.noCapture,
           blueMagic: rule?.noBlueMagic ? undefined : entry.blueMagic,
+          hidePreUnlockSystems,
         });
       } else if (!existing.countTag && countTag) {
         existing.countTag = countTag;
@@ -253,14 +267,14 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
       for (const raw of enemies) collect(raw);
     }
     return [...seen.values()];
-  }, [enemy, enemies, missionNumber]);
+  }, [enemy, enemies, missionNumber, showMonsterSystems]);
 
   if (matched.length === 0) return null;
 
   const groupLabel =
     missionNumber !== undefined
-      ? `Enemy dossiers for mission #${String(missionNumber).padStart(3, "0")}`
-      : "Enemy dossiers";
+      ? `Enemy info for mission #${String(missionNumber).padStart(3, "0")}`
+      : "Enemy info";
 
   return (
     <div
@@ -270,7 +284,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
     >
       <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
         <TotemaCrystalIcon className="h-4 w-4 shrink-0 text-[#b91c2e] dark:text-[#f87171]" />
-        <span>Enemy Dossiers ({matched.length})</span>
+        <span>Enemy Info ({matched.length})</span>
       </div>
 
       <div className="space-y-1.5">
@@ -471,7 +485,7 @@ const EquipmentDossierDisclosure = memo(function EquipmentDossierDisclosure({
 export const MissionEquipmentDossiers = memo(function MissionEquipmentDossiers({
   items,
   item,
-  title = "Item & Equipment Dossiers",
+  title = "Item & Equipment Info",
   compact = false,
   className = "",
 }: MissionEquipmentDossiersProps) {
@@ -705,12 +719,12 @@ export const MissionJobDossiers = memo(function MissionJobDossiers({
   return (
     <div
       role="group"
-      aria-label="Job unlock dossiers"
+      aria-label="Job unlock guides"
       className={["folio-recess mt-2.5 p-2.5", className].filter(Boolean).join(" ")}
     >
       <div className="mb-1.5 flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
         <ClanCrestIcon className="h-4 w-4 shrink-0 text-cobalt" />
-        <span>Job Unlock &amp; Role Dossiers ({resolved.length})</span>
+        <span>Job Unlocks &amp; Roles ({resolved.length})</span>
       </div>
 
       <div className="space-y-1.5">

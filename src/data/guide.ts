@@ -79,29 +79,23 @@ export const MISSION_REF: QuestRef[] = [
     type: `Engagement`,
     difficulty: `Very Easy`,
     enemies: [`Nurse`, `D.J. (Guiness)`, `PE Head (Colin)`, `PE Head (Lyle)`],
-    strategy: `This opening fight functions more as a tutorial than a true battle.
-At the start, Mr. Leslaie (your teacher) will offer a quick lesson on how snowball fights work, with Ritz volunteering to assist.
-Pay attention to the brief explanation, and once the lesson ends, choose “No” to proceed.
+    strategy: `Let Mr. Leslaie and Ritz show you how to move and throw a snowball. When the teacher asks if you want him to repeat the lesson, choose “No” to start playing.
 
-When control shifts to you, take a moment to experiment—move around and toss snowballs freely.
-(Don’t worry about the job titles shown; they aren’t relevant here.)
-There’s no way to actually win or lose this encounter, and no one can be knocked out.
-After the second round begins—or once Mewt’s HP reaches zero—he’ll start to run off.
-The other boys see this as their cue to start teasing him again.
+Try moving to an open square and throwing a snowball at someone on the other team. You can't lose or knock anyone out, so use this time to get used to the controls. The scene moves on once Mewt runs off.
 `,
   },
-{
+  {
     number: 0,
     name: `Lizard Men!?`,
     description: ``,
     type: `Engagement`,
     difficulty: `Very Easy`,
     enemies: [`White Monk`, `Warrior`],
-    strategy: `Marche soon realizes that the term “Engage” simply means to enter a battle. The Moogle responds with a humorous confirmation before explaining that the armored figure nearby is a Judge, responsible for enforcing daily combat laws. Today’s law prohibits the use of items, and the Moogle advises Marche to always review the law before fighting. Before long, it’s your turn to act.
+    strategy: `The Bangaa challenge Marche to his first real fight. The Judge has banned Items today, so don't use a Potion. Move Marche to the side or behind a Bangaa and choose Fight with his Shortsword. Attacks from the side or back are more likely to hit, and Montblanc can help with Black Magic from a distance. Defeat both opponents to win.
 
-Think back to the Snowball Fight — an engagement works almost the same way. You currently play as a Soldier equipped with a Shortsword. Move toward the Bangaa, ideally attacking from the side or rear to improve your hit rate, and select “Fight.” The Moogle — whose name you’ll soon learn is Montblanc — fights as a Black Mage and will cast elemental spells. This encounter is straightforward: defeat both Bangaa to claim victory.
+Montblanc also explains Judge Points (JP). Legal knockouts earn JP, which you can spend on team attacks once you have a Combo ability equipped.
 
-During the fight, you’ll also be introduced to Judge Points. Montblanc will explain that these points let you perform combo attacks alongside your allies, though later in the game, they’ll serve another purpose related to Totemas.
+After the fight, follow Montblanc to the Pub in Cyril and name your clan. Place Sprohm on the world map and save before taking your first job.
 `,
   },
 {
@@ -115,14 +109,14 @@ During the fight, you’ll also be introduced to Judge Points. Montblanc will ex
       `Any Pub at beginning of game. Only mission available`,
       `Seen Joining Clan Nutsy Cutscene`,
     ],
-    reward: [`600 Gil`, `Lutia Pass placement`],
+    reward: [`600 Gil`, `40 AP`, `Lutia Pass placement`],
     difficulty: `Very Easy`,
     enemies: [`Goblin x3`, `Red Cap`, `Sprite`],
-    strategy: `When you arrive at the Giza Plains, Marche and Montblanc will enter the area together. Almost immediately, Marche spots a group of monsters and realizes they’ll need to be cleared out. You can bring up to four additional clan members into this battle — essentially your entire current roster.
+    strategy: `Take Herb Picking at the Pub, check the day's Laws, and head to Giza Plains. Bring up to four clan members alongside Marche and Montblanc.
 
-This fight is quite manageable, so there’s no need to rush. The Goblins are weak and easily defeated, but keep an eye on the Red Cap, as it can pose a bit more of a challenge. Have Montblanc target it with Black Magic to take it down efficiently. Save the Sprite for last — it doesn’t use any special abilities and its regular attacks cause very little damage.
+Move up together and take down the Goblins as they come to you. Use Montblanc's Black Magic on the tougher Red Cap. Leave the Sprite until last; in this fight it only uses weak regular attacks.
 
-Once every enemy is defeated, you’ll officially complete your first mission!
+After you win, the clan earns 40 AP. Place Lutia Pass on the map, then go back to the Pub for new missions.
 `,
   },
   {
@@ -138,11 +132,11 @@ Once every enemy is defeated, you’ll officially complete your first mission!
     reward: [`4000 Gil`, `x1 Random Item`],
     difficulty: `Medium`,
     enemies: [`Archer`, `Soldier x2`, `Thief x2`, `White Mage`],
-    strategy: `Buy the posting before you enter Lutia Pass. Check the Laws on the world map before committing; if your key attacks are banned, take a short loop and check again. This encounter is a step up from Herb Picking (#001). Instead of facing simple Goblins, you’ll now battle a rival clan of bandits who come equipped with a few tricks of their own.
+    strategy: `Accept Thesis Hunt at the Pub before entering Lutia Pass. If the Laws ban a move you rely on, travel a short loop to advance the day and check again. Bring a healer if you have one.
 
-At the top of the battlefield are a White Mage and a level 4 Thief. You won’t be able to reach them immediately, but make them your priority once you can. The stronger Thief possesses the Reaction ability Counter, which may be new to you. To avoid triggering it, rely on ranged attacks such as Montblanc’s Black Magic or your Archer’s shots.
+Work your way uphill toward the White Mage and the Lv. 4 Thief. Take out the White Mage to stop the healing. The Thief has Counter, so hit him from a distance with Montblanc's Black Magic or your Archer. Deal with the enemy Archer early, before Aim: Legs stops your team moving. Save the Soldiers for last; watch for First Aid, Powerbreak, and Magicbreak.
 
-The Soldiers here use First Aid, Powerbreak, Magicbreak, and standard sword attacks — their strikes deal solid damage, so save them for after the healer and Thief. Focus on eliminating the Archer early before it can use Boost and Aim: Legs to immobilize your party members. Once all enemies have been defeated, Dalilei’s thesis is safely recovered.
+After you recover the thesis, open Clan from the Start menu to see your Clan Skills. Missions raise these skills, and higher skill levels can unlock jobs at the Pub or earn prizes. You can also fight the rival clans that now roam the world map.
 `,
   },
   {
@@ -202,7 +196,9 @@ You’ll also encounter a creature called a Cream, which resists most physical d
 
 Disoriented, Marche surveys his surroundings until his eyes land on a glowing crystal ahead. Just as he begins to approach, a commanding voice echoes through the air, demanding to know his name. Nervously, Marche responds — and from the crystal emerges a strange being who identifies himself as Famfrit, the Totema guarding this first crystal. Though he doesn’t seem openly hostile at first, Famfrit quickly summons two Floateyes and two Ahrimans to defend the area and challenges Marche to battle.
 
-Your objective is to defeat the boss, Famfrit. Totemas are immune to Sleep and most disabling statuses, so do not waste turns trying to Sleep Famfrit — instead, put Sleep or Blind on the Floateyes and Ahrimans while clearing them out or rushing Famfrit directly. Be aware that one of the Ahrimans knows Roulette, which can instantly KO a random unit on either side. Keep your party spread out to reduce Breath of God damage, stay healed, and focus your strongest physical and magical attackers on Famfrit until he falls.
+Defeat Famfrit to win. He can't be put to Sleep, so use Sleep or Blind on the Floateyes and Ahrimans instead. Take out the Ahriman on the left early: its Roulette can instantly knock out a random unit on either side. Stay spread out so Breath of God hits fewer allies, and keep healing as you attack Famfrit.
+
+Winning unlocks your first Totema summon. Once a Moogle has 10 Judge Points (JP) in battle, choose Totema to call Famfrit and deal damage to all enemies at once.
 `,
   },
   {
@@ -246,7 +242,7 @@ The encounter can be difficult, but manageable with the right priorities. If you
     reward: [`10600 Gil`, `2x Random Items`, `2x Random Cards`],
     difficulty: `Slightly Hard`,
     enemies: [`Bomb`, `Lamia`, `Ice Flan`, `Icedrake x2`],
-    strategy: `Check the enemy lineup for this mission — it’s entirely made up of monsters, many of which have valuable skills that a Blue Mage or Morpher can learn. Because of this, it’s a good idea to bring along a Beastmaster (with a Blue Mage to capture abilities) or a Hunter to help manage them. That said, don’t underestimate the fight; it’s tougher than it looks, so field your strongest units alongside your skill-learners.
+    strategy: `Check the enemy lineup for this mission — it’s entirely made up of monsters, many of which have valuable skills that a Blue Mage can learn or a Hunter can capture for a Morpher. Because of this, it’s a good idea to bring along a Beastmaster (paired with a Blue Mage wearing Learning) or a Hunter with Capture. That said, don’t underestimate the fight; it’s tougher than it looks, so field your strongest units alongside your skill-learners.
 
 Most of the enemies are standard monsters, but the Ice Flan stands out. As with all Flan types, physical attacks barely hurt it, so rely on magic instead — specifically Fire spells, which it’s weak against. One of your Black Mages should already know *Fire*, making quick work of it. The two Icedrakes are especially dangerous, each with distinct skills: one uses *Ice Breath* (a Dragoon-style attack), while the other has *Mighty Guard*. Both pack a serious punch, so approach them carefully.
 
@@ -373,9 +369,7 @@ To gain control of the battle, open by inflicting Disable, Immobilize, or Blind 
     reward: [`16000 Gil`, `2x Random Item`, `1x Random Card`],
     difficulty: `Hard`,
     enemies: [`Ninja`, `Hunter`, `Antlion`, `Assassin`, `Toughskin`, `Blue Mage`],
-    strategy: `Here we are, Jagd Dorsa. Remember, this is a **Jagd zone** with no Judge — **permadeath is active**: you MUST revive any KO’d ally before their 3-turn countdown expires AND before the battle ends, or that unit is permanently lost from your clan. Keep that in mind before starting this difficult fight against Nono’s enemy bandits.
-
-Because of the danger here, it’s smart to bring a White Mage or another unit capable of reviving allies. Phoenix Downs are also essential. Make sure your team has strong defenses—Paladins or Defenders are perfect for this battle. You’ll want to play carefully and avoid unnecessary risks.
+    strategy: `Save before entering Jagd Dorsa. There are no Judges or Laws, and you cannot flee. Bring a White Mage with *Life* or another unit who can revive allies, pack Phoenix Downs, and put sturdy units such as Paladins or Defenders in front. **Revive everyone before the last enemy falls.** Anyone still knocked out at the end is gone for good.
 
 The enemies here are mostly clan units, with a few monsters mixed in. Right in front of you are a Ninja, a Blue Mage, and a Hunter. The Ninja uses Metal Veil, Water Veil, and Double Sword, letting him strike twice in one turn. The Blue Mage knows a wide range of powerful techniques, including Mighty Guard, Night, Hastebreak, White Wind, and several monster-based skills — and also carries a very rare **hidden Tulwar** (steal its equipped weapon first and leave it conscious to re-equip if you are using Perfect Ivalice, where Tulwar is not covered by Treasure Hunt). The Hunter has solid attack stats and uses Sonic Boom, Advice, and Aim: Vitals, which can inflict random status effects.
 
@@ -383,7 +377,7 @@ To your left is an Assassin, easily one of the most dangerous enemies in the gro
 
 There’s also an Antlion and a Toughskin among the enemy ranks. The Antlion can use LV3 Def-less to lower the defenses of units whose levels are divisible by three and Sandstorm to inflict Blind. The Toughskin isn’t too threatening, relying mostly on Resonate and Matra Magic, both of which are manageable.
 
-Your best move is to take down the Assassin and Ninja first, as they pose the greatest threat. Watch for Last Breath in particular—it’s an instant KO, and in a Jagd, that means permanent loss if you don’t revive in time. After that, focus on the Hunter to prevent status ailments, then eliminate the Blue Mage. This battle is tough, so don’t worry if you need a few tries to get it right. It’s your first real Jagd mission, and surviving it is an accomplishment in itself.
+Take down the Assassin and Ninja first. Keep your healer out of reach of Last Breath, then target the Hunter to cut down on status attacks. If you still need the Tulwar, keep the Blue Mage alive until you've stolen it. Check that everyone is up before finishing the fight.
 `,
   },
   {
@@ -438,7 +432,7 @@ The Time Mage can be troublesome if left unchecked. Demi deals strong damage aga
 
 The Gadgeteer’s attacks are random and risky for both sides. Red Spring can cast Haste on a random team, Blue Screw removes buffs with Dispel, and Green Gear inflicts Poison—all based on chance. Its Damage > MP ability also makes it more resistant to direct attacks.
 
-Thanks to Ritz and Shara’s high levels and strong skills, this battle shouldn’t give you much trouble. Just stay alert—if either of them is KOed, things can turn quickly. Stay focused, finish the enemies off, and the mission will be over before long.
+Thanks to Ritz and Shara’s high levels and strong skills, this battle shouldn’t give you much trouble. Just stay alert—if either of them is knocked out, things can turn quickly. Stay focused, finish the enemies off, and the mission will be over before long.
 `,
   },
   {
@@ -777,7 +771,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["13600 Gil", "1x Random Item (Type 4)", "1x Random Item (Type 5)", "2x Random Cards"],
     difficulty: `Slightly Hard`,
     enemies: ["Thief", "Time Mage", "White Monk", "Warrior", "Juggler (Lil’ Gabbana)", "Mog Knight (Big Gabbana)"],
-    strategy: "Enter Jagd Dorsa with a healer and Phoenix Downs. Steal the Sword Breaker from Lil’ Gabbana before taking out the brothers; its 300 AP teaches Steal: Weapon. Revive every downed ally before finishing the fight.",
+    strategy: "Accept the posting in Bardmoon, then head to Jeraw Sands. Steal the Sword Breaker from Lil’ Gabbana before defeating the brothers. A Thief can master Steal: Weapon with it for 300 AP. Silence the Time Mage while your Thief works, then defeat the rest of the group.",
   },
   {
     number: 27,
@@ -794,7 +788,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["2800 Gil", "1x Random Item (Type 1)"],
     difficulty: `Medium`,
     enemies: ["Archer", "Thief", "Gladiator", "Alchemist (Diaghilev)", "Dragoon"],
-    strategy: "For early weapon theft, bring a Thief with Steal: Ability and copy Steal: Weapon from Diaghilev's Thief. Keep that target alive until your Thief learns the command; then defeat the remaining enemies. If the Steal law is active, wait for another day or use an Antilaw if available.",
+    strategy: "For early weapon theft, bring a Thief with Steal: Ability and copy Steal: Weapon from Diaghilev's Thief. Keep that target alive until your Thief learns the command, then defeat the remaining enemies. If Steal is banned by today's Law, travel a short loop on the world map to advance the day before entering.",
   },
   {
     number: 28,
@@ -963,7 +957,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["3600 Gil", "Sprinkler", "1x Random Item (Type 1)"],
     difficulty: `Medium`,
     enemies: [`Bomb x4`],
-    strategy: "Accept this in Cyril and enter the city battle before the 10-day deadline. Approach on separate paths and use Ice, not Fire. If learning Blowup, keep a learner near a critically injured Bomb and wait for its natural cast before cleaning up.",
+    strategy: "Accept this at Cyril's Pub and enter the city battle within 10 days. Spread out and use Ice attacks: Fire heals the Bombs instead of hurting them. Finish a badly hurt Bomb from a distance so its explosion can't hit nearby allies.",
   },
   {
     number: 39,
@@ -1037,7 +1031,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["22600 Gil", "Peytral", "1x Random Item (Type 7)", "Dmg2: Human Card"],
     difficulty: `Slightly Hard`,
     enemies: ["Sniper (Villi)", "Assassin", "Summoner", "Elementalist"],
-    strategy: "After #022, win Yellow Powerz → Blue Geniuses → Brown Rabbits → White Kupos before taking the final at the Pub. This time the Rabbits field an Assassin and Elementalist alongside Villi and the Summoner. Bring four units with KO protection and Maintenance; cards are banned, so disable the Assassin and Silence the casters with legal actions. Steal what you need before KO'ing Villi: her defeat ends the match. Leave a clan slot open for Littlevilli's random offer; save before the final or replay the qualifier chain.",
+    strategy: "After #022, win Yellow Powerz, Blue Geniuses, Brown Rabbits, and White Kupos in order before taking the final at the Pub. This time the Rabbits field an Assassin and Elementalist alongside Villi and the Summoner. Bring four units with KO protection and Maintenance; cards are banned, so disable the Assassin and Silence the casters with legal actions. Steal what you need before defeating Villi, since her defeat ends the match. Leave a clan slot open for Littlevilli's random join offer; save before the final or replay the qualifier chain.",
   },
   {
     number: 44,
@@ -1051,7 +1045,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["3600 Gil", "1x Random Item (Type 1)"],
     difficulty: `Slightly Hard`,
     enemies: [`Goblin`, `Red Panther x2`],
-    strategy: "Save before clearing this finite Goblin map. Use a War Trumpet Beastmaster to order Goblin Punch onto a Blue Mage with Learning, then try Capture at low HP while one Red Panther is still alive. Clearing this opens #045 and #046.",
+    strategy: "Save before fighting: the Goblin doesn't come back after you win. Bring a Beastmaster with a War Trumpet and use the Goblin ability under Control to make the Goblin hit your unit with Learning. Once they learn Goblin Punch, lower the Goblin's HP and use a Hunter's Capture before defeating both Red Panthers. Winning opens #045 and #046.",
     prerequisites: ["Completed Herb Picking (#001)"],
   },
   {
@@ -1085,8 +1079,8 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     ],
     difficulty: `Slightly Hard`,
     enemies: [`Ice Flan x2`, `Zombie x3 (Colin, Lyle, Guinness)`],
-    reward: ["4000 Gil", "Gedegg Soup", "40 AP", "40 CP", "Tracking +100 points"],
-    strategy: "This opens after #044. Take it at the Pub, reach Lutia Pass within 25 days and clear the three Zombies and two Ice Flans. Use Holy or an Archer's Burial against Zombies and Fire against the flans. Keep the Gedegg Soup if #228 Mama's Taste is still pending. Clearing this is required for Quin's later mission, #063.",
+    reward: ["4000 Gil", "Gedegg Soup", "40 AP", "40 Clan Points", "Tracking +100 points"],
+    strategy: "After #044, take this at the Pub and reach Lutia Pass within 25 days. Use Holy or an Archer's Burial on the three Zombies, and Fire on the two Ice Flans. Keep the Gedegg Soup for Mama's Taste (#228). This win also opens a later mission, Missing Prof. (#063).",
   },
   {
     number: 47,
@@ -2052,7 +2046,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     ],
     difficulty: `Easy`,
     enemies: ["Sprite", "Ice Flan", "Grenade"],
-    strategy: "Before accepting, get a Chocobo Egg from #200 or #224 and send a clanner on #225 in Madmoon for Cyril Ice. Take Cyril Ice to the roaming Snow Fairy near Giza Plains and give it to her to earn Iceprism instead of fighting. Do not choose the combat option just to capture a Grenade or Ice Flan; you cannot replay this encounter for Iceprism.",
+    strategy: "Before accepting, get a Chocobo Egg from #200 or #224 and send a clan member on #225 in Madmoon for Cyril Ice. Take Cyril Ice to the roaming Snow Fairy near Giza Plains and give it to her to earn Iceprism instead of fighting. Do not choose the combat option just to capture a Grenade or Ice Flan; you cannot replay this encounter for Iceprism.",
     prerequisites: ["Completed The Bounty (#013)"],
   },
   {
@@ -2257,7 +2251,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     dispatch_time: "10 days",
     recommended_dispatch: "Appraise Lv. 22 · Moogle Knight",
     reward: ["7000 Gil", "Rainbowite", "1x Random Item (Type 5)", "2x Random Cards"],
-    strategy: "Finish this before Hundred-Eye (#165). Send a clanner you can spare for ten days; the completion, not the wine, opens that dispatch.",
+    strategy: "Finish this before Hundred-Eye (#165). Send a clan member you can spare for ten days; finishing the mission, not the wine, opens that dispatch.",
   },
   {
     number: 127,
@@ -2704,7 +2698,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     prerequisites: ["Completed Scouring Time (#015)", "Completed Wine Delivery (#126)"],
     reward: ["9000 Gil", "Snake Shield", "1x Random Item (Type 5)", "2x Random Cards"],
     forbidden_job: "Bishop",
-    strategy: "Select a Hunter or another strong eligible clanner. A Bishop always fails this dispatch. Defeat five enemies in other battles to trigger the result. Keep the Snake Shield reward, select it as a mission item on future eligible missions, and leave a vacancy to roll for Cheney. Never discard it.",
+    strategy: "Select a Hunter or another strong eligible clan member. A Bishop always fails this dispatch. Defeat five enemies in other battles to trigger the result. Keep the Snake Shield reward, select it as a mission item on future eligible missions, and leave an open clan slot to recruit Cheney. Never discard it.",
   },
   {
     number: 166,
@@ -2726,7 +2720,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     dispatch_time: "10 days",
     recommended_dispatch: "Craft Lv. 5 · Warrior",
     reward: ["3400 Gil", "Mythril Pick", "1x Random Item (Type 2)", "2x Random Cards"],
-    strategy: "Dispatch a suitable clanner for 10 days and keep the Mythril Pick reward. It is the only copy, and #145 Goblin Town consumes it.",
+    strategy: "Dispatch a suitable clan member for 10 days and keep the Mythril Pick reward. It is the only copy, and #145 Goblin Town consumes it.",
     prerequisites: ["Completed The Cheetahs (#003)"],
   },
   {
@@ -3040,7 +3034,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     ],
     reward: ["2400 Gil", "Choco Shield", "1x Random Item (Type 1)", "2x Random Cards"],
     dispatch_time: "3 days",
-    strategy: "Read Thief Exposed in the Cyril Pub after defeating the Fowl Thief. Send a clanner for three days and keep the Choco Shield. Liberating Cyril removes the unfreed-town fee surcharge at that Pub.",
+    strategy: "Read Thief Exposed in the Cyril Pub after defeating the Fowl Thief. Send a clan member for three days and keep the Choco Shield. Liberating Cyril removes the unfreed-town fee surcharge at that Pub.",
   },
   {
     number: 195,
@@ -4308,7 +4302,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     prerequisites: ["Completed Scouring Time (#015)", "Completed Mama's Taste (#228)"],
     reward: ["9000 Gil", "Adaman Armor", "1x Random Item (Type 5)", "2x Random Cards"],
     req_items: [`Adaman Alloy (Adaman Alloy #131, Adaman Order #184)`, `Rat Tail (Words Of Love #147, Lucky Night #187)`],
-    strategy: "Send a clanner for two battles with one Adaman Alloy and one Rat Tail. Both are used up. Save the second Alloy (#131 / #184) for #285 Blade & Turtle. Rat Tail comes from #147 and #187; reserve the other for #298 Dark Armor.",
+    strategy: "Send a clan member for two battles with one Adaman Alloy and one Rat Tail. Both are used up. Save the second Alloy (#131 / #184) for #285 Blade & Turtle. Rat Tail comes from #147 and #187; reserve the other for #298 Dark Armor.",
   },
   {
     number: 298,
@@ -4438,7 +4432,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     enemies: ["Fighter", "Elementalist", "White Mage", "White Monk", "Soldier"],
     steals: ["Light Robe", "Venus Blade"],
     recruit: "Ezel",
-    strategy: "Accept at a Pub and enter Koringwood with four clanners alongside Marche and guest Ezel. Cross toward the healer without clustering in the low ground. Stop the White Mage's Auto-Life and the Fighter's Cover/Holy Blade; equip Maintenance against the Soldier's Steal: Weapon. Copy Steal: Weapon or the White Mage's Auto-Life, or take the Light Robe and Venus Blade before defeating everyone. Accept Ezel at the results.",
+    strategy: "Accept at a Pub and enter Koringwood with four clan members alongside Marche and guest Ezel. Cross toward the healer without clustering in the low ground. Stop the White Mage's Auto-Life and the Fighter's Cover/Holy Blade; equip Maintenance against the Soldier's Steal: Weapon. Copy Steal: Weapon or the White Mage's Auto-Life, or take the Light Robe and Venus Blade before defeating everyone. Accept Ezel at the results.",
   },
   {
     id: "bored",
@@ -4451,7 +4445,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["1x Random Card", "20 AP"],
     dispatch_time: "5 days",
     recruit: "Ezel",
-    strategy: "Send a clanner for five days during Sagemoon and leave room for Ezel to rejoin. He returns with Druid Mace, Gaia Gear and Black Hat. It cannot replace the first Reconciliation clear.",
+    strategy: "Send a clan member for five days during Sagemoon and leave room for Ezel to rejoin. He returns with Druid Mace, Gaia Gear, and Black Hat. This cannot replace the first Reconciliation clear.",
   },
   {
     id: "left-behind",
@@ -4464,7 +4458,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     prerequisites: ["Clear #024 Royal Valley"],
     reward: ["8000 Gil", "2x Random Cards", "30 AP"],
     dispatch_time: "10 days",
-    strategy: "Pick a strong clanner showing the jumping animation and advance ten days. Do not run A Maiden's Cry in parallel. As soon as the dispatch succeeds, enter a town and see Babus’s invitation, then accept With Babus at the Pub before making a long trip.",
+    strategy: "Pick a strong clan member showing the jumping animation and advance ten days. Do not run A Maiden's Cry at the same time. As soon as the dispatch succeeds, enter a town to see Babus’s invitation, then accept With Babus at the Pub before wandering off.",
   },
   {
     id: "with-babus",
@@ -4512,7 +4506,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["6000 Gil", "1x Random Card", "20 AP"],
     dispatch_time: "10 days",
     recruit: "Shara",
-    strategy: "Do With Babus first. Send a strong clanner for ten days, then go directly to a town with a free clan slot. The rescue scene offers Shara; accept her. Finishing the dispatch closes the Memories branch, even if you do not take Shara.",
+    strategy: "Do With Babus first. Send a strong clan member for ten days, then go directly to a town with a free clan slot. The rescue scene offers Shara; accept her. Finishing the dispatch closes the Memories branch, even if you do not recruit Shara.",
   },
   {
     id: "mortal-snow",
@@ -4542,7 +4536,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["1x Random Card", "20 AP"],
     dispatch_time: "5 days",
     recruit: "Babus",
-    strategy: "Take in Bardmoon. Send a clanner for five days and keep a space open to re-recruit Babus with Lotus Mace, Aegis Shield and Mirage Vest.",
+    strategy: "Take in Bardmoon. Send a clan member for five days and keep a space open to re-recruit Babus with Lotus Mace, Aegis Shield, and Mirage Vest.",
   },
   {
     id: "ritz-offer",
@@ -4556,7 +4550,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["1x Random Card", "20 AP"],
     dispatch_time: "5 days",
     recruit: "Ritz",
-    strategy: "Take in Kingmoon. Send a clanner for five days and keep a space open to re-recruit Ritz with Femme Fatale, Brint Set and Ribbon.",
+    strategy: "Take in Kingmoon. Send a clan member for five days and keep a space open to re-recruit Ritz with Femme Fatale, Brint Set, and Ribbon.",
   },
   {
     id: "maiden-return",
@@ -4584,7 +4578,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["1x Random Card", "20 AP"],
     dispatch_time: "5 days",
     recruit: "Cid",
-    strategy: "Take in Madmoon. Send a clanner for five days and leave room to re-recruit Cid with his Lohengrin, Diamond Armor, Diamond Helm, Opal Shield and Bracers.",
+    strategy: "Take in Madmoon. Send a clan member for five days and leave room to re-recruit Cid with his Lohengrin, Diamond Armor, Diamond Helm, Opal Shield, and Bracers.",
   },
   {
     id: "J01",
@@ -4627,7 +4621,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["6000 Gil", "2x Random Cards", "50 AP"],
     enemies: ["Illusionist (official)", "Paladin", "Bishop", "Time Mage", "Black Mage"],
     steals: ["Thor Rod", "Princess Rod (hidden)", "Light Robe"],
-    strategy: "Spread out so the mages cannot hit multiple clanners with the same spell and Silence the Phantasm caster or Time Mage as your law permits. The official can use Blank Card, so check the active laws again if it changes them. Inspect hidden slots before KO'ing the casters; there is a Princess Rod in reserve. Defeat the whole squad, then check the Pub for Kissing Rule.",
+    strategy: "Spread out so the mages cannot hit multiple clan members with the same spell and Silence the Phantasm caster or Time Mage as your law permits. The official can use Blank Card, so check the active laws again if it changes them. Inspect hidden slots before defeating the casters; there is a Princess Rod in reserve. Defeat the whole squad, then check the Pub for Kissing Rule.",
   },
   {
     id: "J03",
@@ -4669,7 +4663,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["6000 Gil", "1x Random Item (Type 2)", "1x Random Item (Type 3)", "2x Random Cards", "50 AP"],
     enemies: ["Corrupt Judge (Mike)", "Sage x2"],
     steals: ["Angel Ring (Judge)", "Excalibur (Judge)", "Mirror Mail", "White Hat", "Light Robe", "Lotus Mace"],
-    strategy: "There are no normal laws here, but Mike still uses Yellow Card and starts with Reflect. Use physical attacks or Dispel, not direct spells that bounce back. Take his Angel Ring first to remove Auto-Life; take Excalibur and the rest of your steals before KO'ing him, since the boss KO ends the battle. Check the Pub for No Full HP.",
+    strategy: "There are no normal laws here, but Mike still uses Yellow Card and starts with Reflect. Use physical attacks or Dispel, not direct spells that bounce back. Take his Angel Ring first to remove Auto-Life; take Excalibur and the rest of your steals before defeating him, since defeating the boss ends the battle. Check the Pub for No Full HP.",
   },
   {
     id: "J05",
@@ -4727,7 +4721,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
       "Parade Helm",
       "Choco Shield",
     ],
-    strategy: "Take the posting in Baguba Port. Bring Steal: Helm, Steal: Shield and Steal: Armor. There are no normal laws, but the Judge can still use Yellow Card. Silence his healer, strip the three Genji pieces and Save the Queen off the Judge, then take any other gear before KO'ing him. His defeat ends the encounter immediately. Next, visit Muscadet's Pub.",
+    strategy: "Take the posting in Baguba Port. Bring Steal: Helm, Steal: Shield, and Steal: Armor. There are no normal laws, but the Judge can still use Yellow Card. Silence his healer, strip the three Genji pieces and Save the Queen off the Judge, then take any other gear before defeating him. His defeat ends the encounter immediately. Next, visit Muscadet's Pub.",
   },
   {
     id: "J08",
@@ -4859,7 +4853,7 @@ export const BLUE_MAGIC_REF: BlueRef[] = [
   {
     name: "Mighty Guard",
     mp: 8,
-    desc: "Buff: +W.Def & +M.Res for battle. Requires Beastmaster Control (Dragon) or Charm since Icedrakes only buff allies.",
+    desc: "Raises Weapon Defense and Magic Resistance for the battle. Requires Beastmaster Control (Dragon) or Charm since Icedrakes only buff allies.",
     from: ["Icedrake"],
     sources: [
       { type: "Clan", name: "Wild Monsters" },
@@ -4870,14 +4864,14 @@ export const BLUE_MAGIC_REF: BlueRef[] = [
   {
     name: "Guard-Off",
     mp: 10,
-    desc: "Debuff: -W.Def & -M.Res for battle.",
+    desc: "Lowers target's Weapon Defense and Magic Resistance for the battle.",
     from: ["Firewyrm"],
     sources: [{ type: "Clan", name: "Roda Dragons" }],
   },
   {
     name: "Dragon Force",
     mp: 12,
-    desc: "Buff: +W.Atk & +M.Pow. Requires Beastmaster Control (Dragon) or Charm — Thundrakes only buff allies.",
+    desc: "Raises Weapon Attack and Magic Power. Requires Beastmaster Control (Dragon) or Charm — Thundrakes only buff allies.",
     from: ["Thundrake", "Blue Mage (Ruby Red #031)"],
     sources: [
       { type: "Mission", name: "Ruby Red (#031)" },
@@ -4906,7 +4900,7 @@ export const BLUE_MAGIC_REF: BlueRef[] = [
   {
     name: "LV3 Def-Less",
     mp: 12,
-    desc: "DEF/RES ↓ if level is a multiple of 3. PERMANENTLY MISSABLE per Human once they level past Lv. 48 (level cap 50)!",
+    desc: "Lowers Weapon Defense and Magic Resistance on targets whose level is a multiple of 3. PERMANENTLY MISSABLE per Human once they level past Lv. 48 (level cap 50)!",
     from: ["Antlion", "Jawbreaker"],
     sources: [
       { type: "Clan", name: "Antlions" },
@@ -4982,7 +4976,7 @@ export const BLUE_MAGIC_REF: BlueRef[] = [
   {
     name: "Drain Touch",
     mp: 10,
-    desc: "Life drain melee.",
+    desc: "Close-range attack that drains HP from the target.",
     from: ["Zombie"],
     sources: [
       { type: "Clan", name: "Aisen Ghosts" },
@@ -5005,7 +4999,7 @@ export const BLUE_MAGIC_REF: BlueRef[] = [
   {
     name: "White Wind",
     mp: 12,
-    desc: "Heal AoE for caster HP amount. Requires Beastmaster Control (Fairy) or Charm — Sprites only heal allies.",
+    desc: "Heals nearby allies for an amount equal to the caster's current HP. Requires Beastmaster Control (Fairy) or Charm — Sprites only heal allies.",
     from: ["Sprite"],
     sources: [
       { type: "Clan", name: "Tricky Spirits" },
@@ -5390,9 +5384,7 @@ export const ROUTE_STOPS: Block[] = [
     kind: "between",
     title: "Between-Story Missions (After #001 → Before #002)",
     placements: ["Lutia Pass"],
-    blue: ["Goblin Punch", "Magic Hammer", "Poison Claw", "Blowup"],
-    caps: ["Goblin", "Red Cap", "Red Panther", "Bomb", "Floateye"],
-    sidequests: [38, 115, 44, 45, 46],
+    sidequests: [38, 115],
   },
   {
     key: "002",
@@ -5406,7 +5398,9 @@ export const ROUTE_STOPS: Block[] = [
     kind: "between",
     title: "Between-Story Missions (After #002 → Before #003)",
     placements: ["Nubswood"],
-    sidequests: [25, 27, 68, 69, 70, 143, 194, 240, 199, 200, 201, 264]
+    blue: ["Goblin Punch", "Magic Hammer", "Poison Claw", "Blowup"],
+    caps: ["Goblin", "Red Cap", "Red Panther", "Bomb", "Floateye"],
+    sidequests: [25, 27, 44, 45, 46, 68, 69, 70, 143, 194, 240, 199, 200, 201, 264]
   },
   {
     key: "003",
@@ -5420,7 +5414,7 @@ export const ROUTE_STOPS: Block[] = [
     kind: "between",
     title: "Between-Story Missions (After #003 → Before #004)",
     placements: ["Eluut Sands"],
-    blue: ["Hastebreak", "Matra Magic", "LV3 Def-Less"],
+    blue: ["Hastebreak", "LV3 Def-Less"],
     caps: ["Antlion", "Coeurl"],
     sidequests: [37, 55, 113, 50, 167, 210, 139, 265],
   },
@@ -5532,7 +5526,7 @@ export const ROUTE_STOPS: Block[] = [
     kind: "between",
     title: "Between-Story Missions (After #010 → Before #011)",
     placements: ["Nargai Cave"],
-    blue: ["White Wind", "Angel Whisper", "Twister"],
+    blue: ["White Wind", "Angel Whisper", "Twister", "Matra Magic"],
     sidequests: [114, 58, 124, 92, 154, 169, 176, 206, 219, 246],
   },
   {
@@ -5606,7 +5600,6 @@ export const ROUTE_STOPS: Block[] = [
     title: "Between-Story Missions (After #015 → Before #016)",
     placements: ["Uladon Bog"],
     sidequests: [28, 39, 82, 83, 84, 85, 86, 93, 121, 126, 165, 129, 153, 158, 179, 220, 221, 228, 297, 250, 251, 252, 274],
-    blue: ["LV? S-Flare"],
     missables: [5]
   },
   {
@@ -5642,6 +5635,7 @@ export const ROUTE_STOPS: Block[] = [
     kind: "story",
     title: "Quiet Sands (#018)",
     subtitle: "Delia Dunes",
+    blue: ["LV? S-Flare"],
     sidequests: [18],
   },
   {

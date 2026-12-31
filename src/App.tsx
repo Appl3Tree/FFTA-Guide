@@ -22,7 +22,7 @@ class GuideErrorBoundary extends React.Component<
           <div role="alert" data-tone="red" className="catalog-panel p-6 text-center">
             <h1 className="text-lg font-bold text-ink">Could not load this section</h1>
             <p className="mt-2 text-base text-ink-soft">
-              A guide module failed to load (this can happen right after an update or while offline).
+              Part of this guide could not load (this can happen right after an update or while offline).
             </p>
             <button
               type="button"

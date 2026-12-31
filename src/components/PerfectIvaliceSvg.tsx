@@ -364,7 +364,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
       <div
         role="region"
         tabIndex={0}
-        aria-label="Perfect Ivalice adjacency map"
+        aria-label="Perfect Ivalice Treasure Hunt map"
         className="overflow-x-auto rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold"
       >
         <svg
@@ -374,10 +374,10 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
           className="block h-auto w-full min-w-[680px] select-none sm:min-w-0 sm:max-w-full"
         >
           <title id={titleId}>
-            AstroBlue&apos;s Perfect Ivalice Treasure Hunt Adjacency Map
+            Perfect Ivalice — Treasure Hunt Map
           </title>
           <desc id={descId}>
-            Slot-adjacency map of key Ivalice locations showing Treasure Hunt combos:
+            Neighbor-slot diagram of key Ivalice locations showing Treasure Hunt combos:
             #4 Eluut Sands (1st Sand), #8 Jeraw Sands (2 Sands → Ruby Earring), #2 Gotor Sands
             (3 Sands → Galmia Shoes), and #6 Delia Dunes (4 Sands → Mindu Gem) around #5 Ulei
             River; 2 Towns plus 2 Woods around #13 Roda Volcano unlocks Materia Blade at #17
@@ -415,7 +415,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             fontWeight={700}
             className="fill-[#1b2430] font-display dark:fill-[#f2ece1]"
           >
-            AstroBlue&apos;s &ldquo;Perfect Ivalice&rdquo; — Treasure Hunt Adjacency Map
+            &ldquo;Perfect Ivalice&rdquo; — Treasure Hunt Map
           </text>
           <text
             x={24}
@@ -424,7 +424,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             fontWeight={500}
             className="fill-[#434d5b] font-serif dark:fill-[#b8c3d6]"
           >
-            Slot-adjacency map (not geographic terrain) · Follow placement order for rare Treasure Hunts
+            Shows which map slots touch each other · Follow this placement order for rare Treasure Hunts
           </text>
 
           <rect
@@ -444,7 +444,7 @@ export const PerfectIvaliceSvg = memo(function PerfectIvaliceSvg({
             fontWeight={700}
             className="fill-[#fffbf0] font-display dark:fill-[#fde68a]"
           >
-            ADJACENCY MAP
+            TREASURE MAP
           </text>
 
           {/* Left Panel: Northern Sands Ring */}

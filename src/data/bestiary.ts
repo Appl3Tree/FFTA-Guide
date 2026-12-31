@@ -436,7 +436,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
       "Capture-only (no Goblin Punch): #001 Herb Picking, #055 White Flowers (Lv. 7 Goblin has no A-abilities)",
     ],
     missableWarning: "Permanently missable in solo play: standard Goblins never appear in roaming clans or Turf battles. Capture one before clearing all six Goblin missions and learn Goblin Punch in #032/#037/#044/#049 (the #055 White Flowers Goblin has no A-abilities).",
-    tacticalTip: "Goblins are straightforward melee enemies, but capture one before clearing #032/#037/#044/#049/#055 and teach Goblin Punch before clearing #032/#037/#044/#049 (the #055 Goblin is capture-only).",
+    tacticalTip: "Attack Goblins from the side or back for an easier hit. Use spells or ranged attacks to stay out of reach of Counter.",
   },
   {
     id: "red-cap",
@@ -666,10 +666,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     nulls: [],
     halves: [],
     abilities: ["Limit Glove", "Munch", "Resonate", "Block Arrows", "Weapon Atk+"],
-    locations: [
-      "Missions: Late-game monster missions",
-      "Clans: Tribites",
-    ],
+    locations: ["Clans: Tribites"],
     tacticalTip: "NEVER leave a Blade Biter at critical HP or Limit Glove will deal massive (up to 999) damage! Equip Maintenance on melee units so Munch cannot destroy rare weapons, and finish it cleanly with magic.",
   },
 
@@ -708,10 +705,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     nulls: [],
     halves: [],
     abilities: ["Knife", "Voodoo", "Block Arrows", "Weapon Atk+"],
-    locations: [
-      "Missions: Late-game Tonberry encounters",
-      "Clans: Bloodthirsters",
-    ],
+    locations: ["Clans: Bloodthirsters"],
     tacticalTip: "Voodoo deals a flat 999 damage at range 1, and Masterberries have very high Speed despite Move 2. Stay out of adjacent tiles and neutralize them with Stop, Sleep, magic, or Last Breath.",
   },
 
@@ -759,7 +753,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     blueMagic: {
       spell: "LV? S-Flare",
       requiresControl: false,
-      note: "Hits every unit whose level shares the Vampire's ones digit (e.g., Lv. 22 hits Lv. 12, 22, 32). Match your learner's ones digit to the Vampire and wear Dark-mitigating gear if needed.",
+      note: "Hits every unit whose level shares the Vampire's ones digit (e.g., Lv. 22 hits Lv. 12, 22, 32). Match your learner's ones digit to the Vampire and wear Dark-resistant gear if needed.",
     },
     locations: [
       "Missions: #018 Quiet Sands (Battle 2), #035 Salika Keep, #086 Last Stand, #087 Free Bervenia!, Mortal Snow",
@@ -953,7 +947,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     abilities: ["Fire", "Thunder", "Blizzard", "Cure", "Sleep", "Barrier", "Doublecast"],
     notableSteals: ["Femme Fatale", "Brint Set", "Ribbon"],
     locations: ["Mission #023: Over the Hill (Lv. 30 Red Mage leader of Clan Ritz)"],
-    missableWarning: "Victory ends immediately when Ritz falls. Steal Femme Fatale, Brint Set, and Ribbon from Ritz — plus Silver Coat from the Summoner and Shara's gear — BEFORE KO'ing Ritz.",
+    missableWarning: "Victory ends immediately when Ritz falls. Steal Femme Fatale, Brint Set, and Ribbon from Ritz — plus Silver Coat from the Summoner and Shara's gear — BEFORE defeating Ritz.",
     tacticalTip: "Because victory is 'Defeat the Boss', leave Ritz alive while stripping Clan Ritz of rare gear. Carbuncle (party Reflect) bounces Ritz's Red Magic right back at her, and stealing her Ribbon exposes her to statuses.",
   },
   {
