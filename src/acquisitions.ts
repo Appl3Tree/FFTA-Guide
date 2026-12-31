@@ -12,8 +12,8 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     id: 1,
     type: "Recruiting-Related Missions",
     missable: ["Eldena"],
-    warning: "Do NOT complete Caravan Guard (#168) or discard Elda's Cup before recruiting Eldena.",
-    note: "Elda's Cup comes from Hungry Ghost (#123). Eldena offers to join after Viera-eligible missions while holding Elda's Cup. Caravan Guard (#168) consumes the cup, permanently locking out Eldena if she has not joined yet.",
+    warning: "Do NOT accept Caravan Guard (#168) or discard Elda's Cup before recruiting Eldena.",
+    note: "Finish Frozen Spring (#172) for Dragon Bone, then Hungry Ghost (#123) for Elda's Cup. Select the Cup on eligible missions with an open clan slot and repeat until Eldena joins. Caravan Guard (#168) consumes it.",
     mission: [168],
   },
   {
@@ -21,7 +21,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Recruiting-Related Missions",
     missable: ["Lini"],
     warning: "Do NOT discard The Hero Gaol (#062 Oasis Frogs) before recruiting Lini.",
-    note: "The Hero Gaol has no replacement source if discarded. Keep it and carry it into any mission that does not consume it until Lini offers to join.",
+    note: "The Hero Gaol has no replacement. Examine it in the mission-item menu to unlock its quests and select it on eligible missions with an empty clan slot until Lini joins.",
     mission: [],
   },
   {
@@ -74,14 +74,14 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Recruiting-Related Missions",
     missable: ["Babus"],
     warning: "Postgame: finish Left Behind, enter a town, and immediately accept With Babus before wandering.",
-    note: "Avoid finishing Left Behind and A Maiden's Cry simultaneously, and keep an open clan slot. With Babus reappears in Madmoon if missed, and Babus is re-recruitable via Doned Here!.",
+    note: "Go to a town after Left Behind and take With Babus before starting A Maiden's Cry. Leave a clan slot open. Save the Stuffed Bear reward for Memories if wanted, and use Doned Here! in Bardmoon to re-recruit Babus if needed.",
   },
   {
     id: 10,
     type: "Recruiting-Related Missions",
     missable: ["Shara"],
     warning: "Postgame: finish A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.",
-    note: "Avoid finishing A Maiden's Cry simultaneously with Left Behind. Shara is re-recruitable via recurring A Maiden's Cry in Huntmoon.",
+    note: "Do With Babus and the optional Memories replay first. A Maiden's Cry closes Memories. The recurring Huntmoon posting of the same name can re-recruit Shara.",
   },
   {
     id: 11,
@@ -135,7 +135,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Important Steals",
     missable: ["Chill Rod [Hidden]"],
     warning: "Target: Nu Mou Black Mage",
-    note: "Can be obtained in Frosty Mage (#045) [Hidden] or Hit Again! (#061) [Not Hidden].",
+    note: "In Frosty Mage (#045), steal Gelato's Sleet Rod, wait for him to equip the hidden Chill Rod, and steal it before destroying the second Magic Device. The rod is equipped openly in Hit Again! (#061).",
     mission: [45, 61],
   },
   {
@@ -643,7 +643,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
   },
   babus: {
     instruction: "After the story, finish Left Behind, enter a town for the cutscene, then go straight to the pub and accept With Babus before wandering.",
-    note: "Avoid completing Left Behind and A Maiden's Cry at the same time, and keep an open clan slot. With Babus returns in Madmoon if missed, and Babus can be re-recruited via Doned Here!.",
+    note: "Save the Stuffed Bear and do Memories on a separate save before completing A Maiden's Cry if you want the replay. Use Doned Here! in Bardmoon if Babus needs to rejoin later.",
   },
   "bangaa-helm": {
     note: "Quiet Sands (#018) is a 6-unit battle that ends after about 2 rounds when Cid Red-Cards Llednar; Present Day (#020) Battle 2 is Marche solo against invulnerable Llednar.",
@@ -677,7 +677,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
     note: "Snake Shield has no replacement if discarded — losing it permanently prevents recruiting Cheney.",
   },
   "chill-rod": {
-    note: "Worth grabbing early; later copies appear in repeatable Type 6 random mission rewards (#057, #117, #119, #236).",
+    note: "In Frosty Mage (#045), leave a Magic Device intact until you steal the rod. The second device's destruction ends the battle immediately.",
     details: ["Repeatable Type 6 missions include Prison Break (#057), Water City (#117), A Barren Land (#119), and One More Tail (#236)."],
   },
   cid: {
@@ -702,12 +702,12 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
     ],
   },
   eldena: {
-    instruction: "Get Elda's Cup in Hungry Ghost (#123), then recruit Eldena by completing Viera-eligible missions while holding Elda's Cup before Caravan Guard (#168).",
-    note: "Eldena offers to join after Viera-eligible missions while holding Elda's Cup. Caravan Guard (#168) consumes Elda's Cup and permanently ends your chance to recruit her.",
+    instruction: "Select Elda's Cup from Hungry Ghost (#123) on eligible missions and leave a clan slot open to recruit Eldena before accepting Caravan Guard (#168).",
+    note: "Use the Cup as your only recruiting item so another item cannot override it. Do not spend it on Caravan Guard (#168) until Eldena has joined.",
   },
   ezel: {
     instruction: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation to recruit Ezel.",
-    note: "Must be completed before Royal Valley (#024), the final story battle.",
+    note: "Do the first clear at Koringwood before Royal Valley (#024). Bored! in Sagemoon only becomes an option after clearing Reconciliation.",
   },
   "femme-fatale": {
     note: "Great late-story steal; Ritz also joins wearing Femme Fatale in postgame and can be re-recruited via Ritz's Offer.",
@@ -880,7 +880,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
   },
   shara: {
     instruction: "After the story, complete the Huntmoon dispatch A Maiden's Cry, then enter a town with an open clan slot to recruit Shara.",
-    note: "Avoid finishing A Maiden's Cry simultaneously with Left Behind. Shara can be re-recruited via recurring A Maiden's Cry in Huntmoon.",
+    note: "Complete With Babus first, and do Memories on a separate save before this dispatch if you want the replay. The second posting of A Maiden's Cry in Huntmoon can bring Shara back.",
   },
   "silver-coat": {
     note: "Do not skip this steal unless your world map has a 4-Woods Treasure Hunt spot — those are the only two single-player sources.",
@@ -1027,21 +1027,34 @@ const extraMissionSources: Record<string, AcquisitionSource[]> = {
   cheney: [{ recordId: 5, missions: [165], target: "Mission reward", method: "Obtain Snake Shield as a mission item", availability: "One-time mission; no replacement if discarded", note: "Hundred-Eye (#165) awards Snake Shield. Never discard it; carry it into any mission that does not consume it." }],
 };
 
+const postgameSteal = (locationLabel: string, target: string, note: string): AcquisitionSource => ({
+  missions: [],
+  locationLabel,
+  target,
+  method: "Steal",
+  availability: "One-time postgame Corrupt Judge mission",
+  note,
+});
+
 const extraDirectSources: Record<string, AcquisitionSource[]> = {
+  "angel-rings": [postgameSteal("Immunity Pass (#J04)", "Corrupt Judge (Mike)", "Take the Angel Ring before the boss KO, which ends the encounter.")],
+  "genji-helm": [postgameSteal("Favoritism (#J07)", "Corrupt Judge (Reinhold)", "Use Steal: Helm before defeating the Judge.")],
+  "mirror-mail": [postgameSteal("Decision Time (#J10)", "Corrupt Judges", "Take Mirror Mail before the last Judge falls.")],
+  "lordly-robe": [postgameSteal("No Jumping (#J09)", "Enemy formation", "Inspect the robe slots and take Lordly Robe before the final KO.")],
   "genji-armor": [{
     missions: [98],
     target: "Templar (Buckles)",
     method: "Steal",
     availability: "One-time listed encounter",
     note: "Steal Genji Armor from Templar (Buckles) in The Hero Blade (#098).",
-  }],
+  }, postgameSteal("Favoritism (#J07)", "Corrupt Judge (Reinhold)", "Use Steal: Armor before defeating the Judge.")],
   "genji-shield": [{
     missions: [96],
     target: "Ninja (Hanzou)",
     method: "Steal",
     availability: "One-time listed encounter",
     note: "Steal Genji Shield from Ninja (Hanzou) in Shadow Clan (#096).",
-  }],
+  }, postgameSteal("Favoritism (#J07)", "Corrupt Judge (Reinhold)", "Use Steal: Shield before defeating the Judge.")],
   "zeus-mace": [{
     missions: [],
     locationLabel: "Cleanup Time (#J01)",
@@ -1068,11 +1081,11 @@ const assessment = (
 
 const assessments: Record<string, Assessment> = {
   // --- Permanent Missables (Legacy) ---
-  eldena: assessment("permanent", "permanent", "essential", "verified", "Recruit before Caravan Guard (#168) consumes Elda's Cup.", ["Elda's Cup comes from Hungry Ghost (#123).", "Eldena offers to join after Viera-eligible missions while holding Elda's Cup.", "Caravan Guard (#168) consumes the cup if Eldena has not joined."], ["No replacement source exists for Elda's Cup."], "One-time recruitment item consumed by a later mission.", ["quest", "chars", "guild"]),
+  eldena: assessment("permanent", "permanent", "essential", "verified", "Recruit before Caravan Guard (#168) consumes Elda's Cup.", ["Elda's Cup comes from Hungry Ghost (#123).", "Select Elda's Cup on an eligible mission with a free clan slot left.", "Caravan Guard (#168) consumes the cup whether or not Eldena has joined."], ["No replacement source exists for Elda's Cup."], "One-time recruitment item consumed by a later mission.", ["quest", "chars", "guild"]),
   lini: assessment("permanent", "permanent", "essential", "verified", "Never discard The Hero Gaol (#062); no replacement exists.", ["The Hero Gaol is awarded by Oasis Frogs (#062).", "Carry it into any mission that does not consume it (including dispatch missions) to trigger Lini's join offer."], ["No replacement source exists if The Hero Gaol is discarded."], "Mission item has no second source in single-player; discarding it permanently blocks Lini.", ["quest", "chars", "guild"]),
   cheney: assessment("permanent", "permanent", "essential", "verified", "Never discard Snake Shield (#165); no replacement exists.", ["Snake Shield is awarded by Hundred-Eye (#165).", "Carry it into any mission that does not consume it (including dispatch missions) to trigger Cheney's join offer."], ["No replacement source exists if Snake Shield is discarded."], "Mission item has no second source in single-player; discarding it permanently blocks Cheney.", ["quest", "chars", "guild"]),
   quin: assessment("permanent", "permanent", "essential", "verified", "Recruit during Missing Prof (#063); sole recruitment chance.", ["The join offer is random; save before #063 and reset if Quin does not offer to join."], ["No later recruitment mission exists."], "Single non-repeatable recruitment opportunity.", ["quest", "chars", "guild"]),
-  ezel: assessment("permanent", "permanent", "essential", "verified", "Complete Reconciliation before Royal Valley (#024), the final story battle.", ["After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation.", "Ezel is the only secret character recruited prior to finishing the story."], ["No postgame recruitment path exists."], "Cutoff is the final story battle.", ["chars", "quest", "guild"]),
+  ezel: assessment("permanent", "permanent", "essential", "verified", "Complete Reconciliation before Royal Valley (#024), the final story battle.", ["After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation.", "Ezel is the only secret character recruited prior to finishing the story."], ["Bored! in Sagemoon can re-recruit Ezel only after Reconciliation has been cleared."], "The pre-finale route avoids relying on later availability.", ["chars", "quest", "guild"]),
   goblin: assessment("permanent", "permanent", "essential", "verified", "Capture a blue Goblin before its finite missions are exhausted.", ["Capturable in #032, #037, #044, #049, and #055.", "Herb Picking (#001) also has Goblins before Hunter is unlocked."], ["No repeatable single-player Goblin encounter exists after those missions."], "Goblins go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
   "goblin-punch": assessment("permanent", "permanent", "essential", "verified", "Learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are exhausted.", ["Available in #032, #037, #044, and #049. White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, and Herb Picking (#001) is pre-Blue Mage.", "The Paladin in The Dark Blade (#097) knows it, but that is a one-time No-Flee fight and unreliable."], ["Finite Goblin missions (#032, #037, #044, #049); #097 Paladin is not a dependable safeguard."], "Blue Goblins with Goblin Punch go extinct once #032, #037, #044, and #049 are cleared.", ["guild", "blue", "wiki"]),
   thundrake: assessment("permanent", "permanent", "essential", "verified", "Capture a Thundrake in one of its 5 capturable missions before they are exhausted.", ["Capturable in #011 Pale Company, #022 To Ambervale, #031 Ruby Red, #066 A Dragon's Aid, and #102 Wyrms Awaken.", "Thundrakes in #034 Magewyrm, #079 Wind Sigil, and #088 The Worldwyrm wear class ribbons and cannot be captured."], ["No repeatable single-player Thundrake encounter exists."], "Thundrakes go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
@@ -1082,8 +1095,8 @@ const assessments: Record<string, Assessment> = {
   // --- Conditional / Caution (Legacy + Upgraded Finite Map-Layout Steals) ---
   pallanza: assessment("conditional", "recoverable", "recommended", "verified", "Carry Wyrmstone (from #031 Ruby Red) into any mission that does not consume it.", ["A Dragon's Aid (#066) marks Wyrmstone UNUSED, so #066 does not consume it.", "Fast dispatch missions are the quickest way to trigger Pallanza's join offer; just do not discard Wyrmstone."], ["Carry Wyrmstone into any non-consuming mission until Pallanza offers to join."], "Corrects the old warning that #066 consumes Wyrmstone; still retain Wyrmstone until recruited.", ["quest", "chars", "guild"]),
   ritz: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Mortal Snow (requires #107 Old Friends); re-recruitable via Ritz's Offer in Kingmoon.", ["Keep at least one open clan slot (< 24 members) when finishing Mortal Snow.", "No verified link exists between Ritz's recruitment and Reconciliation."], ["Re-recruitable in Kingmoon via Ritz's Offer (re-joining also gives fresh copies of her gear)."], "Recoverable postgame recruit; main failure mode is a full 24-member clan.", ["chars", "quest", "guild"]),
-  babus: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Left Behind -> enter a town -> immediately accept With Babus before wandering.", ["Avoid finishing Left Behind and A Maiden's Cry simultaneously, and keep an open clan slot.", "If With Babus disappears from the pub, it reappears every Madmoon (Nu Mou month)."], ["With Babus recurs in Madmoon; once recruited, Babus is re-recruitable via Doned Here!."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
-  shara: assessment("conditional", "recoverable", "recommended", "verified", "Postgame A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.", ["Avoid finishing A Maiden's Cry simultaneously with Left Behind.", "Fixes old copy-pasted Babus/Reconciliation warning text."], ["Recurring Huntmoon mission A Maiden's Cry also re-recruits Shara if missed or dismissed."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
+  babus: assessment("conditional", "recoverable", "recommended", "verified", "Postgame Left Behind -> enter a town -> immediately accept With Babus before wandering.", ["Do not finish Left Behind and A Maiden's Cry together. Keep an open clan slot.", "Save the Stuffed Bear reward for Memories before clearing A Maiden's Cry if you want to replay the ending."], ["Doned Here! (Bardmoon) can re-recruit Babus after With Babus."], "Postgame recruit with a recurring re-recruitment dispatch.", ["chars", "quest", "guild"]),
+  shara: assessment("conditional", "recoverable", "recommended", "verified", "Postgame A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.", ["Complete With Babus first. Clearing this dispatch closes the Memories replay branch."], ["Recurring Huntmoon mission A Maiden's Cry also re-recruits Shara if missed or dismissed."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
   cid: assessment("conditional", "conditional", "recommended", "verified", "Complete all 300 numbered missions, visit Bervenia Palace, and finish Cleanup Time (#J01).", ["All 300 numbered missions are solo-completable without linking.", "Avoid discarding required mission items needed to unlock numbered quests."], ["Once recruited, Cid is re-recruitable via Cid's Mission."], "Depends on finishing all 300 numbered missions.", ["quest", "chars", "guild"]),
   "r4-anti-law": assessment("conditional", "conditional", "recommended", "verified", "Trade a Phoenix Down during Resistance (#106) negotiation to receive R4 Antilaw.", ["Winning Resistance (#106) by combat yields R3 Antilaw instead.", "R4 Antilaw is a consumable card (not unique permanent equipment)."], ["One-time negotiation reward in #106; higher-rank Antilaw cards exist in later missions and Ezel's shop."], "Depends on choosing negotiation over combat in #106.", ["quest", "wiki"]),
   "free-bervenia-087": assessment("conditional", "conditional", "recommended", "verified", "Save before attempting Free Bervenia! (#087).", ["Some players report that failing #087 prevents it from reappearing, though not reproduced on every copy.", "Keeping a save before attempting guarantees safe completion toward 300 missions."], ["Backup save before #087 eliminates failure risk."], "Conservative save-before-attempting warning for a late-game turf mission.", ["quest", "guild"]),
@@ -1099,7 +1112,7 @@ const assessments: Record<string, Assessment> = {
   bracers: assessment("optional", "recoverable", "optional", "verified", "Infinitely buyable in Sprohm Shop (20+ turfs) and common in recurring battles.", ["Lutia Mop-Up (#072) is a one-time early steal, not the sole source.", "Sprohm Shop stocks Bracers infinitely at 20+ turfs (Shop Upgrade 5+), plus recurring #040/#042/#043/#057 and Cid's starting gear."], ["Sprohm Shop (20+ turfs), recurring #040/#042/#043/#057 steals, and Cid's starting gear."], "Shop-buyable and widely available in recurring missions.", ["shop", "guild", "quest"]),
 
   // --- Recommended Steals (All Verified Recoverable) ---
-  "adaman-blade": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #016; guaranteed fixed reward from #285.", ["Also obtainable via Lv. 50 Catch from a throwing Ninja/Juggler."], ["Guaranteed fixed mission reward from #285; Lv. 50 Catch."], "Recoverable via guaranteed fixed mission reward.", ["guild", "quest", "prizes"]),
+  "adaman-blade": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #016; guaranteed fixed reward from #285.", ["Reserve one of the two Adaman Alloys (#131/#184) and a Broken Sword (#156/#189) for #285. Also obtainable via Lv. 50 Catch from a throwing Ninja/Juggler."], ["Guaranteed fixed mission reward from #285; Lv. 50 Catch."], "Recoverable via guaranteed fixed mission reward.", ["guild", "quest", "prizes"]),
   "aegis-shield": assessment("recommended", "recoverable", "recommended", "verified", "Early steals in #010/#060/#104; also Babus's starting gear and repeatable Type 7 rewards.", ["Repeatable Type 7 missions: Clan League (#043), Gulug Ghost (#116), Mirage Tower (#118).", "Also Babus's starting gear (re-recruitable via Doned Here!) and recurring #043D/#057."], ["Babus's starting gear (re-recruitable), repeatable Type 7 (#043, #116, #118), recurring #057/#043D, #090, #J01, #J09."], "Multiple verified renewable sources.", ["guild", "prizes", "quest"]),
   "angel-rings": assessment("recommended", "recoverable", "strongly-recommended", "verified", "Steal early in one-time Lutia Mop-Up (#072); guaranteed at Craft Lv. 20 and stealable in #J04.", ["Lutia Mop-Up (#072) is one-time (flee/reaccept exploit excluded).", "Guaranteed Clan Skill prize at Craft Lv. 20 plus postgame Immunity Pass (#J04) steal."], ["Guaranteed Craft Lv. 20 reward and postgame Immunity Pass (#J04) steal."], "Verified recoverable via Craft Lv. 20 and #J04 while remaining a top early steal.", ["guild", "mech", "quest"]),
   "arch-sword": assessment("recommended", "recoverable", "recommended", "verified", "Early hidden steal in #017; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also appears in #006, #081, and roaming clans."], ["Repeatable Type 6 rewards (#057, #117, #119, #236) and roaming clans."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
@@ -1259,12 +1272,13 @@ const STANDALONE_GOALS: AcquisitionGoal[] = ([
       {
         missions: [],
         placements: ["Delia Dunes"],
-        locationLabel: "World Map Treasure Hunt (4 Sands / 2 Bogs + 2 Caves) or No Literacy (#J06)",
-        target: "Delia Dunes #6 in Perfect Ivalice, or postgame No Literacy (#J06)",
-        method: "World Map Treasure Hunt / Postgame steal",
-        availability: "Map-layout dependent or one-time postgame Corrupt Judge mission",
-        note: "World Map Treasure Hunt (4 Sands at Delia Dunes #6 in Perfect Ivalice, or 2 Bogs + 2 Caves) or steal in postgame No Literacy (#J06).",
+        locationLabel: "World Map Treasure Hunt (4 Sands / 2 Bogs + 2 Caves)",
+        target: "Delia Dunes #6 in Perfect Ivalice",
+        method: "World Map Treasure Hunt",
+        availability: "Map-layout dependent",
+        note: "World Map Treasure Hunt (4 Sands at Delia Dunes #6 in Perfect Ivalice, or 2 Bogs + 2 Caves).",
       },
+      postgameSteal("No Literacy (#J06)", "Enemy accessory slot", "Steal Mindu Gem before the final KO. Equip Maintenance against the opposing Thief."),
     ],
     extraMissionSources: [],
     recordIds: [],

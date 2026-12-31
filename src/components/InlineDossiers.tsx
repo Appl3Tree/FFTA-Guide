@@ -27,6 +27,21 @@ export type MissionEnemyDossiersProps = {
 type MatchedEnemy = {
   entry: BestiaryEntry;
   countTag?: string;
+  capturable: boolean;
+  blueMagic?: BestiaryEntry["blueMagic"];
+};
+
+const missionEnemyExceptions: Readonly<Record<number, { id: string; noCapture?: true; noBlueMagic?: true }>> = {
+  11: { id: "thundrake", noBlueMagic: true },
+  22: { id: "thundrake", noBlueMagic: true },
+  31: { id: "thundrake", noBlueMagic: true },
+  34: { id: "thundrake", noCapture: true },
+  55: { id: "goblin", noBlueMagic: true },
+  76: { id: "lamia", noCapture: true },
+  78: { id: "ice-flan", noCapture: true },
+  79: { id: "thundrake", noCapture: true },
+  88: { id: "thundrake", noCapture: true },
+  95: { id: "malboro", noCapture: true },
 };
 
 const CATEGORY_LABEL: Record<BestiaryEntry["category"], string> = {
@@ -38,9 +53,11 @@ const CATEGORY_LABEL: Record<BestiaryEntry["category"], string> = {
 const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
   entry,
   countTag,
+  capturable,
+  blueMagic,
 }: MatchedEnemy) {
   const [isOpen, setIsOpen] = useState(false);
-  const blowup = entry.blueMagic ? /\bblowup\b/i.test(entry.blueMagic.spell) : false;
+  const blowup = blueMagic ? /\bblowup\b/i.test(blueMagic.spell) : false;
 
   return (
     <details
@@ -61,14 +78,14 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
               {CATEGORY_LABEL[entry.category]}
             </span>
           )}
-          {entry.capturable && (
+          {capturable && (
             <span data-tone="emerald" className="law-badge">
               Capturable
             </span>
           )}
-          {entry.blueMagic && (
+          {blueMagic && (
             <span data-tone="blue" className="law-badge">
-              Blue: {entry.blueMagic.spell}
+              Blue: {blueMagic.spell}
             </span>
           )}
           {entry.missableWarning && (
@@ -99,7 +116,7 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
             )}
             <span>
               <strong className="font-serif text-ink">Capture:</strong>{" "}
-              {entry.capturable ? "Yes (Hunter)" : "No"}
+              {capturable ? "Yes (Hunter)" : "No"}
             </span>
           </div>
 
@@ -131,18 +148,18 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
             </div>
           )}
 
-          {entry.blueMagic && (
+          {blueMagic && (
             <div data-tone="blue" className="rounded-[4px] border border-[#9db7ed] bg-[#f6f9ff] p-2.5 dark:border-[#2a487f] dark:bg-[#111e38]">
               <div className="flex flex-wrap items-center gap-1.5">
                 <BlueMagicIcon className="h-4 w-4 shrink-0 text-cobalt" />
                 <span className="font-bold text-[#153482] dark:text-[#dbeafe]">
-                  Blue Magic: {entry.blueMagic.spell}
+                  Blue Magic: {blueMagic.spell}
                 </span>
                 {blowup ? (
                   <span data-tone="red" className="law-badge">
                     Natural Cast Only
                   </span>
-                ) : entry.blueMagic.requiresControl ? (
+                ) : blueMagic.requiresControl ? (
                   <span data-tone="blue" className="law-badge">
                     Beastmaster Control
                   </span>
@@ -152,9 +169,9 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
                   </span>
                 )}
               </div>
-              {entry.blueMagic.note ? (
+              {blueMagic.note ? (
                 <p className="mt-1 leading-relaxed text-[#153482] dark:text-[#dbeafe]">
-                  {entry.blueMagic.note}
+                  {blueMagic.note}
                 </p>
               ) : blowup ? (
                 <p className="mt-1 leading-relaxed text-[#153482] dark:text-[#dbeafe]">
@@ -178,7 +195,10 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
               <span className="font-semibold text-ink">
                 Abilities:{" "}
               </span>
-              <span>{entry.abilities.join(", ")}</span>
+              <span>{(blueMagic || !entry.blueMagic
+                ? entry.abilities
+                : entry.abilities.filter((ability) => ability !== entry.blueMagic?.spell)
+              ).join(", ")}</span>
             </div>
           )}
 
@@ -209,6 +229,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
 }: MissionEnemyDossiersProps) {
   const matched = useMemo<MatchedEnemy[]>(() => {
     const seen = new Map<string, MatchedEnemy>();
+    const exception = missionNumber === undefined ? undefined : missionEnemyExceptions[missionNumber];
     const collect = (raw: string) => {
       const entry = lookupBestiaryByEnemyString(raw);
       if (!entry) return;
@@ -216,7 +237,13 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
       const countTag = countMatch ? `x${countMatch[1]}` : undefined;
       const existing = seen.get(entry.id);
       if (!existing) {
-        seen.set(entry.id, { entry, countTag });
+        const rule = exception?.id === entry.id ? exception : undefined;
+        seen.set(entry.id, {
+          entry,
+          countTag,
+          capturable: entry.capturable && !rule?.noCapture,
+          blueMagic: rule?.noBlueMagic ? undefined : entry.blueMagic,
+        });
       } else if (!existing.countTag && countTag) {
         existing.countTag = countTag;
       }
@@ -226,7 +253,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
       for (const raw of enemies) collect(raw);
     }
     return [...seen.values()];
-  }, [enemy, enemies]);
+  }, [enemy, enemies, missionNumber]);
 
   if (matched.length === 0) return null;
 
@@ -247,8 +274,8 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
       </div>
 
       <div className="space-y-1.5">
-        {matched.map(({ entry, countTag }) => (
-          <EnemyDossierDisclosure key={entry.id} entry={entry} countTag={countTag} />
+        {matched.map((match) => (
+          <EnemyDossierDisclosure key={match.entry.id} {...match} />
         ))}
       </div>
     </div>

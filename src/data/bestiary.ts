@@ -736,7 +736,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
       note: "Drains HP at melee range; easily learned against Aisen Ghosts or in #046 Prof in Trouble.",
     },
     locations: [
-      "Missions: #046 Prof in Trouble, #048 S.O.S., #080 Earth Sigil (Lich), Mortal Snow",
+      "Missions: #046 Prof in Trouble, #048 S.O.S., #080 Earth Sigil (Lich)",
       "Clans: Aisen Ghosts",
       "Turf: Help Ahli!",
     ],
@@ -762,7 +762,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
       note: "Hits every unit whose level shares the Vampire's ones digit (e.g., Lv. 22 hits Lv. 12, 22, 32). Match your learner's ones digit to the Vampire and wear Dark-mitigating gear if needed.",
     },
     locations: [
-      "Missions: #018 Quiet Sands (Battle 2), #087 Free Bervenia!, Mortal Snow",
+      "Missions: #018 Quiet Sands (Battle 2), #035 Salika Keep, #086 Last Stand, #087 Free Bervenia!, Mortal Snow",
       "Clans: Bloodthirsters",
       "Turf: Help Ahli!",
     ],

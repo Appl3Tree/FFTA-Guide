@@ -10,6 +10,7 @@ import { BESTIARY } from "../src/data/bestiary.ts";
 import { EQUIPMENT, lookupEquipmentByName } from "../src/data/equipment.ts";
 import { JOBS } from "../src/data/jobs.ts";
 import { SHOP_NOTES, SHOP_UPGRADE_TIERS, TOWN_SHOPS } from "../src/data/shops.ts";
+import { ROUTE_STOPS, SPECIAL_MISSION_REF } from "../src/data/guide.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const sourceDir = join(root, "src");
@@ -194,11 +195,26 @@ for (const mission of missions) {
   if (id === 79 && !enemies.some((entry) => /Thundrake/i.test(entry ?? ""))) {
     errors.push("Mission #079 Wind Sigil: missing Thundrake (Tiamat)");
   }
-  if (id === 80 && !enemies.some((entry) => /Vampire/i.test(entry ?? ""))) {
-    errors.push("Mission #080 Earth Sigil: missing Vampire (Lich)");
+  if (id === 80 && !enemies.includes("Zombie (Lich)")) {
+    errors.push("Mission #080 Earth Sigil: missing Zombie (Lich)");
   }
-  if (id === 81 && !enemies.some((entry) => /Templar/i.test(entry ?? ""))) {
-    errors.push("Mission #081 The Redwings: missing Templar (Grissom)");
+  if (id === 81 && !enemies.includes("Paladin (Grissom)")) {
+    errors.push("Mission #081 The Redwings: missing Paladin (Grissom)");
+  }
+  if (id >= 25 && id <= 300) {
+    if (!/^\d+ Gil$/.test(stringValue(field(mission, "cost")) ?? "")) errors.push(`Mission #${id}: missing base fee`);
+    checkStrings(rewards, `Mission #${id} rewards`);
+    const type = stringValue(field(mission, "type"));
+    if (id >= 113) {
+      if (!/^\d+ (?:days?|battles?|enem(?:y|ies))$/.test(stringValue(field(mission, "dispatch_time")) ?? "")) {
+        errors.push(`Mission #${id}: missing dispatch duration`);
+      }
+    } else {
+      if (!/^(?:Forever|\d+ days)$/.test(stringValue(field(mission, "available_for")) ?? "")) {
+        errors.push(`Mission #${id}: missing accepted battle deadline`);
+      }
+      if (type !== "Dispatch") checkStrings(enemies, `Mission #${id} enemies`);
+    }
   }
   if (id === 141 && !rewards.some((entry) => /Friend Badge/i.test(entry ?? ""))) {
     errors.push("Mission #141 Young Love: expected Friend Badge reward");
@@ -207,6 +223,26 @@ for (const mission of missions) {
     errors.push("Mission #204 Seeking Silver: expected Silvril reward");
   }
 }
+
+const specialIds = unique(SPECIAL_MISSION_REF.map((mission) => mission.id), "Unnumbered mission IDs");
+const routedSpecialIds = new Set();
+for (const stop of ROUTE_STOPS) {
+  for (const id of stop.specialMissions ?? []) {
+    if (!specialIds.has(id)) errors.push(`${stop.key}: unknown unnumbered mission ${id}`);
+    if (routedSpecialIds.has(id)) errors.push(`${stop.key}: duplicate unnumbered mission ${id}`);
+    routedSpecialIds.add(id);
+  }
+}
+for (const mission of SPECIAL_MISSION_REF) {
+  const label = `Unnumbered mission ${mission.id}`;
+  checkFields(mission, ["name", "strategy", "cost"], label);
+  checkStrings(mission.prerequisites, `${label} prerequisites`);
+  checkStrings(mission.reward, `${label} rewards`);
+  if (mission.type === "Dispatch") checkFields(mission, ["dispatch_time"], label);
+  else checkStrings(mission.enemies, `${label} enemies`);
+  if (!routedSpecialIds.has(mission.id)) errors.push(`${label}: missing from the route`);
+}
+completeRange(SPECIAL_MISSION_REF.filter((mission) => mission.group === "judges").map((mission) => Number(mission.id.slice(1))), 1, 10, "Corrupt Judge missions");
 
 const spells = elements(data("BLUE_MAGIC_REF", ts.isArrayLiteralExpression));
 namedRows(spells, "name", 20, "Blue Magic");
@@ -276,12 +312,20 @@ assertRouteBefore(225, 109, "Malboro Hunt supplies Cyril Ice needed for Snow Fai
 assertRouteBefore(165, 129, "Hundred-Eye is a prerequisite for Danger Pass");
 assertRouteBefore(71, 72, "Nubswood Base is a prerequisite for Lutia Mop-up");
 assertRouteBefore(72, 73, "Lutia Mop-up is a prerequisite for Borzoi Falling");
+assertRouteBefore(172, 123, "Frozen Spring supplies Dragon Bone for Hungry Ghost");
+assertRouteBefore(123, 168, "Recruit Eldena before Caravan Guard spends the Cup");
+assertRouteBefore(167, 145, "Mad Alchemist supplies the only Mythril Pick");
+assertRouteBefore(207, 131, "Metal Hunt supplies Adamantite for the first Adaman Alloy");
+assertRouteBefore(131, 285, "Blade & Turtle needs Adaman Alloy");
+assertRouteBefore(131, 297, "Armor & Turtle needs Adaman Alloy");
+assertRouteBefore(261, 87, "Jagd Dorsa unlocks the Gukko's Return rumor");
 if (routeBlockByMission.get(106) !== "post-022") {
   errors.push(`ROUTE_STOPS ordering: #106 Resistance must be in post-022 (found ${JSON.stringify(routeBlockByMission.get(106))})`);
 }
 
 completeRange(GLOBAL_MISSABLES.map((record) => record.id), 1, 71, "Legacy acquisition records");
 const legacyRecords = new Set(GLOBAL_MISSABLES.map((record) => record.id));
+count(ACQUISITION_GOALS, 78, "Canonical acquisition goals");
 unique(ACQUISITION_GOALS.map((goal) => goal.id), "Acquisition goal IDs");
 const goalById = new Map(ACQUISITION_GOALS.map((goal) => [goal.id, goal]));
 for (const record of GLOBAL_MISSABLES) {

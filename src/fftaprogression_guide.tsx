@@ -59,9 +59,11 @@ import {
   MAP_PLACEMENTS,
   MISSION_REF,
   ROUTE_STOPS,
+  SPECIAL_MISSION_REF,
   type BlueRef,
   type CapRef,
   type QuestRef,
+  type SpecialMissionRef,
 } from "./data/guide";
 import { SHOP_UPGRADE_TIERS } from "./data/shops";
 import {
@@ -212,15 +214,15 @@ function renderStrategyParagraph(paragraph: string, keyPrefix: string): React.Re
   );
 }
 
-function renderStrategyBlocks(strategy: string, missionNumber: number): React.ReactNode {
+function renderStrategyBlocks(strategy: string, mission: string | number): React.ReactNode {
   const paragraphs = strategy
     .trim()
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean);
   return paragraphs.map((paragraph, index) => (
-    <p key={`strat-${missionNumber}-${index}`} className="codex-prose">
-      {renderStrategyParagraph(paragraph, `strat-${missionNumber}-${index}`)}
+    <p key={`strat-${mission}-${index}`} className="codex-prose">
+      {renderStrategyParagraph(paragraph, `strat-${mission}-${index}`)}
     </p>
   ));
 }
@@ -233,7 +235,7 @@ const LATE_STORY_TACTICAL_PREVIEW: Readonly<Record<number, string>> = {
   21: "Split 3 units on each flank. Neutralize the Juggler (steal knife), ban Color Magic or Skills with Law Cards to cripple the Blue Mage and Giga Flare Sage, and avoid lining up against White Monk Earth Render.",
   22: "Advance front-to-back: burst the Coeurl (Blaster petrify) first, check unit levels against Jawbreaker's LV3 Def-Less / LV5 Death, cleanse Big Malboro's Bad Breath, and capture the Thundrake if you still need it.",
   23: "Hold short of the bridge vs. an all-Viera clan. Neutralize the fast Ninja-Tabi Assassin first (Last Breath), steal the rare Silver Coat from the Summoner before finishing the boss, and spread out against Madeen.",
-  24: "Point of No Return for Ezel's Reconciliation — recruit Ezel first! Items stolen inside #024 are NOT kept after the credits. Three consecutive battles: burst the first boss with White Mage support; ignore the Deph summons in Battle 2 and focus-fire the boss; focus-fire the final boss in Battle 3 while watching Lawshift and Wicca (Omega/Alpha).",
+  24: "Finish Ezel's Reconciliation at Koringwood before entering Ambervale. Items stolen inside #024 are not kept on the clear save. Three consecutive battles: bring White Mage support; focus each boss instead of its summons; recheck the active bans immediately after Lawshift in the final battle.",
 };
 
 type Row = Record<string, unknown>;
@@ -816,8 +818,8 @@ const MissionAcquisitionList = memo(function MissionAcquisitionList({
   const recruitmentPreparation = (goal: AcquisitionGoal) => {
     const copy: Record<string, string> = {
       eldena:
-        "Get Elda's Cup here. Recruit Eldena on a Viera-eligible mission before Caravan Guard (#168) consumes it.",
-      lini: "Get The Hero Gaol here. Never discard it — keep it until Lini joins your clan.",
+        "Get Elda's Cup here. Select it on a mission that allows item-based recruits, and keep a clan slot open. Recruit Eldena before accepting Caravan Guard (#168), which consumes the Cup.",
+      lini: "Get The Hero Gaol here. Select it on an eligible mission with an open clan slot to roll for Lini, and examine it in the item list to unlock its quests. Never discard it.",
       pallanza:
         "Get Wyrmstone here. Carry it into any mission that does not consume it (including quick dispatch missions or A Dragon's Aid #066) to recruit Pallanza.",
       cheney:
@@ -1209,7 +1211,7 @@ function KV({ l, v }: { l: string; v?: string }) {
   ) : null;
 }
 
-function BulletList({ l, a }: { l: string; a?: string[] }) {
+function BulletList({ l, a }: { l: string; a?: readonly string[] }) {
   return a && a.length > 0 ? (
     <div>
       <div className="font-semibold text-ink">{l}:</div>
@@ -1222,6 +1224,98 @@ function BulletList({ l, a }: { l: string; a?: string[] }) {
       </ul>
     </div>
   ) : null;
+}
+
+function MissionTiming({ mission }: { mission: Pick<QuestRef, "pub" | "available_for" | "recommended_dispatch"> }) {
+  const { activeDays = 40, timeoutDays = 20, month, town, repeat } = mission.pub ?? {};
+  const posting = activeDays === "always" ? "Always once unlocked" : `${activeDays} days when posted`;
+  const returns = typeof repeat === "number"
+    ? `After ${repeat} days (subject to the posting conditions)`
+    : repeat === "turf"
+      ? "If the turf is lost"
+      : repeat === "league"
+        ? "On the next Clan League cycle"
+        : "No";
+
+  return (
+    <>
+      <KV l="Pub listing" v={`${posting}${month ? ` · Opens in ${month}` : ""}${town ? ` · ${town} Pub only` : ""}`} />
+      <KV l="After accepting" v={mission.available_for === "Forever" ? "No battle deadline" : mission.available_for} />
+      {timeoutDays !== null && <KV l="Before a failed or canceled posting can return" v={`Wait ${timeoutDays} days`} />}
+      <KV l="Repeat after winning" v={returns} />
+      <KV l="Dispatch bonuses (optional)" v={mission.recommended_dispatch} />
+    </>
+  );
+}
+
+const specialMissionById = new Map(SPECIAL_MISSION_REF.map((mission) => [mission.id, mission]));
+const specialMissionGroups = [
+  ["league", "Clan League Qualifiers"],
+  ["recruits", "Recruitment and Replay Missions"],
+  ["judges", "Corrupt Judge Campaign"],
+] as const;
+
+function SpecialMissionRow({ mission }: { mission: SpecialMissionRef }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className="folio-item">
+      <details onToggle={(event) => setOpen(event.currentTarget.open)}>
+        <summary className="min-h-10 cursor-pointer py-2 font-bold text-ink">
+          {mission.group === "judges" && <span className="ledger-number text-gold">#{mission.id} · </span>}
+          {mission.name}
+          <span className="ml-2 font-mono text-xs font-normal text-ink-soft">{mission.type}{mission.location ? ` · ${mission.location}` : ""}</span>
+        </summary>
+        {open && (
+          <div className="mt-1 space-y-1.5 text-sm text-ink">
+            <KV l="Base fee" v={mission.cost} />
+            <KV l="Dispatch return" v={mission.dispatch_time} />
+            <MissionTiming mission={mission} />
+            <BulletList l="Prerequisites" a={mission.prerequisites} />
+            <BulletList l="Required items" a={mission.req_items} />
+            <BulletList l="Enemies" a={mission.enemies} />
+            <BulletList l="Priority steals" a={mission.steals} />
+            {renderStrategyBlocks(mission.strategy, mission.id)}
+            <BulletList l="Rewards" a={mission.reward} />
+            <KV l="Recruit" v={mission.recruit} />
+          </div>
+        )}
+      </details>
+    </li>
+  );
+}
+
+function SpecialMissionSection({ ids, storyCompleted }: { ids?: readonly string[]; storyCompleted: boolean }) {
+  const [open, setOpen] = useState(false);
+  const missions = open
+    ? (ids ? ids.map((id) => specialMissionById.get(id)!) : SPECIAL_MISSION_REF)
+    : undefined;
+
+  return (
+    <details className="folio-recess p-3" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary className="min-h-10 cursor-pointer py-2 font-display text-sm font-bold text-ink">
+        Unnumbered &amp; Judge Missions
+      </summary>
+      {missions && (
+        <div className="space-y-3">
+          <p className="text-sm text-ink-soft">These missions do not count toward the 300 numbered missions.</p>
+          {specialMissionGroups.map(([group, label]) => {
+            const rows = missions.filter((mission) => mission.group === group && (storyCompleted || mission.scope !== "postgame"));
+            return rows.length > 0 && (
+              <div key={group} role="group" aria-label={label}>
+                <p className="mb-1 font-display text-xs font-bold uppercase text-gold">{label}</p>
+                <ul className="space-y-1.5">
+                  {rows.map((mission) => <SpecialMissionRow key={mission.id} mission={mission} />)}
+                </ul>
+              </div>
+            );
+          })}
+          {!storyCompleted && missions.some((mission) => mission.scope === "postgame") && (
+            <p className="text-sm text-ink-soft">Mark Royal Valley (#024) complete to reveal the postgame missions.</p>
+          )}
+        </div>
+      )}
+    </details>
+  );
 }
 
 const GlobalMissionRow = memo(function GlobalMissionRow({
@@ -1245,13 +1339,14 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
         <span>{mission.type}</span>
         {mission.location && <span>· {mission.location}</span>}
         {mission.difficulty && <span>· {mission.difficulty}</span>}
-        {mission.cost && <span>· Fee: {mission.cost}</span>}
+        {mission.cost && <span>· Base fee: {mission.cost}</span>}
         {mission.dispatch_time && <span>· Dispatch: {mission.dispatch_time}</span>}
       </div>
       {mission.description && (
         <div className="mt-1 text-base text-ink">{mission.description}</div>
       )}
       <div className="mt-1.5 space-y-1 text-sm text-ink">
+        {mission.number >= 25 && <MissionTiming mission={mission} />}
         <KV l="Required Job" v={mission.req_job} />
         <KV l="Forbidden Job" v={mission.forbidden_job} />
         <KV l="Required Skill" v={mission.req_skill} />
@@ -1259,6 +1354,7 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
         <BulletList l="Required Items" a={mission.req_items} />
         <BulletList l="Rewards" a={mission.reward} />
         <BulletList l="Enemies" a={mission.enemies} />
+        {mission.number >= 25 && mission.strategy && renderStrategyBlocks(mission.strategy, mission.number)}
       </div>
       <Suspense fallback={null}>
         <LazyMissionEnemyDossiers enemies={mission.enemies} missionNumber={mission.number} />
@@ -1351,6 +1447,7 @@ const SideMissionRow = memo(function SideMissionRow({
             {mission.description}
           </p>
         )}
+        <MissionTiming mission={mission} />
         <BulletList l="Prerequisites" a={mission.prerequisites} />
         <KV l="Required Job" v={mission.req_job} />
         <KV l="Forbidden Job" v={mission.forbidden_job} />
@@ -1358,6 +1455,7 @@ const SideMissionRow = memo(function SideMissionRow({
         <BulletList l="Required Items" a={mission.req_items} />
         <BulletList l="Rewards" a={mission.reward} />
         <BulletList l="Enemies" a={mission.enemies} />
+        {mission.strategy && renderStrategyBlocks(mission.strategy, num)}
         <Suspense fallback={null}>
           <LazyMissionEnemyDossiers enemies={mission.enemies} missionNumber={num} />
           <LazyMissionEquipmentDossiers items={itemDossierNames} title="Items & Rewards" />
@@ -1411,7 +1509,7 @@ const SideMissionRow = memo(function SideMissionRow({
                 )}
                 {mission.cost && (
                   <span className="font-mono text-xs text-ink-soft">
-                    · {mission.cost}
+                    · Base fee: {mission.cost}
                   </span>
                 )}
                 {mission.dispatch_time && (
@@ -2572,7 +2670,7 @@ const FFTAProgressionGuide: React.FC = () => {
             <Panel
               id="global-missions-panel"
               title="Mission Reference (All 300 Missions)"
-              subtitle="Only 16 missions appear at the pub at once. Complete or abandon one to make room if the mission you want is missing."
+              subtitle="Fees are before turf adjustments. Unfreed towns add 50%; holding turf can reduce the fee at liberated towns. Check the posting month and town if a mission is missing."
               icon={<PubMissionScrollIcon className="h-4 w-4" />}
               border={TRACKER_PALETTE[TRACKER_COLOR.missions].border}
               buttonColor={TRACKER_PALETTE[TRACKER_COLOR.missions].button}
@@ -2590,8 +2688,14 @@ const FFTAProgressionGuide: React.FC = () => {
                 </div>
               }
             >
+              <div className="mb-3">
+                <SpecialMissionSection storyCompleted={storyCompleted} />
+              </div>
+              <p className="mb-2 text-sm text-ink-soft">
+                You can hold 64 mission items. When you run out of room, discard only items you can replace. Keep Adaman Alloy, Mythril Pick and the recruit items until their jobs or recruitments are done.
+              </p>
               <CollapsibleTwoTables
-                title="Repeatable Quest Items (Safe to discard/use)"
+                title="Replaceable Mission Items (Repeatable Sources)"
                 tone="amber"
                 leftTitle="Repeatable Mission Items (A–L)"
                 leftRows={REPEATABLE_ITEMS_LEFT}
@@ -3039,7 +3143,7 @@ const FFTAProgressionGuide: React.FC = () => {
                                           </span>
                                           {q.location && <span>Location: {q.location}</span>}
                                           {q.difficulty && <span>· Difficulty: {q.difficulty}</span>}
-                                          {q.cost && <span>· Fee: {q.cost}</span>}
+                                          {q.cost && <span>· Base fee: {q.cost}</span>}
                                         </div>
                                       )}
                                     </div>
@@ -3328,6 +3432,10 @@ const FFTAProgressionGuide: React.FC = () => {
                           </Panel>
                         )}
 
+                        {b.key === "post-022" && b.specialMissions && (
+                          <SpecialMissionSection ids={b.specialMissions} storyCompleted={storyCompleted} />
+                        )}
+
                         {b.kind === "between" && quest.length > 0 && (
                           <Panel
                             headingLevel="h4"
@@ -3363,6 +3471,10 @@ const FFTAProgressionGuide: React.FC = () => {
                               ))}
                             </ul>
                           </Panel>
+                        )}
+
+                        {b.key !== "post-022" && b.specialMissions && (
+                          <SpecialMissionSection ids={b.specialMissions} storyCompleted={storyCompleted} />
                         )}
 
                         {(["permanent", "recommended", "conditional", "optional"] as const).map(

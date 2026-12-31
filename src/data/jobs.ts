@@ -62,6 +62,7 @@ const thief = {
   equippable: ["Knives", "Hats", "Clothing"],
   standoutAbilities: [
     ability("Steal: Shield", "A", 200, "Scramasax"),
+    ability("Steal: Access.", "A", 300, "Jambiya", "Takes accessories, including Ribbons and rings."),
     ability("Steal: Helm", "A", 300, "Kard"),
     ability("Steal: Armor", "A", 300, "Rondell Dagger"),
     ability("Steal: Weapon", "A", 300, "Sword Breaker"),
@@ -574,7 +575,7 @@ export const JOBS: readonly JobEntry[] = [
   }),
 
   job("Secret", {
-    name: "Hermetic", tier: "secret", unlockRequirements: "Recruit Ezel: gossip at the Cadoan card shop and complete Reconciliation after his earlier card-shop request.",
+    name: "Hermetic", tier: "secret", unlockRequirements: "After #022, clear #106 Resistance and #056 New Antilaw. Gossip again at the Cadoan Card Shop, then clear Reconciliation in Koringwood before #024. Leave a clan slot open.",
     command: "Hermetics", move: 3, jump: 2, evade: 35,
     equippable: ["Maces", "Hats", "Clothing"],
     growthProfile: "Strong magic power and resistance with low physical growth. Starts with a large MP pool.",
@@ -587,7 +588,7 @@ export const JOBS: readonly JobEntry[] = [
     roleTip: "Open with Azoth against groups that can be put to sleep. When facing immune enemies, lean on Astra or items.",
   }),
   job("Secret", {
-    name: "Runeseeker", tier: "secret", unlockRequirements: "Recruit Babus: after the main story, complete Left Behind, enter a town, then complete With Babus.",
+    name: "Runeseeker", tier: "secret", unlockRequirements: "After #024, send Left Behind, enter a town for the invitation and take With Babus at the Pub. Clear it in Ambervale before A Maiden’s Cry if you want the Memories replay.",
     command: "Rune", move: 4, jump: 2, evade: 50,
     equippable: ["Maces", "Hats", "Clothing", "Robes", "Shields"],
     growthProfile: "Exceptional MP growth, good HP, weapon attack and magic power, with weaker defenses and modest speed.",
@@ -602,7 +603,7 @@ export const JOBS: readonly JobEntry[] = [
     roleTip: "Use Stillness to give your clan time to act. Against a durable enemy vulnerable to gravity, start with Demi while its HP is high.",
   }),
   job("Secret", {
-    name: "Judgemaster", tier: "secret", unlockRequirements: "Recruit Cid: clear all 300 missions, visit Bervenia Palace, then complete Cleanup Time.",
+    name: "Judgemaster", tier: "secret", unlockRequirements: "Clear all 300 numbered missions and visit Bervenia Palace for the Corrupt Judges Rumor scene. Accept Cleanup Time (#J01), win in Cadoan, and recruit Cid with an open clan slot.",
     command: "Advanced Law", move: 3, jump: 2, evade: 40,
     equippable: ["Knightswords", "Greatswords", "Helmets", "Armor", "Robes", "Shields"],
     growthProfile: "High HP and physical defense, good attack and magic resistance, with little MP growth.",

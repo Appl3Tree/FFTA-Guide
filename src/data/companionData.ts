@@ -84,7 +84,7 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
     townId: "cyril",
     tiers: [0],
     summary:
-      "Cyril is open from the start (Human 10% weapon discount) and Sprohm opens as soon as you place slot #14 (Bangaa 10% weapon discount). Buy early job-enabling AP weapons and recovery supplies — Snowball Fight and Bangaas already count as 2 of the 10 battles toward Tier 1.",
+      "Cyril is open from the start (Human 10% weapon discount) and Sprohm opens as soon as you place slot #14 (Bangaa 10% weapon discount). Buy early job-enabling AP weapons and recovery supplies — Snowball Fight and Lizard Men!? already count as 2 of the 10 battles toward Tier 1.",
     discountNote: "Buy Human arms in Cyril and Bangaa arms in Sprohm for 10% off regular weapons.",
     recommendedBuys: [
       { item: "War Trumpet", reason: "Teaches Beastmaster Control (Goblin & Panther) — essential for learning missable Goblin Punch!" },
@@ -110,11 +110,11 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
     thresholdKind: "battles",
     tiers: [1],
     summary:
-      "Tier 1 is battle-count driven — NOT tied to a fixed story mission. As soon as your clan finishes 10 total engagements (Snowball Fight and Bangaas count as 2), every town shop adds these vital AP weapons.",
+      "Tier 1 is battle-count driven — NOT tied to a fixed story mission. As soon as your clan finishes 10 total engagements (Snowball Fight and Lizard Men!? count as 2), every town shop adds these vital AP weapons.",
     recommendedBuys: [
       { item: "Blue Saber", reason: "Teaches Blue Mage Learning (400 AP) — buy immediately so Humans can learn all 20 Blue Magic!", highlight: true },
       { item: "Ranger Bow", reason: "Teaches Hunter Capture (200 AP) — buy immediately before finite Blue Goblins disappear!", highlight: true },
-      { item: "Earth Bell", reason: "Teaches Beastmaster Control (Dragon, 200 AP) — required for Mighty Guard (#007) & finite Dragon Force!", highlight: true },
+      { item: "Earth Bell", reason: "Teaches Beastmaster Control (Dragon, 200 AP) — use it or Charm to direct Mighty Guard (#007) and Dragon Force onto your learner.", highlight: true },
       { item: "Firewheel Rod", reason: "Teaches Time Mage Haste (200 AP) and Black Mage Fira." },
       { item: "Thunder Rod", reason: "Teaches Time Mage Reflect (300 AP) and Black Mage Thundara." },
       { item: "Sleet Rod", reason: "Teaches Time Mage Silence (200 AP) and Black Mage Blizzara." },
@@ -138,7 +138,7 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
       "Tier 2 unlocks across all town shops as soon as your clan completes 20 total battles. Grab Thief steal gear, hidden-item scanners, and Holy-absorbing armor before midgame bosses.",
     recommendedBuys: [
       { item: "Rondell Dagger", reason: "Teaches Thief Steal: Armor (300 AP) & Nulls Immobilize/Disable — essential for Babus, Llednar & Ritz!", highlight: true },
-      { item: "Kard", reason: "Teaches Thief Steal: Helm (300 AP) — essential for Llednar Bangaa Helm & Ribbons!", highlight: true },
+      { item: "Kard", reason: "Teaches Thief Steal: Helm (300 AP) — use it for Llednar’s Bangaa Helm. For Ribbons, bring Jambiya’s Steal: Access.", highlight: true },
       { item: "Burglar Sword", reason: "Teaches Soldier Sensor (300 AP) to inspect hidden enemy steal slots.", highlight: true },
       { item: "Paraiba Blade", reason: "Teaches Mog Knight Mog Peek (300 AP) to inspect hidden enemy steal slots." },
       { item: "Mistle Robe", reason: "Absorbs Holy & Nulls KO — turns Mateus's Star Cross into a party heal and blocks Assassin Last Breath!", highlight: true },
@@ -190,7 +190,7 @@ export const INLINE_SHOP_WINDOWS: readonly InlineShopWindow[] = [
     turfSpecialTiers: [3],
     checkableTurfTiers: [3],
     extraNotes: [
-      "Cureall does NOT cure Immobilize, Disable, or Zombie — keep Bandages and Holy Water stocked.",
+      "Cureall does not remove Charm, Immobilize, Disable, or Zombie. Use Dispel for Charm, Bandage for bind effects, and Holy Water for Zombie.",
       "Nono's Trade Goods (after #012) sells rare Mythril weapons by item category; the first stock is solo-available.",
     ],
   },
@@ -293,6 +293,60 @@ export type RouteTacticalAlert = {
 
 export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
   {
+    id: "alert-post-002-pub-queue",
+    routeStopKey: "post-002",
+    category: "warning",
+    title: "A Missing Pub Posting May Be Waiting in the Queue",
+    detail:
+      "The game tracks up to 64 eligible jobs but the Pub only shows up to 16, including accepted jobs. Check the posting month and town, then finish a listed job or accept and cancel a low-priority one to free a slot. Most listings cycle through 40 days posted and 20 days off; travel a short loop and recheck, watching accepted deadlines. Fees here are base prices: an unfreed town adds 50%, while liberated town Pubs can give a turf discount.",
+    recovery: "recoverable",
+  },
+  {
+    id: "alert-post-002-dispatch-steal-setup",
+    routeStopKey: "post-002",
+    category: "steal",
+    title: "Dispatch Safely and Train an Early Weapon Thief",
+    detail:
+      "Before paying for a dispatch, pick a spare clanner who jumps on the selection screen; walking or kneeling signals worse odds. Match any required job, avoid a forbidden job and use recommended jobs as a bonus. Send out Negotiation-building jobs rather than grinding levels if you want an early Cinquedea at Negotiation Lv. 30. Equip it on a Thief for Steal: Ability, then copy Steal: Weapon in #027, or learn it from the Sword Breaker stolen in #026.",
+    recovery: "recoverable",
+  },
+  {
+    id: "alert-post-003-mythril-pick",
+    routeStopKey: "post-003",
+    category: "warning",
+    title: "Keep the Mythril Pick for Goblin Town",
+    detail:
+      "Send #167 Mad Alchemist after #003 and keep the only Mythril Pick. #145 Goblin Town consumes it in the next window; its Monster Guide pays for another mission. Do not discard either item when the mission-item bag fills.",
+    recovery: "permanent",
+  },
+  {
+    id: "alert-post-006-pub-cycle",
+    routeStopKey: "post-006",
+    category: "law",
+    title: "Visit Ezel and Rotate the Pub List",
+    detail:
+      "If Cadoan’s Pub is full, clear or cancel a blocking posting or advance through its cooldown. Check the town and month for the missing job. At the separate Card Shop, stock the Antilaws your party will need. During battle press B, then Start → Law Cards: use an Antilaw to remove the relevant ban, or add a Law Card to limit an enemy command. Check the laws before every engagement; cards do not work in Jagds or card-banned tourneys.",
+    recovery: "recoverable",
+  },
+  {
+    id: "alert-post-013-adaman-alloy",
+    routeStopKey: "post-013",
+    category: "warning",
+    title: "Reserve Both Adaman Alloys",
+    detail:
+      "Run repeatable #207 Metal Hunt for two Adamantites, then send #131 at Smithing Lv. 15 for the first Adaman Alloy. Give one Alloy to #285 Blade & Turtle (with a Broken Sword) and the other to #297 Armor & Turtle (with a Rat Tail). #184 Adaman Order after #087 is the only other Alloy. Keep both; losing one prevents a numbered clear.",
+    recovery: "permanent",
+  },
+  {
+    id: "alert-post-019-sword-reserves",
+    routeStopKey: "post-019",
+    category: "warning",
+    title: "Do Not Mix Up Rusty, Broken, and Bent Swords",
+    detail:
+      "Save the Rusty Sword from #155 for #290 or #098; #188 supplies the second. Save the Broken Sword from #156 for #289 or #285; #189 supplies the second. Reserve the Bent Sword from #157 for #286 or #097; #190 supplies the second. These rewards do not repeat. If a job needs the second copy, return after the finale rather than discarding any sword.",
+    recovery: "permanent",
+  },
+  {
     id: "alert-post-001-goblin-punch-blowup",
     routeStopKey: "post-001",
     category: "blue-magic",
@@ -325,7 +379,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "recruit",
     title: "Do NOT Discard The Hero Gaol (#062) or Spend Elda's Cup (#123)!",
     detail:
-      "Oasis Frogs (#062) gives The Hero Gaol (Lini) with ZERO replacement if discarded. Hungry Ghost (#123) gives Elda's Cup (Eldena) — recruit Eldena on Viera-eligible missions BEFORE #168 Caravan Guard in post-007 consumes the cup forever!",
+      "Get The Hero Gaol in Cadoan’s #062, examine it in the mission-item menu and select it on eligible missions for Lini. Finish #172 Frozen Spring for Dragon Bone, then #123 Hungry Ghost for Elda’s Cup. Take the Cup by itself into eligible missions with a free clan slot until Eldena joins. Do this before accepting #168 Caravan Guard, which consumes it.",
     recovery: "permanent",
   },
   {
@@ -370,7 +424,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "steal",
     title: "Hidden Cinquedea Steal (Thief · Teaches Steal: Ability)",
     detail:
-      "Steal the Thief's visible Zorlin Shape first, let it stay conscious to re-equip its hidden Cinquedea, or inspect with Sensor/Mog Peek. Backup routes exist via Negotiation Lv. 30, 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39).",
+      "Use Sensor or Mog Peek to confirm what is hidden. Steal the Thief’s equipped Zorlin Shape first, let him use Item to equip Cinquedea, then steal again before the last KO. Backup routes exist via Negotiation Lv. 30, 2 Woods + 2 Sands Treasure Hunt, or Catch (Lv. 35–39).",
     recovery: "recoverable",
   },
   {
@@ -523,7 +577,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "law",
     title: "Law Card Tip: Ban Color Magic or Skills + Steal Orichalcum",
     detail:
-      "Banning Color Magic or Skills cripples the Blue Mage and Giga Flare Sage. Steal Orichalcum (Juggler), Mirage Vest, Bone Plate, and Scorpion Tail.",
+      "Ban Color Magic to restrict the Blue Mage, or Skills to restrict the Giga Flare Sage. Plan a legal healing command before adding a ban. Steal Orichalcum (Juggler), Mirage Vest, Bone Plate, and Scorpion Tail.",
     recovery: "recoverable",
   },
   {
@@ -548,9 +602,9 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     id: "alert-post-023-ezel-ponr",
     routeStopKey: "post-023",
     category: "recruit",
-    title: "HARD POINT OF NO RETURN: Recruit Ezel Before #024 Royal Valley!",
+    title: "HARD POINT OF NO RETURN: Recruit Ezel Before #024 Royal Valley",
     detail:
-      "Clear #106 Resistance and #056 New Antilaw, choose Gossip at Cadoan's Card Shop, and finish Reconciliation BEFORE entering #024 Royal Valley. Once #024 is completed, Ezel is permanently locked out forever!",
+      "Clear #106 Resistance and #056 New Antilaw, choose Gossip at Cadoan’s Card Shop again, and accept Reconciliation from the Pub. Enter Koringwood with a free clan slot before going to Ambervale for #024.",
     recovery: "permanent",
   },
   {
@@ -568,7 +622,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "warning",
     title: "Save Before #087 Free Bervenia! & Keep 1 Open Clan Slot for Postgame Recruits",
     detail:
-      "Keep a backup save before attempting #087 Free Bervenia! so all 300 numbered missions stay safe for Cid (#J01). Avoid finishing Left Behind (Babus) and A Maiden's Cry (Shara) on the same day, and keep at least one open clan slot (< 24 members) for Ritz, Babus, Shara, and Cid.",
+      "Keep a backup save before taking #087 Free Bervenia! Finish the remaining turf dispatches and read Gukko’s Return first. Leave at least one clan slot open for the postgame recruits. Do not run the two recruitment dispatches together; the postgame mission walkthrough gives the safe order.",
     recovery: "conditional",
   },
 ];
@@ -814,7 +868,7 @@ export const PRE_CUTOFF_GATES: readonly PreCutoffGateDef[] = [
     ],
     turfShopTiers: [9, 10, 11, 12],
     summary:
-      "Clearing #024 Royal Valley PERMANENTLY closes Ezel's Reconciliation recruitment! Also remember items stolen inside #024 Battle 1 are NOT retained on the postgame save.",
+      "Finish Ezel’s Reconciliation at Koringwood before entering Ambervale. Bored! only helps after that first clear. Gear stolen in #024 is not kept on the clear save.",
   },
   {
     id: "gate-post-024",

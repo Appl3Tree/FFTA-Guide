@@ -120,9 +120,9 @@ export const SHOP_UPGRADE_TIERS: readonly ShopUpgradeTier[] = [
 ];
 
 export const SHOP_NOTES: readonly string[] = [
-  "The first two fights, Snowball Fight and Lizard Men?!, count toward the 10- and 20-battle stock upgrades. The basic stock and those upgrades are shared by all five shops.",
+  "The first two fights, Snowball Fight and Lizard Men!?, count toward the 10- and 20-battle stock upgrades. The basic stock and those upgrades are shared by all five shops.",
   "A town discounts the regular weapons its featured race can use by 10%. Clan level can reduce prices further. Turf specials, Fortune Ring and Scarab never get a discount.",
   "Turf specials stay in stock only while your clan controls enough turfs. Retake any lost turf if a special disappears.",
-  "After helping Ezel in #006 Antilaws, visit his Card Shop in Cadoan to exchange Law and Antilaw cards. Gossip can also lead to a mission with Ezel.",
+  "After helping Ezel in #006 Antilaws, visit his Card Shop in Cadoan to exchange Law and Antilaw cards. Choose Gossip for his requests; after #106 Resistance and #056 New Antilaw, Gossip again and take Reconciliation before #024 Royal Valley.",
   "Select Trade Goods at a town shop to buy from Nono after his airship is repaired. You see the item type before you buy, not the exact item. The first stock is available solo; linking with another game restocks it.",
 ];
