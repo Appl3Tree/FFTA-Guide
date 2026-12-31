@@ -50,9 +50,9 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
   {
     id: 6,
     type: "Recruiting-Related Missions",
-    missable: ["Littlevilli"],
+    missable: ["Littlevili"],
     warning: "Save before starting Clan League (#043) if you want a quicker retry.",
-    note: "Not permanently missable because Clan League (#043) repeats (in-game name is also seen spelled Littlevili). Resetting only saves time if the random join offer does not appear.",
+    note: "Not permanently missable because Clan League (#043) repeats. Resetting only saves time if the random join offer does not appear.",
     mission: [43],
   },
   {
@@ -778,7 +778,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
     note: "The Hero Gaol has no replacement if discarded — losing it permanently prevents recruiting Lini.",
   },
   littlevilli: {
-    instruction: "Recruit Littlevilli during Clan League (#043). If the random join offer does not appear, replay the mission.",
+    instruction: "Recruit Littlevili during Clan League (#043). If the random join offer does not appear, replay the mission.",
   },
   longbarrel: {
     note: "Great early gun; also guaranteed at Appraise Lv. 25 and in repeatable Type 6 rewards (#057, #117, #119, #236).",
@@ -998,6 +998,7 @@ const canonicalLabel = (value: string) => {
   if (/^hades bows?$/i.test(cleaned)) return "Hades Bow";
   if (/^angel rings?$/i.test(cleaned)) return "Angel Ring";
   if (/^r4 anti-?law$/i.test(cleaned)) return "R4 Antilaw";
+  if (/^littlevill?i$/i.test(cleaned)) return "Littlevili";
   return cleaned;
 };
 
@@ -1009,6 +1010,7 @@ const LEGACY_CANONICAL_IDS: Record<string, string> = {
   "hades-bow": "hades-bows",
   "angel-ring": "angel-rings",
   "r4-antilaw": "r4-anti-law",
+  littlevili: "littlevilli",
 };
 
 export const canonicalAcquisitionId = (value: string) => {
@@ -1107,7 +1109,7 @@ const assessments: Record<string, Assessment> = {
   "genji-shield": assessment("conditional", "conditional", "strongly-recommended", "verified", "Finite steals (#082, #066, #060, #096, #J07) or 2 Towns + 2 Caves Treasure Hunt; no random reward pool.", ["Stealable in Free Muscadet! (#082), A Dragon's Aid (#066), Showdown! (#060), Shadow Clan (#096), and postgame Favoritism (#J07)."], ["Shadow Clan (#096), postgame Favoritism (#J07), or 2 Towns + 2 Caves Treasure Hunt (+TTCC)."], "Finite non-repeatable steals and layout-dependent Treasure Hunt.", ["guild", "steal", "wiki"]),
 
   // --- Optional / Infinitely Shop-Buyable or Repeating Recruits ---
-  littlevilli: assessment("optional", "recoverable", "optional", "verified", "Clan League (#043) repeats every 20 days; retry the random join offer anytime.", ["In-game name is also seen spelled Littlevili.", "Saving before #043 only saves time; it is not permanently missable."], ["Replay Clan League (#043) until Littlevilli offers to join."], "Infinitely repeatable mission.", ["quest", "chars", "guild"]),
+  littlevilli: assessment("optional", "recoverable", "optional", "verified", "Clan League (#043) repeats every 20 days; retry the random join offer anytime.", ["Saving before #043 only saves time; it is not permanently missable."], ["Replay Clan League (#043) until Littlevili offers to join."], "Infinitely repeatable mission.", ["quest", "chars", "guild"]),
   bracers: assessment("optional", "recoverable", "optional", "verified", "Infinitely buyable in Sprohm Shop (20+ turfs) and common in recurring battles.", ["Lutia Mop-Up (#072) is a one-time early steal, not the sole source.", "Sprohm Shop stocks Bracers infinitely at 20+ turfs (Shop Upgrade 5+), plus recurring #040/#042/#043/#057 and Cid's starting gear."], ["Sprohm Shop (20+ turfs), recurring #040/#042/#043/#057 steals, and Cid's starting gear."], "Shop-buyable and widely available in recurring missions.", ["shop", "guild", "quest"]),
 
   // --- Recommended Steals (All Verified Recoverable) ---

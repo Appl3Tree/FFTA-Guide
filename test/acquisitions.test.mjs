@@ -75,6 +75,8 @@ test("canonicalization pins legacy IDs while displaying corrected in-game item n
   assert.equal(canonicalAcquisitionId("Angel Rings"), "angel-rings");
   assert.equal(canonicalAcquisitionId("R4 Antilaw"), "r4-anti-law");
   assert.equal(canonicalAcquisitionId("R4 Anti-Law"), "r4-anti-law");
+  assert.equal(canonicalAcquisitionId("Littlevili"), "littlevilli");
+  assert.equal(canonicalAcquisitionId("Littlevilli"), "littlevilli");
   assert.equal(canonicalAcquisitionId("LV3 Def-Less"), "lv3-def-less");
   assert.notEqual(canonicalAcquisitionId("Goblin"), canonicalAcquisitionId("Goblin Punch"));
 
@@ -82,7 +84,7 @@ test("canonicalization pins legacy IDs while displaying corrected in-game item n
   assert.equal(byId.get("iceprism-sword").item, "Iceprism");
   assert.equal(byId.get("hades-bows").item, "Hades Bow");
   assert.equal(byId.get("angel-rings").item, "Angel Ring");
-  assert.equal(byId.get("littlevilli").item, "Littlevilli");
+  assert.equal(byId.get("littlevilli").item, "Littlevili");
 
   const currentCheckedKeys = new Set(ACQUISITION_GOALS.map(acquisitionCheckedKey));
   for (const legacyKey of LEGACY_CHECKED_KEYS) {

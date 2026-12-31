@@ -90,7 +90,7 @@ lines.push(
   "",
   "## Progress compatibility",
   "",
-  "All existing `miss-global-1..71`, `acquired-<id>`, `blue-<name>`, and `cap-<name>` keys remain 100% preserved across localStorage, v1/v2 save exports, and Firestore `/users/{uid}/guides/ffta`. Corrected display names pin their legacy canonical IDs (`cinqueda` for Cinquedea, `iceprism-sword` for Iceprism, `hades-bows` for Hades Bow, `angel-rings` for Angel Ring, `r4-anti-law` for R4 Antilaw) so zero saved user progress is lost. `LV3 Def-Less` uses `blue-lv3-def-less` so it shares one checkbox with the Blue Magic Reference panel.",
+  "All existing `miss-global-1..71`, `acquired-<id>`, `blue-<name>`, and `cap-<name>` keys remain 100% preserved across localStorage, v1/v2 save exports, and Firestore `/users/{uid}/guides/ffta`. Corrected display names pin their legacy canonical IDs (`cinqueda` for Cinquedea, `iceprism-sword` for Iceprism, `hades-bows` for Hades Bow, `angel-rings` for Angel Ring, `r4-anti-law` for R4 Antilaw, `littlevilli` for Littlevili) so zero saved user progress is lost. `LV3 Def-Less` uses `blue-lv3-def-less` so it shares one checkbox with the Blue Magic Reference panel.",
   "",
 );
 

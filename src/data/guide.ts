@@ -1031,7 +1031,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["22600 Gil", "Peytral", "1x Random Item (Type 7)", "Dmg2: Human Card"],
     difficulty: `Slightly Hard`,
     enemies: ["Sniper (Villi)", "Assassin", "Summoner", "Elementalist"],
-    strategy: "After #022, win Yellow Powerz, Blue Geniuses, Brown Rabbits, and White Kupos in order before taking the final at the Pub. This time the Rabbits field an Assassin and Elementalist alongside Villi and the Summoner. Bring four units with KO protection and Maintenance; cards are banned, so disable the Assassin and Silence the casters with legal actions. Steal what you need before defeating Villi, since her defeat ends the match. Leave a clan slot open for Littlevilli's random join offer; save before the final or replay the qualifier chain.",
+    strategy: "After #022, win Yellow Powerz, Blue Geniuses, Brown Rabbits, and White Kupos in order before taking the final at the Pub. This time the Rabbits field an Assassin and Elementalist alongside Villi and the Summoner. Bring four units with KO protection and Maintenance; cards are banned, so disable the Assassin and Silence the casters with legal actions. Steal what you need before defeating Villi, since her defeat ends the match. Leave a clan slot open for Littlevili's random join offer; save before the final or replay the qualifier chain.",
   },
   {
     number: 44,
@@ -1657,6 +1657,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["20400 Gil", "2x Random Items (Type 5)", "2x Random Cards"],
     difficulty: `Medium`,
     enemies: ["Blade Biter (Adamantoise)"],
+    strategy: "Appears on the Pub board as ForeignFiend. Only one enemy spawns—a Blade Biter named Adamantoise. Never leave it at critical HP or Limit Glove can hit for up to 999 damage; equip Maintenance against Munch and finish it cleanly with magic.",
   },
   {
     number: 85,
