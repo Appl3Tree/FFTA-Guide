@@ -793,7 +793,7 @@ export const PRE_CUTOFF_GATES: readonly PreCutoffGateDef[] = [
     id: "gate-post-023",
     routeStopKey: "post-023",
     title: "HARD POINT OF NO RETURN · Before #024 Royal Valley (Ezel Cutoff)",
-    shortCutoffLabel: "Before #024 Royal Valley · Ezel PONR",
+    shortCutoffLabel: "Before #024 Royal Valley · Ezel Cutoff",
     isHardPointOfNoReturn: true,
     fromStopKey: "021",
     toStopKey: "post-023",

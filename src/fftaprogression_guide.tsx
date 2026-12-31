@@ -148,10 +148,10 @@ const CHECKBOX_FOCUS_RING =
 
 const keyify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const WAKE_LOCK_LABEL: Record<WakeLockStatus, string> = {
-  active: "Screen Awake · On",
-  pending: "Screen Awake · Pending",
-  unavailable: "Screen Awake · Blocked",
-  idle: "Screen Awake · Paused",
+  active: "Keep Screen Awake · On",
+  pending: "Keep Screen Awake",
+  unavailable: "Keep Screen Awake · Off",
+  idle: "Keep Screen Awake",
 };
 
 function readSafeBoolMap(storageKey: string): Record<string, boolean> {
@@ -2127,7 +2127,7 @@ const FFTAProgressionGuide: React.FC = () => {
 
       <main
         id="guide-content"
-        className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-6 sm:py-7 lg:px-8"
+        className="mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 sm:py-5 lg:px-8"
       >
         {/* Two-Page Open St. Ivalice Gran Grimoire & Tabbed Pub Ledger Header */}
         <section
@@ -2144,7 +2144,7 @@ const FFTAProgressionGuide: React.FC = () => {
           </div>
 
           {/* Open Illustrated Ivalice Parchment Title Stage */}
-          <div className="grimoire-emblem-stage brass-corners">
+          <div className="grimoire-emblem-stage">
             <h1 className="sr-only">
               Final Fantasy Tactics Advance — 100% Progression &amp; Completion Guide
             </h1>
@@ -2248,7 +2248,7 @@ const FFTAProgressionGuide: React.FC = () => {
         </section>
 
         {/* Clan Ledger Backup Toolbar */}
-        <div className="folio-card mt-4 flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="folio-recess mt-3 flex flex-col gap-2 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
             <ClanCrestIcon className="h-4 w-4 shrink-0 text-cobalt dark:text-gold" />
             <span className="font-display text-xs font-bold uppercase tracking-wider text-cobalt dark:text-gold">
@@ -2263,18 +2263,16 @@ const FFTAProgressionGuide: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              data-tone="emerald"
               onClick={saveProgressToFile}
-              className="clan-btn"
+              className="clan-btn-secondary text-sm"
             >
               <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Save Progress</span>
             </button>
             <button
               type="button"
-              data-tone="blue"
               onClick={() => loadInputRef.current?.click()}
-              className="clan-btn"
+              className="clan-btn-secondary text-sm"
             >
               <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Load Progress</span>
@@ -2289,9 +2287,8 @@ const FFTAProgressionGuide: React.FC = () => {
             />
             <button
               type="button"
-              data-tone="red"
               onClick={() => setClearDialogOpen(true)}
-              className="clan-btn"
+              className="clan-btn-secondary text-sm"
               title="Clear all saved progress from this browser"
             >
               <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -2319,12 +2316,12 @@ const FFTAProgressionGuide: React.FC = () => {
 
         {/* Main Content Surface */}
         {activeSurface === "encyclopedia" ? (
-          <div className="mt-4">
+          <div className="mt-3">
             <Suspense
               fallback={
                 <div
                   role="status"
-                  className="folio-shell brass-corners p-6 text-center text-base text-ink-soft"
+                  className="folio-shell p-6 text-center text-base text-ink-soft"
                 >
                   Loading Ivalice Encyclopedia…
                 </div>
@@ -2341,20 +2338,20 @@ const FFTAProgressionGuide: React.FC = () => {
             </Suspense>
           </div>
         ) : (
-          <div className="folio-shell brass-corners mt-4 space-y-6">
-            {/* Phase 5 Playstyle Selector, Companion Focus Mode, Wake Lock & Next Cutoff Banner */}
+          <div className="folio-shell mt-3 space-y-5">
+            {/* Playstyle Selector, Focus Mode, Keep Screen Awake & Next Cutoff Banner */}
             <section
-              aria-label="Playstyle mode and side-by-side companion controls"
-              className="folio-card space-y-3.5 p-3.5 sm:p-4"
+              aria-label="Playstyle and companion controls"
+              className="space-y-3 border-b border-brass-rule pb-4"
             >
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-1">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-cobalt dark:text-gold">
-                    Playstyle Mode · Local Device Setting
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-ink-soft">
+                    Playstyle
                   </span>
                   <div
                     role="group"
-                    aria-label="Select playthrough playstyle mode"
+                    aria-label="Select playthrough playstyle"
                     className="flex flex-wrap gap-1.5"
                   >
                     {PLAYSTYLE_OPTIONS.map((option) => (
@@ -2385,7 +2382,7 @@ const FFTAProgressionGuide: React.FC = () => {
                     className="codex-pill min-h-11"
                   >
                     <Focus className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{focusMode ? "Focus Mode · On" : "Focus / Current Step"}</span>
+                    <span>{focusMode ? "Focus Mode · On" : "Focus Mode"}</span>
                   </button>
 
                   <button
@@ -2397,13 +2394,13 @@ const FFTAProgressionGuide: React.FC = () => {
                     title={
                       wakeLock.supported
                         ? "Keep your phone or tablet screen awake while following the walkthrough"
-                        : "Screen Wake Lock is not supported by this browser"
+                        : "Keeping the screen awake is not supported by this browser"
                     }
                   >
                     <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
                       {!wakeLock.supported
-                        ? "Wake Lock Unsupported"
+                        ? "Keep Screen Awake"
                         : wakeLockEnabled
                           ? WAKE_LOCK_LABEL[wakeLock.status]
                           : "Keep Screen Awake"}
@@ -2412,12 +2409,7 @@ const FFTAProgressionGuide: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 border-t border-brass-rule pt-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-ink-soft">{playstyleMeta.description}</p>
-                <span className="shrink-0 font-mono text-xs font-semibold text-ink">
-                  {playstyleProgress.done}/{playstyleProgress.total} ({playstyleProgress.percent}%)
-                </span>
-              </div>
+              <p className="text-sm text-ink-soft">{playstyleMeta.description}</p>
 
               {/* Live Next Missable Cutoff Callout */}
               {nextCutoffSummary ? (
