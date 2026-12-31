@@ -677,7 +677,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
     note: "Snake Shield has no replacement if discarded — losing it permanently prevents recruiting Cheney.",
   },
   "chill-rod": {
-    note: "In Frosty Mage (#045), leave a Magic Device intact until you steal the rod. The second device's destruction ends the battle immediately.",
+    note: "In Frosty Mage (#045), leave a Magic Device intact until you steal the rod. The second device's destruction ends the battle immediately. Also in repeatable Type 6 rewards (#057, #117, #119, #236).",
     details: ["Repeatable Type 6 missions include Prison Break (#057), Water City (#117), A Barren Land (#119), and One More Tail (#236)."],
   },
   cid: {
