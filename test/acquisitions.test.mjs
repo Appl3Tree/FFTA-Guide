@@ -101,14 +101,13 @@ test("duplicate encounter appearances share one goal and one progress key", () =
 
 test("all 78 goals have verified counts and accurate missability classifications", () => {
   const counts = getAcquisitionCounts();
-  assert.deepEqual(counts, { permanent: 12, recommended: 47, conditional: 17, optional: 2 });
+  assert.deepEqual(counts, { permanent: 11, recommended: 47, conditional: 18, optional: 2 });
 
   const permanent = ACQUISITION_GOALS.filter((goal) => goal.group === "permanent");
   assert.deepEqual(permanent.map((goal) => goal.id).sort(), [
     "cheney",
     "dragon-force",
     "eldena",
-    "ezel",
     "galmia-shoes",
     "goblin",
     "goblin-punch",
@@ -284,10 +283,10 @@ test("chronology filters mission acquisition sources until numbered prerequisite
 
 test("canonical progress counts are exclusive and respond to check and uncheck", () => {
   const chill = byId.get("chill-rod");
-  const ezel = byId.get("ezel");
+  const quin = byId.get("quin");
   const tulwar = byId.get("tulwar");
   const littlevilli = byId.get("littlevilli");
-  const goals = [chill, ezel, tulwar, littlevilli, chill];
+  const goals = [chill, quin, tulwar, littlevilli, chill];
   const key = acquisitionCheckedKey(chill);
   assert.equal(key, "acquired-chill-rod");
 
@@ -300,9 +299,9 @@ test("canonical progress counts are exclusive and respond to check and uncheck",
     completed: { permanent: 0, recommended: 0, conditional: 0, optional: 0 },
   });
   assert.equal(getAcquisitionProgressCounts([chill], { "quest-global:45": true }).completed.recommended, 0, "mission completion alone never implies item ownership");
-  assert.equal(ACQUISITION_GOALS.filter((goal) => goal.group === "permanent").length, 12);
+  assert.equal(ACQUISITION_GOALS.filter((goal) => goal.group === "permanent").length, 11);
   assert.equal(ACQUISITION_GOALS.filter((goal) => goal.group === "recommended").length, 47);
-  assert.equal(ACQUISITION_GOALS.filter((goal) => goal.group === "conditional").length, 17);
+  assert.equal(ACQUISITION_GOALS.filter((goal) => goal.group === "conditional").length, 18);
   assert.equal(ACQUISITION_GOALS.filter((goal) => goal.group === "optional").length, 2);
 });
 

@@ -650,7 +650,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "law",
     title: "Negotiate With Phoenix Down in #106 Resistance (R4 Antilaw + Ezel Prereq)",
     detail:
-      "Trade a Phoenix Down during #106 Resistance to earn the one-time R4 Antilaw card (winning by combat gives R3 Antilaw). Clearing #106 is also mandatory for Ezel's pre-#024 recruitment!",
+      "Trade a Phoenix Down during #106 Resistance to earn the one-time R4 Antilaw card (winning by combat gives R3 Antilaw). Clearing #106 is also required to unlock Ezel’s recruitment.",
     recovery: "conditional",
   },
   {
@@ -666,10 +666,10 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     id: "alert-post-023-ezel-ponr",
     routeStopKey: "post-023",
     category: "recruit",
-    title: "HARD POINT OF NO RETURN: Recruit Ezel Before #024 Royal Valley",
+    title: "Recommended Pre-Finale Recruit: Ezel (Reconciliation)",
     detail:
-      "Clear #106 Resistance and #056 New Antilaw, choose Gossip at Cadoan’s Card Shop again, and accept Reconciliation from the Pub. Enter Koringwood with a free clan slot before going to Ambervale for #024.",
-    recovery: "permanent",
+      "Clear #106 Resistance and #056 New Antilaw, choose Gossip at Cadoan’s Card Shop again, and accept Reconciliation from the Pub. Recruiting Ezel before #024 helps in the finale, but the quest stays open in the postgame.",
+    recovery: "recoverable",
   },
   {
     id: "alert-024-steals-not-saved",
@@ -686,7 +686,7 @@ export const ROUTE_TACTICAL_ALERTS: readonly RouteTacticalAlert[] = [
     category: "warning",
     title: "Save Before #087 Free Bervenia! & Keep 1 Open Clan Slot for Postgame Recruits",
     detail:
-      "Keep a backup save before taking #087 Free Bervenia! Finish the remaining turf dispatches and read Gukko’s Return first. Leave at least one clan slot open for the postgame recruits. Do not run the two recruitment dispatches together; the postgame mission walkthrough gives the safe order.",
+      "Save before taking #087 Free Bervenia! for fast retries (the old rumor that failing permanently locks it out is false — it repeats in Cyril after a 5-day timeout once other Free-Area missions are cleared). Finish the remaining turf dispatches and read Gukko’s Return first. Leave at least one clan slot open for the postgame recruits, and do not run the two recruitment dispatches together.",
     recovery: "conditional",
   },
 ];
@@ -910,13 +910,12 @@ export const PRE_CUTOFF_GATES: readonly PreCutoffGateDef[] = [
   {
     id: "gate-post-023",
     routeStopKey: "post-023",
-    title: "HARD POINT OF NO RETURN · Before #024 Royal Valley (Ezel Cutoff)",
-    shortCutoffLabel: "Before #024 Royal Valley · Ezel Cutoff",
+    title: "Pre-Finale Prep · Before #024 Royal Valley (Ezel & No-Keep Steals)",
+    shortCutoffLabel: "Before #024 Royal Valley · Pre-Finale Prep",
     isHardPointOfNoReturn: true,
     fromStopKey: "021",
     toStopKey: "post-023",
     permanentGoalIds: [
-      "ezel",
       "quin",
       "cheney",
       "eldena",
@@ -932,7 +931,7 @@ export const PRE_CUTOFF_GATES: readonly PreCutoffGateDef[] = [
     ],
     turfShopTiers: [9, 10, 11, 12],
     summary:
-      "Finish Ezel’s Reconciliation at Koringwood before entering Ambervale. Bored! only helps after that first clear. Gear stolen in #024 is not kept on the clear save.",
+      "Recruiting Ezel via Reconciliation at Koringwood before entering Ambervale helps in the finale (it also remains available in the postgame, with no pre-#024 lockout). Gear stolen inside #024 is not kept on the clear save.",
   },
   {
     id: "gate-post-024",
@@ -942,7 +941,6 @@ export const PRE_CUTOFF_GATES: readonly PreCutoffGateDef[] = [
     fromStopKey: "024",
     toStopKey: "post-024",
     permanentGoalIds: [
-      "ezel",
       "quin",
       "cheney",
       "eldena",

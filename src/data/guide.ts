@@ -719,7 +719,7 @@ When Ritz finally falls, the gorge will fall silent. The path to Ambervale—and
     reward: [`End of game`],
     difficulty: `Very Hard`,
     enemies: [`Ninja`, `Gunner`, `Assassin`, `Alchemist`, `Illusionist`, `Biskmatar (Llednar)`, `Queen Remedi`, `Deph (Famfrit)`, `Deph (Adrammelech)`, `Li-Grim`, `Deph x2 (Mateus)`],
-    strategy: `**Pre-mission warning:** Finish Ezel’s *Reconciliation* at Koringwood before entering Ambervale. To post it, clear #106 and #056 and use Gossip again at the Cadoan Card Shop. Also note that items stolen inside #024 (including Llednar’s *Excalibur* and *Peytral*) are **not retained** on your postgame clear save, so focus on winning rather than stealing.
+    strategy: `**Pre-mission note:** Recruiting Ezel via *Reconciliation* at Koringwood before entering Ambervale is handy for the finale (after #106 and #056, choose Gossip at Cadoan’s Card Shop), though *Reconciliation* also remains available in the postgame. Also note that items stolen inside #024 (including Llednar’s *Excalibur* and *Peytral*) are **not retained** on your postgame clear save, so focus on winning rather than stealing.
 
 After overcoming countless challenges, Marche finally arrives at Ambervale, the Royal Valley. As he walks through the palace alongside Judgemaster Cid, he admires the beauty of the place. The peace doesn’t last long, though—up ahead, they find Babus lying unconscious. A familiar voice echoes through the hall, revealing that he’s not dead… yet. It’s Llednar.
 
@@ -1705,7 +1705,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["2400 Gil", "Rukavi Soul", "1x Random Item (Type 7)", "2x Random Cards"],
     difficulty: `Hard`,
     enemies: [`Ahriman x2`, `Icedrake x2`, `Vampire (Gukko)`],
-    strategy: "Clear #024, liberate the other turfs, and read Gukko's Return after freeing Jagd Dorsa (#261). Save before taking the Cyril Pub posting and keep that save until the fight is won. Bring Dark protection and revival against LV? S-Flare and Roulette; keep a second enemy alive if you are still trying to capture an Ahriman or Icedrake. This clear is needed for #184 and the 300-mission unlock.",
+    strategy: "Clear #024, liberate the other turfs, and read Gukko's Return after freeing Jagd Dorsa (#261). Save before taking the Cyril Pub posting for convenience — if failed or expired, the old permanent-loss rumor is false (it repeats in Cyril after a 5-day timeout once no other Free-Area mission is active). Bring Dark protection and revival against LV? S-Flare and Roulette; keep a second enemy alive if you are still trying to capture an Ahriman or Icedrake. This clear is needed for #184 and the 300-mission unlock.",
   },
   {
     number: 88,
@@ -4426,7 +4426,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     available_for: "Forever",
     prerequisites: [
       "After #022 To Ambervale, complete #106 Resistance and #056 New Antilaw, then choose Gossip at the Cadoan Card Shop",
-      "Leave a clan slot open and do this before #024 Royal Valley",
+      "Leave a clan slot open (great before #024 Royal Valley, and also stays available in the postgame)",
     ],
     reward: ["12000 Gil", "2x Random Cards", "40 AP"],
     enemies: ["Fighter", "Elementalist", "White Mage", "White Monk", "Soldier"],

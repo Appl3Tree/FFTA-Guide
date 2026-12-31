@@ -575,7 +575,7 @@ export const JOBS: readonly JobEntry[] = [
   }),
 
   job("Secret", {
-    name: "Hermetic", tier: "secret", unlockRequirements: "After #022, clear #106 Resistance and #056 New Antilaw. Gossip again at the Cadoan Card Shop, then clear Reconciliation in Koringwood before #024. Leave a clan slot open.",
+    name: "Hermetic", tier: "secret", unlockRequirements: "After #022, clear #106 Resistance and #056 New Antilaw. Gossip again at the Cadoan Card Shop, then clear Reconciliation in Koringwood (available before #024 and in the postgame). Leave a clan slot open.",
     command: "Hermetics", move: 3, jump: 2, evade: 35,
     equippable: ["Maces", "Hats", "Clothing"],
     growthProfile: "Strong magic power and resistance with low physical growth. Starts with a large MP pool.",

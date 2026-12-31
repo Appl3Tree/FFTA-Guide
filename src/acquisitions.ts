@@ -59,8 +59,8 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     id: 7,
     type: "Recruiting-Related Missions",
     missable: ["Ezel"],
-    warning: "Recruit Ezel before Royal Valley (#024), the final story battle.",
-    note: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, then clear Reconciliation before the final story battle.",
+    warning: "Recommended before Royal Valley (#024) — also remains available in the postgame.",
+    note: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, then clear Reconciliation at Koringwood. Recruiting Ezel before #024 is great for the finale, and Reconciliation remains open in the postgame too (no pre-#024 lockout).",
   },
   {
     id: 8,
@@ -565,8 +565,8 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     id: 71,
     type: "Miscellaneous",
     missable: ["Free Bervenia! (#087)"],
-    warning: "Save before attempting; failure has been reported to keep it from returning.",
-    note: "SAVE before attempting Free Bervenia! (#087).",
+    warning: "Repeats after a 5-day timeout if failed (old permanent-loss rumor is false); saving beforehand still saves time.",
+    note: "Available in Cyril once other Free-Area missions are cleared. Failing or letting it expire does NOT permanently lock it out — it repeats after its 5-day timeout (saving beforehand is still convenient).",
     mission: [87],
   },
 ];
@@ -707,14 +707,14 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
   },
   ezel: {
     instruction: "After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation to recruit Ezel.",
-    note: "Do the first clear at Koringwood before Royal Valley (#024). Bored! in Sagemoon only becomes an option after clearing Reconciliation.",
+    note: "Available both before Royal Valley (#024) and in the postgame (no pre-#024 lockout, though recruiting Ezel early helps in the finale). Bored! in Sagemoon re-recruits him anytime after clearing Reconciliation.",
   },
   "femme-fatale": {
     note: "Great late-story steal; Ritz also joins wearing Femme Fatale in postgame and can be re-recruited via Ritz's Offer.",
   },
   "free-bervenia-087": {
     instruction: "Save before Free Bervenia! (#087), then complete the mission.",
-    note: "If the mission fails, reload your save and try again rather than waiting for another posting.",
+    note: "The old rumor that failing #087 permanently loses it is false: it has a 5-day timeout and reappears in Cyril once other Free-Area missions are cleared (reloading a save is simply faster).",
   },
   "full-life-ability": {
     note: "Convenient early steal; also learnable from Nirvana Staff in repeatable Type 7 rewards (#043, #116, #118).",
@@ -1084,7 +1084,7 @@ const assessments: Record<string, Assessment> = {
   lini: assessment("permanent", "permanent", "essential", "verified", "Never discard The Hero Gaol (#062); no replacement exists.", ["The Hero Gaol is awarded by Oasis Frogs (#062).", "Carry it into any mission that does not consume it (including dispatch missions) to trigger Lini's join offer."], ["No replacement source exists if The Hero Gaol is discarded."], "Mission item has no second source in single-player; discarding it permanently blocks Lini.", ["quest", "chars", "guild"]),
   cheney: assessment("permanent", "permanent", "essential", "verified", "Never discard Snake Shield (#165); no replacement exists.", ["Snake Shield is awarded by Hundred-Eye (#165).", "Carry it into any mission that does not consume it (including dispatch missions) to trigger Cheney's join offer."], ["No replacement source exists if Snake Shield is discarded."], "Mission item has no second source in single-player; discarding it permanently blocks Cheney.", ["quest", "chars", "guild"]),
   quin: assessment("permanent", "permanent", "essential", "verified", "Recruit during Missing Prof (#063); sole recruitment chance.", ["The join offer is random; save before #063 and reset if Quin does not offer to join."], ["No later recruitment mission exists."], "Single non-repeatable recruitment opportunity.", ["quest", "chars", "guild"]),
-  ezel: assessment("permanent", "permanent", "essential", "verified", "Complete Reconciliation before Royal Valley (#024), the final story battle.", ["After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation.", "Ezel is the only secret character recruited prior to finishing the story."], ["Bored! in Sagemoon can re-recruit Ezel only after Reconciliation has been cleared."], "The pre-finale route avoids relying on later availability.", ["chars", "quest", "guild"]),
+  ezel: assessment("conditional", "recoverable", "strongly-recommended", "verified", "Complete Reconciliation at Koringwood (great before #024, and also remains available postgame).", ["After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation.", "No pre-#024 lockout exists — Reconciliation stays available in the postgame as well, though recruiting Ezel early is very useful."], ["Remains available postgame; Bored! in Sagemoon re-recruits Ezel anytime after clearing Reconciliation."], "Confirmed available both before #024 and in postgame (legacy pre-#024 cutoff rumor cleared).", ["chars", "quest", "guild"]),
   goblin: assessment("permanent", "permanent", "essential", "verified", "Capture a blue Goblin before its finite missions are exhausted.", ["Capturable in #032, #037, #044, #049, and #055.", "Herb Picking (#001) also has Goblins before Hunter is unlocked."], ["No repeatable single-player Goblin encounter exists after those missions."], "Goblins go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
   "goblin-punch": assessment("permanent", "permanent", "essential", "verified", "Learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are exhausted.", ["Available in #032, #037, #044, and #049. White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, and Herb Picking (#001) is pre-Blue Mage.", "The Paladin in The Dark Blade (#097) knows it, but that is a one-time No-Flee fight and unreliable."], ["Finite Goblin missions (#032, #037, #044, #049); #097 Paladin is not a dependable safeguard."], "Blue Goblins with Goblin Punch go extinct once #032, #037, #044, and #049 are cleared.", ["guild", "blue", "wiki"]),
   thundrake: assessment("permanent", "permanent", "essential", "verified", "Capture a Thundrake in one of its 5 capturable missions before they are exhausted.", ["Capturable in #011 Pale Company, #022 To Ambervale, #031 Ruby Red, #066 A Dragon's Aid, and #102 Wyrms Awaken.", "Thundrakes in #034 Magewyrm, #079 Wind Sigil, and #088 The Worldwyrm wear class ribbons and cannot be captured."], ["No repeatable single-player Thundrake encounter exists."], "Thundrakes go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
@@ -1098,7 +1098,7 @@ const assessments: Record<string, Assessment> = {
   shara: assessment("conditional", "recoverable", "recommended", "verified", "Postgame A Maiden's Cry (Huntmoon dispatch), then enter a town with an open clan slot.", ["Complete With Babus first. Clearing this dispatch closes the Memories replay branch."], ["Recurring Huntmoon mission A Maiden's Cry also re-recruits Shara if missed or dismissed."], "Recoverable postgame recruit with simple timing best practices.", ["chars", "quest", "guild"]),
   cid: assessment("conditional", "conditional", "recommended", "verified", "Complete all 300 numbered missions, visit Bervenia Palace, and finish Cleanup Time (#J01).", ["All 300 numbered missions are solo-completable without linking.", "Avoid discarding required mission items needed to unlock numbered quests."], ["Once recruited, Cid is re-recruitable via Cid's Mission."], "Depends on finishing all 300 numbered missions.", ["quest", "chars", "guild"]),
   "r4-anti-law": assessment("conditional", "conditional", "recommended", "verified", "Trade a Phoenix Down during Resistance (#106) negotiation to receive R4 Antilaw.", ["Winning Resistance (#106) by combat yields R3 Antilaw instead.", "R4 Antilaw is a consumable card (not unique permanent equipment)."], ["One-time negotiation reward in #106; higher-rank Antilaw cards exist in later missions and Ezel's shop."], "Depends on choosing negotiation over combat in #106.", ["quest", "wiki"]),
-  "free-bervenia-087": assessment("conditional", "conditional", "recommended", "verified", "Save before attempting Free Bervenia! (#087).", ["Some players report that failing #087 prevents it from reappearing, though not reproduced on every copy.", "Keeping a save before attempting guarantees safe completion toward 300 missions."], ["Backup save before #087 eliminates failure risk."], "Conservative save-before-attempting warning for a late-game turf mission.", ["quest", "guild"]),
+  "free-bervenia-087": assessment("conditional", "recoverable", "recommended", "verified", "Save before Free Bervenia! (#087) for convenience — the old permanent-loss rumor is false.", ["Free Bervenia! (#087) repeats in Cyril after a 5-day timeout if failed or expired, provided no other Free-Area mission is active.", "Saving beforehand simply saves waiting out the 5-day rotation."], ["Repeats in Cyril after a 5-day timeout once other Free-Area missions are cleared."], "Confirmed permanent-loss rumor is false; repeats after 5-day timeout.", ["quest", "guild"]),
   tulwar: assessment("conditional", "conditional", "strongly-recommended", "verified", "Steal hidden Tulwar in Jagd Hunt (#012); other routes are map-layout or Catch dependent.", ["World Map Treasure Hunt requires 2 Towns + 2 Fields (+TTPP), which conflicts with Zeus Mace/Gastra Bow on some layouts.", "Catch requires a Lv. 40–44 Ninja/Juggler throwing it."], ["2 Towns + 2 Fields Treasure Hunt (+TTPP) or Catch (Lv. 40–44 Ninja/Juggler)."], "Map-layout conflict makes the #012 steal strongly recommended.", ["guild", "mech", "steal"]),
   "zeus-mace": assessment("conditional", "conditional", "strongly-recommended", "verified", "Steal hidden Zeus Mace in Golden Clock (#014) or postgame Cleanup Time (#J01, Sage with Item).", ["Two hidden steal chances: Alchemist in #014 Golden Clock and Sage (with Item) in postgame #J01 Cleanup Time.", "World Map Treasure Hunt requires 2 Fields + 2 Mountains (+PPMM), which can conflict with Tulwar/Gastra Bow."], ["Postgame Cleanup Time (#J01) Sage hidden steal, or 2 Fields + 2 Mountains Treasure Hunt (+PPMM)."], "Finite steals plus layout-dependent Treasure Hunt.", ["guild", "mech", "steal"]),
   "silver-coat": assessment("conditional", "conditional", "strongly-recommended", "verified", "Steal from Summoner in Over the Hill (#023); sole backup is 4 Woods Treasure Hunt.", ["No random reward pool and no other combat steals.", "If missed in #023 without a 4-Woods (+FFFF) map spot, Silver Coat is permanently missed in single-player."], ["4 Woods World Map Treasure Hunt (+FFFF)."], "Only two single-player sources: #023 steal or 4-Woods Treasure Hunt.", ["guild", "steal", "wiki"]),

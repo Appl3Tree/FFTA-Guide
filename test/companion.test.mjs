@@ -191,8 +191,8 @@ test("playstyle modes dynamically recalculate deduplicated completion percentage
   const platinumKeys = getPlaystyleTrackedKeys("platinum");
   const fullKeys = getPlaystyleTrackedKeys("100%");
 
-  // Story = 24 story battles + 12 permanent goals + Materia Blade (missability: permanent) = 37
-  assert.equal(storyKeys.length, 37);
+  // Story = 24 story battles + 11 permanent goals + Materia Blade (missability: permanent) = 36
+  assert.equal(storyKeys.length, 36);
   // Platinum = 300 numbered missions + 29 permanent/conditional goals = 329
   assert.equal(platinumKeys.length, 329);
   // True 100% = 300 missions + 20 Blue Magic + 20 Captures + 73 non-overlapping goals + 11 Turf Specials = 424
@@ -228,7 +228,7 @@ test("playstyle modes dynamically recalculate deduplicated completion percentage
   const fullProg = computePlaystyleProgress("100%", sampleChecked);
 
   assert.equal(storyProg.done, 12);
-  assert.equal(storyProg.percent, Math.round((12 / 37) * 100));
+  assert.equal(storyProg.percent, Math.round((12 / 36) * 100));
   assert.equal(platProg.done, 12);
   assert.equal(platProg.percent, Math.round((12 / 329) * 100));
   assert.equal(fullProg.done, 12);
@@ -296,23 +296,32 @@ test("Gate Release Invariant: skipping any single route item or Tier 7 Estreledg
   assert.equal(evalAfterUndo.remainingItems[0].key, "acquired-quin");
   assert.equal(evalAfterUndo.permanentRemainingCount, 1);
 
-  // 2. Story mode Hard Point of No Return before #024 Royal Valley (Ezel)
+  // 2. Pre-#024 gate: Story mode can advance without Ezel (since Reconciliation remains open postgame),
+  //    while True permanent missables (e.g. Quin) still block Story mode AND True 100% still tracks Ezel through postgame.
   const ponrGate = PRE_CUTOFF_GATES.find((gate) => gate.id === "gate-post-023");
-  assert.ok(ponrGate && ponrGate.isHardPointOfNoReturn);
+  const postgameGate = PRE_CUTOFF_GATES.find((gate) => gate.id === "gate-post-024");
+  assert.ok(ponrGate && ponrGate.isHardPointOfNoReturn && postgameGate);
   const ponrItems = getGateItems(ponrGate, "story");
-  const missingEzel = Object.fromEntries(
-    ponrItems.filter((item) => item.key !== "acquired-ezel").map((item) => [item.key, true]),
-  );
-  const evalMissingEzel = evaluateCutoffGate(ponrGate, "story", missingEzel);
-  assert.equal(evalMissingEzel.isSafeToAdvance, false);
+  assert.ok(!ponrItems.some((item) => item.key === "acquired-ezel"));
+  const allStoryCheckedWithoutEzel = Object.fromEntries(ponrItems.map((item) => [item.key, true]));
+  assert.equal(evaluateCutoffGate(ponrGate, "story", allStoryCheckedWithoutEzel).isSafeToAdvance, true);
+
+  const missingQuin = { ...allStoryCheckedWithoutEzel };
+  delete missingQuin["acquired-quin"];
+  const evalMissingQuin = evaluateCutoffGate(ponrGate, "story", missingQuin);
+  assert.equal(evalMissingQuin.isSafeToAdvance, false);
   assert.deepEqual(
-    evalMissingEzel.remainingItems.map((item) => item.key),
-    ["acquired-ezel"],
+    evalMissingQuin.remainingItems.map((item) => item.key),
+    ["acquired-quin"],
   );
-  assert.equal(
-    evaluateCutoffGate(ponrGate, "story", { ...missingEzel, "acquired-ezel": true }).isSafeToAdvance,
-    true,
-  );
+
+  // True 100% still tracks Ezel across the endgame gate
+  assert.ok(getPlaystyleTrackedKeys("100%").includes("acquired-ezel"));
+  const fullItems = [
+    ...getGateItems(ponrGate, "100%"),
+    ...getGateItems(postgameGate, "100%"),
+  ];
+  assert.ok(fullItems.some((item) => item.key === "acquired-ezel"));
 });
 
 test("all 7 Pre-Cutoff Gates partition the entire True 100% route with zero missed missions, Blue Magic, captures, goals, or turf specials", () => {
@@ -441,7 +450,7 @@ test("Boss Quick-Cards, Route Tactical Alerts, and Recovery badges are complete 
 
   const byId = new Map(ACQUISITION_GOALS.map((g) => [g.id, g]));
   assert.equal(getGoalRecovery(byId.get("eldena")), "permanent");
-  assert.equal(getGoalRecovery(byId.get("ezel")), "permanent");
+  assert.equal(getGoalRecovery(byId.get("ezel")), "recoverable");
   assert.equal(getGoalRecovery(byId.get("materia-blade")), "permanent");
   assert.equal(getGoalRecovery(byId.get("tulwar")), "conditional");
   assert.equal(getGoalRecovery(byId.get("cinqueda")), "recoverable");

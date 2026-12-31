@@ -666,7 +666,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     nulls: [],
     halves: [],
     abilities: ["Limit Glove", "Munch", "Resonate", "Block Arrows", "Weapon Atk+"],
-    locations: ["Clans: Tribites"],
+    locations: ["Missions: #084 Foreign Fiend (Baguba Port), #107 Old Friends", "Turf: Help Nubs!, Help Nargai!", "Clans: Tribites (Nargai Cave)"],
     tacticalTip: "NEVER leave a Blade Biter at critical HP or Limit Glove will deal massive (up to 999) damage! Equip Maintenance on melee units so Munch cannot destroy rare weapons, and finish it cleanly with magic.",
   },
 
@@ -686,7 +686,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     halves: [],
     abilities: ["Knife", "Karma", "Counter", "Weapon Def+"],
     locations: [
-      "Missions: #039 Scary Story (and Tonberry monster battles)",
+      "Missions: #039 The Wanderer (Muscadet)",
       "Clans: Aisen Ghosts",
     ],
     tacticalTip: "Tonberries only move 2 tiles per turn, so kite them with ranged attacks or instant-KO (Last Breath / Death). Knife cuts 90% of current HP and Karma deals 10x your unit's KO count.",
@@ -705,7 +705,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     nulls: [],
     halves: [],
     abilities: ["Knife", "Voodoo", "Block Arrows", "Weapon Atk+"],
-    locations: ["Clans: Bloodthirsters"],
+    locations: ["Missions: #039 The Wanderer (Muscadet)", "Clans: Jagd Emissaries (Jagd Helje), Bloodthirsters"],
     tacticalTip: "Voodoo deals a flat 999 damage at range 1, and Masterberries have very high Speed despite Move 2. Stay out of adjacent tiles and neutralize them with Stop, Sleep, magic, or Last Breath.",
   },
 

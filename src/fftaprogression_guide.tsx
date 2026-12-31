@@ -259,7 +259,7 @@ const LATE_STORY_TACTICAL_PREVIEW: Readonly<Record<number, string>> = {
   21: "Put three units on each side. Steal the Juggler's knife early. Use a Law Card to ban Color Magic against the Blue Mage or Skills against the Sage's Giga Flare. Don't line up in front of the White Monk's Earth Render.",
   22: "Defeat the Coeurl first so Blaster cannot turn anyone to stone. Check which units have levels divisible by 3 or 5 before moving toward the Jawbreaker. Keep someone ready to cure Bad Breath and capture the Thundrake if you still need one.",
   23: "Stop just short of the bridge and let the enemy come to you. Take out the fast Assassin before she can use Last Breath, and stay spread out against Madeen. Steal the Summoner's Silver Coat before you beat the boss.",
-  24: "Finish Ezel's Reconciliation at Koringwood before going to Ambervale. Bring a White Mage for three fights in a row and focus on each boss rather than its helpers. When the Laws change during the last fight, check the new bans before taking another action.",
+  24: "Recruiting Ezel via Reconciliation at Koringwood before going to Ambervale helps (and it remains available postgame too). Bring a White Mage for three fights in a row and focus on each boss rather than its helpers. When the Laws change during the last fight, check the new bans before taking another action.",
 };
 
 type Row = Record<string, unknown>;
