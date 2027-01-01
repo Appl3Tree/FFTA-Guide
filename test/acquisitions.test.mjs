@@ -218,10 +218,10 @@ test("Dragon Force, Goblin Punch, Genji Armor (#098), and Genji Shield (#096) so
 
   const genjiArmor = byId.get("genji-armor");
   assert.ok(genjiArmor.sources.some((source) => source.missions.includes(98) && source.target === "Templar (Buckles)"));
-  assert.ok(genjiArmor.sources.some((source) => source.missions.includes(15) && source.target === "Paladin"));
+  assert.ok(genjiArmor.sources.some((source) => source.missions.includes(15) && source.target === "Templar"));
 
   const genjiShield = byId.get("genji-shield");
-  assert.ok(genjiShield.sources.some((source) => source.missions.includes(96) && source.target === "Ninja (Hanzou)"));
+  assert.ok(genjiShield.sources.some((source) => source.missions.includes(96) && source.target === "Assassin"));
 
   for (const goal of ACQUISITION_GOALS) {
     assert.equal(goal.checkedKey, acquisitionCheckedKey(goal), `${goal.id} precomputed checkedKey matches helper`);

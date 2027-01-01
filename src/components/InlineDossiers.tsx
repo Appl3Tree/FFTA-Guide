@@ -16,12 +16,14 @@ import type { AcquisitionGoal, AcquisitionPlayerCopy } from "../acquisitions";
 import { lookupBestiaryByEnemyString, type BestiaryEntry } from "../data/bestiary";
 import { lookupEquipmentByName, type EquipmentEntry } from "../data/equipment";
 import { lookupJobsByName, type JobAbility, type JobEntry } from "../data/jobs";
+import { getMissionBattleBrief } from "../data/missionBattleBriefs";
 
 export type MissionEnemyDossiersProps = {
   enemies?: readonly string[];
   enemy?: string;
   missionNumber?: number;
   showMonsterSystems?: boolean;
+  revealLateBosses?: boolean;
   className?: string;
 };
 
@@ -50,6 +52,7 @@ const CATEGORY_LABEL: Record<BestiaryEntry["category"], string> = {
   monster: "Monster",
   totema: "Totema",
   boss: "Boss",
+  job: "Enemy Job",
 };
 
 const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
@@ -78,9 +81,11 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
               {countTag}
             </span>
           )}
-          <span className="text-ink-soft">· {entry.family}</span>
+          {entry.family.toLowerCase() !== CATEGORY_LABEL[entry.category].toLowerCase() && (
+            <span className="text-ink-soft">· {entry.family}</span>
+          )}
           {entry.category !== "monster" && (
-            <span data-tone="gold" className="law-badge">
+            <span data-tone={entry.category === "job" ? "slate" : "gold"} className="law-badge">
               {CATEGORY_LABEL[entry.category]}
             </span>
           )}
@@ -120,7 +125,7 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
                 <strong className="font-serif text-ink">Evade:</strong> {entry.evade}
               </span>
             )}
-            {!hidePreUnlockSystems && (
+            {!hidePreUnlockSystems && entry.category !== "job" && (
               <span>
                 <strong className="font-serif text-ink">Capture:</strong>{" "}
                 {showCapturable ? "Yes (Hunter)" : "No"}
@@ -198,10 +203,10 @@ const EnemyDossierDisclosure = memo(function EnemyDossierDisclosure({
             </div>
           )}
 
-          {entry.abilities.length > 0 && !hidePreUnlockSystems && (
+          {entry.abilities.length > 0 && (!hidePreUnlockSystems || entry.category === "job") && (
             <div>
               <span className="font-semibold text-ink">
-                Abilities:{" "}
+                {entry.category === "job" ? "Possible Moves: " : "Abilities: "}
               </span>
               <span>{(showBlueMagic || !entry.blueMagic
                 ? entry.abilities
@@ -234,6 +239,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
   enemy,
   missionNumber,
   showMonsterSystems,
+  revealLateBosses = false,
   className = "",
 }: MissionEnemyDossiersProps) {
   const matched = useMemo<MatchedEnemy[]>(() => {
@@ -246,6 +252,7 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
     const collect = (raw: string) => {
       const entry = lookupBestiaryByEnemyString(raw);
       if (!entry) return;
+      if (entry.spoiler && !revealLateBosses) return;
       const countMatch = raw.match(/\bx\s*(\d+)\b/i);
       const countTag = countMatch ? `x${countMatch[1]}` : undefined;
       const existing = seen.get(entry.id);
@@ -267,12 +274,12 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
       for (const raw of enemies) collect(raw);
     }
     return [...seen.values()];
-  }, [enemy, enemies, missionNumber, showMonsterSystems]);
+  }, [enemy, enemies, missionNumber, showMonsterSystems, revealLateBosses]);
 
   if (matched.length === 0) return null;
 
   const groupLabel =
-    missionNumber !== undefined
+    missionNumber !== undefined && missionNumber >= 1
       ? `Enemy info for mission #${String(missionNumber).padStart(3, "0")}`
       : "Enemy info";
 
@@ -292,6 +299,124 @@ export const MissionEnemyDossiers = memo(function MissionEnemyDossiers({
           <EnemyDossierDisclosure key={match.entry.id} {...match} />
         ))}
       </div>
+    </div>
+  );
+});
+
+export type MissionBattleBriefDossierProps = {
+  missionKey: number | string;
+  className?: string;
+};
+
+export const MissionBattleBriefDossier = memo(function MissionBattleBriefDossier({
+  missionKey,
+  className = "",
+}: MissionBattleBriefDossierProps) {
+  const [stealsOpen, setStealsOpen] = useState(false);
+  const brief = getMissionBattleBrief(missionKey);
+  if (!brief) return null;
+
+  const hasLaw = Boolean(brief.law);
+  const hasWarnings = Boolean(brief.warnings && brief.warnings.length > 0);
+  const hasSteals = Boolean(brief.steals && brief.steals.length > 0);
+  if (!hasLaw && !hasWarnings && !hasSteals) return null;
+
+  const missionLabel =
+    typeof missionKey === "number"
+      ? missionKey >= 1
+        ? ` for mission #${String(missionKey).padStart(3, "0")}`
+        : ""
+      : /^J\d+$/i.test(missionKey)
+        ? ` for mission #${missionKey}`
+        : "";
+  const hiddenCount = brief.steals?.filter((entry) => Boolean(entry.reserve)).length ?? 0;
+
+  return (
+    <div
+      role="group"
+      aria-label={`Battle rules and steals${missionLabel}`}
+      className={["folio-recess mt-2.5 space-y-2 p-2.5", className].filter(Boolean).join(" ")}
+    >
+      <div className="flex flex-wrap items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-ink">
+        <JudgeScalesIcon className="h-4 w-4 shrink-0 text-cobalt dark:text-gold" />
+        <span>Battle Rules &amp; Steals</span>
+        {brief.law && (
+          <span data-tone="gold" className="law-badge font-serif normal-case tracking-normal">
+            {brief.law}
+          </span>
+        )}
+        {hiddenCount > 0 && (
+          <span data-tone="red" className="law-badge font-serif normal-case tracking-normal">
+            {hiddenCount === 1 ? "1 Hidden Weapon" : `${hiddenCount} Hidden Weapons`}
+          </span>
+        )}
+      </div>
+
+      {hasWarnings && brief.warnings && (
+        <ul className="space-y-1 text-sm text-ink">
+          {brief.warnings.map((warning) => (
+            <li
+              key={warning}
+              data-tone="red"
+              className="law-badge w-full items-start py-1.5 font-serif text-sm"
+            >
+              <LawCardsIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{warning}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {hasSteals && brief.steals && (
+        <details
+          onToggle={(event) => setStealsOpen(event.currentTarget.open)}
+          className="group rounded-[4px] border border-brass-rule bg-folio text-sm shadow-2xs"
+        >
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 font-medium text-ink hover:bg-folio-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt dark:focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+            <span className="flex flex-wrap items-center gap-1.5">
+              <EquipmentBladeIcon className="h-4 w-4 shrink-0 text-gold" />
+              <span className="font-bold text-ink">
+                Stealable Gear &amp; Skills ({brief.steals.length})
+              </span>
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-150 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+
+          {stealsOpen && (
+            <ul className="divide-y divide-brass-rule border-t border-brass-rule px-3 py-1.5 text-sm text-ink">
+              {brief.steals.map((steal, idx) => (
+                <li key={`${steal.target ?? "unit"}-${idx}`} className="space-y-1 py-2 first:pt-1 last:pb-1">
+                  {steal.target && (
+                    <div className="font-bold text-ink">{steal.target}</div>
+                  )}
+                  {steal.gear && steal.gear.length > 0 && (
+                    <div>
+                      <span className="font-semibold text-ink">Steal: </span>
+                      <span>{steal.gear.join(", ")}</span>
+                    </div>
+                  )}
+                  {steal.reserve && (
+                    <div className="rounded-[3px] border-l-3 border-gold bg-folio-alt px-2.5 py-1.5 text-sm text-ink">
+                      <strong className="text-gold">Hidden weapon: </strong>
+                      Steal <strong>{steal.reserve.equipped}</strong> first — on its next turn this enemy pulls out{" "}
+                      <strong>{steal.reserve.item}</strong> so you can steal it too (let it take a turn instead of keeping it Stopped or Asleep).
+                    </div>
+                  )}
+                  {steal.skills && steal.skills.length > 0 && (
+                    <div className="text-ink-soft">
+                      <strong className="text-ink">Watch for: </strong>
+                      <span>{steal.skills.join(", ")}</span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
+      )}
     </div>
   );
 });

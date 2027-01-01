@@ -196,7 +196,7 @@ You’ll also encounter a creature called a Cream, which resists most physical d
 
 Disoriented, Marche surveys his surroundings until his eyes land on a glowing crystal ahead. Just as he begins to approach, a commanding voice echoes through the air, demanding to know his name. Nervously, Marche responds — and from the crystal emerges a strange being who identifies himself as Famfrit, the Totema guarding this first crystal. Though he doesn’t seem openly hostile at first, Famfrit quickly summons two Floateyes and two Ahrimans to defend the area and challenges Marche to battle.
 
-Defeat Famfrit to win. He can't be put to Sleep, so use Sleep or Blind on the Floateyes and Ahrimans instead. Take out the Ahriman on the left early: its Roulette can instantly knock out a random unit on either side. Stay spread out so Breath of God hits fewer allies, and keep healing as you attack Famfrit.
+Defeat Famfrit to win. Famfrit is vulnerable to Sleep (such as an Animist's Sheep Count), though immune to instant KO, Petrify, and Charm — you can also put the Floateyes and Ahrimans to Sleep or Blind them. Take out the Ahriman on the left early: its Roulette can instantly knock out a random unit on either side. Stay spread out so Breath of God hits fewer allies, and keep healing as you attack Famfrit.
 
 Winning unlocks your first Totema summon. Once a Moogle has 10 Judge Points (JP) in battle, choose Totema to call Famfrit and deal damage to all enemies at once.
 `,
@@ -451,7 +451,7 @@ Thanks to Ritz and Shara’s high levels and strong skills, this battle shouldn�
     enemies: [`Gunner`, `Mog Knight x2`, `Paladin`, `Sage`, `Templar x2`, `Runeseeker (Babus)`, `Avatar x8 (Exodus Fruit)`],
     strategy: `As you enter Muscadet, Marche and Montblanc witness Judges questioning a Moogle during the palace's search. Stepping forward to take the blame, Marche draws the patrol into a 5 vs. 7 fight (Marche, Montblanc, plus three clan members).
 
-Battle 1 pits you against a Paladin, two Templars, two Mog Knights, a Gunner, and a Sage. The Paladin and Templars are your top threats — if you want rare gear, steal the Paladin's Genji Armor. Both Templars carry Bonecrusher plus Astra, Warcry, Rasp, Haste, and Lifebreak (which hits hard when they are injured). The Paladin hits hard with Holy Blade and can disarm you with Drop Weapon. The two Mog Knights, Sage (Drain, Aero, Bio), and Gunner (no Concentrate) are much easier to manage. Open by Disabling or Immobilizing the Templars and Paladin, then Blind the Gunner and clean up the rest.
+Battle 1 pits you against a Paladin, two Templars, two Mog Knights, a Gunner, and a Sage. The Paladin and Templars are your top threats — steal Genji Armor from the Templar carrying Dragon Whisker (the other Templar holds Trident and Dragon Mail with Bonecrusher, while the Paladin wears Carabini Mail). Watch for Bonecrusher, Astra, Warcry, Rasp, Haste, and Lifebreak from the Templars, plus Holy Blade and Drop Weapon from the Paladin. The two Mog Knights, Sage (Drain, Aero, Bio), and Gunner (no Concentrate) are much easier to manage. Open by Disabling or Immobilizing the Templars and Paladin, then Blind the Gunner and clean up the rest.
 
 Battle 2 happens immediately after Cid takes Marche to prison: the fourth crystal manifests and Marche faces Runeseeker Babus and eight stationary Exodus Fruits solo (1 vs. 1 against Babus while Cid presides as Judge). If Marche is a Thief with Steal: Armor, you can steal Babus's Lordly Robe (also recoverable later from Type 7 rewards). Watch out for Babus's Explode (Fire AoE), Stillness (Stop), Demi, Counter, and Weapon Def+. Equip Fire/Stop protection if available, bait his opening move, and burst him down with Holy Blade, Beatdown, or steady X-Potion healing before clearing the Exodus Fruits.
 `,
@@ -735,7 +735,7 @@ After the fight, Babus wakes up. Marche helps him up, but Babus is too weak to c
 
 Remedi transforms into her Battle Queen form, summoning two Dephs—Famfrit and Adrammelech—to fight for her. The recreated Famfrit uses Breath of God for massive damage, Lightspeed to bypass reactions, and Demi to cut HP in half. Adrammelech uses Firestream to scorch everything in front of him, Howl of Rage to lower Speed, and hard-hitting physical attacks that can drop units quickly.
 
-Remedi herself uses only basic physical scythe attacks (very high Weapon Attack) and resists Holy and Dark, so *Reflex* and *Strikeback* completely shut her down. **Ignore the Famfrit and Adrammelech Dephs**, apply *Guard-Off*, and focus all fire directly on Queen Remedi to end Battle 2 quickly. When she falls, it seems the fight is finally over—but it’s not.
+Remedi herself uses only basic physical scythe attacks (very high Weapon Attack) and takes normal damage from all elements, so *Reflex* and *Strikeback* completely shut her down. **Ignore the Famfrit and Adrammelech Dephs**, apply *Guard-Off*, and focus all fire directly on Queen Remedi to end Battle 2 quickly. When she falls, it seems the fight is finally over—but it’s not.
 
 Queen Remedi rises again, revealing her true self—Li-Grim, the embodiment of the world’s illusion. She summons two Mateuses to aid her in the final battle. The Mateuses use Spellbind to Slow and damage, Breath of God for massive area damage, Star Cross for Holy attacks, and Thundaga for powerful lightning strikes.
 
@@ -771,7 +771,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["13600 Gil", "1x Random Item (Type 4)", "1x Random Item (Type 5)", "2x Random Cards"],
     difficulty: `Slightly Hard`,
     enemies: ["Thief", "Time Mage", "White Monk", "Warrior", "Juggler (Lil’ Gabbana)", "Mog Knight (Big Gabbana)"],
-    strategy: "Accept the posting in Bardmoon, then head to Jeraw Sands. Steal the Sword Breaker from Lil’ Gabbana before defeating the brothers. A Thief can master Steal: Weapon with it for 300 AP. Silence the Time Mage while your Thief works, then defeat the rest of the group.",
+    strategy: "Accept the posting in Bardmoon, then head to Jeraw Sands. Steal the Sword Breaker from the Moogle Thief before defeating the brothers. A Thief can master Steal: Weapon with it for 300 AP. Silence the Time Mage while your Thief works, then defeat the rest of the group.",
   },
   {
     number: 27,
@@ -1438,8 +1438,9 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     enemies: [
       `White Mage (Batalise)`,
       `Black Mage (Golitaire)`,
-      `Red Mage`,
+      `Red Mage (Hejaat)`,
     ],
+    strategy: "Accept at Sprohm's Pub. If Nubswood Base does not appear yet after reading Borzoi's Plan, craft Spiritstone in #198 The Spiritstone after #012 Jagd Hunt and keep it in your inventory (it is kept, not consumed). Steal Hejaat's Madu (Doublecast) and Batalise's White Robe before finishing the trio.",
   },
   {
     number: 72,
@@ -1608,7 +1609,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["22600 Gil", "Reaper Cloak", "2x Random Cards"],
     difficulty: `Hard`,
     enemies: ["Defender x2", "Mog Knight x2", "Paladin (Grissom)"],
-    strategy: "Clear #076 and #078–#080 after reading The Sages, then enter Salikawood. Grissom is the Paladin leader: do not KO him before stealing the Diamond Sword or Arch Sword if you still want them. Mind his Holy Blade and the defenders' front line; flank or use magic instead of trading blows head-on.",
+    strategy: "Clear #076 and #078–#080 after reading The Sages, then enter Salikawood. Grissom is the Paladin leader — defeating him ends the fight immediately, so steal the Defender's Arch Sword and any Diamond Sword first if you want them. Mind his Holy Blade and the defenders' front line; flank or use magic instead of trading blows head-on.",
   },
   {
     number: 82,
@@ -1836,7 +1837,7 @@ To win, focus all your attacks on Li-Grim. The Mateuses are dangerous, but wasti
     reward: ["36000 Gil", "Ninja Tabi", "1x Random Item (Type 5)", "2x Random Cards"],
     difficulty: `Hard`,
     enemies: [`Assassin x2`, `Ninja x3 (Hanzou)`],
-    strategy: "Inspect the Ninjas and steal Hanzou's Genji Shield before dealing the finishing hit. Protect against Assassin instant KO, use non-melee attacks against dangerous reactions, and revive every ally before ending the Jagd fight.",
+    strategy: "Defeating Hanzou ends the fight immediately, and this battle takes place in Jagd Ahli (no fleeing; revive every knocked-out ally before Hanzou falls!). Strip Genji Shield from the Kikuichimonji Assassin and Nosada from the Double-Sword Ninja BEFORE defeating Hanzou, and guard against Last Breath instant KO.",
   },
   {
     number: 97,
@@ -4639,6 +4640,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     enemies: ["Hunter (official)", "Sniper", "White Monk", "Gladiator", "Archer"],
     steals: [
       "Rubber Suit",
+      "Ultima Shot (Hunter official)",
       "Hades Bow",
       "Nike Bow",
       "Venus Blade",
@@ -4680,7 +4682,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     reward: ["6000 Gil", "1x Random Item (Type 3)", "1x Random Item (Type 4)", "2x Random Cards", "50 AP"],
     enemies: ["Blue Mage (official)", "Animist", "Lamia", "Lilith"],
     steals: ["Harpe", "Mirage Vest"],
-    strategy: "Bring a healer with Sleep protection and spread out against Bad Breath and Twister. If farming Blue Magic, use Learning and let the relevant move land before clearing the formation; do not put immunity on the intended learner. Check the Animist for its Harpe and keep a target standing until your steals are finished. Next posting: No Literacy.",
+    strategy: "Bring a healer with Sleep protection and spread out against Bad Breath and Twister. If farming Blue Magic, use Learning and let the relevant move land before clearing the formation; do not put immunity on the intended learner. Check the Blue Mage official for its Harpe and keep a target standing until your steals are finished. Next posting: No Literacy.",
   },
   {
     id: "J06",
@@ -4721,6 +4723,8 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
       "Beastsword",
       "Parade Helm",
       "Choco Shield",
+      "White Hat",
+      "Carabini Mail",
     ],
     strategy: "Take the posting in Baguba Port. Bring Steal: Helm, Steal: Shield, and Steal: Armor. There are no normal laws, but the Judge can still use Yellow Card. Silence his healer, strip the three Genji pieces and Save the Queen off the Judge, then take any other gear before defeating him. His defeat ends the encounter immediately. Next, visit Muscadet's Pub.",
   },
@@ -4747,6 +4751,7 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
       "Seventh Heaven",
       "Masamune",
       "Zanmato",
+      "Sacri Shield",
     ],
     strategy: "Take this in Muscadet. Disable or disarm the dual-wielding Ninja before bringing him to critical HP, and protect against the Assassin's status attacks. Take Bone Armlets and Judge Coat before the last KO. Check both of the Ninja's weapons and the Gunner's Bindsnipe if you want those too. Then take No Jumping.",
   },
@@ -4789,8 +4794,8 @@ export const SPECIAL_MISSION_REF: readonly SpecialMissionRef[] = [
     prerequisites: ["Clear #J09 No Jumping and see Cid Announces Resignation"],
     reward: ["No mission rewards"],
     enemies: ["Corrupt Judge x3"],
-    steals: ["Excalibur", "Carabini Mail", "Mirror Mail", "Nagrarok", "Defender", "Dragon Mail"],
-    strategy: "Save before going to Sprohm. There are no normal laws, but each Judge can still use his own card attacks. Keep healing and revival ready and isolate the dangerous Judges rather than rushing into all three. Inspect the equipment and steal any missing pieces before finishing the last Judge; only the ending scene follows, with no fixed gear reward.",
+    steals: ["Not retained after credits (no save, no fleeing)"],
+    strategy: "Save before going to Sprohm. There are no normal laws, but each Judge can still use Yellow Card and card attacks. Keep healing and revival ready and isolate one Judge at a time. Note that fleeing is blocked and the ending credits roll without saving after victory, so items stolen here (such as Excalibur or Nagrarok) cannot be kept.",
   },
 ];
 
@@ -4807,7 +4812,7 @@ export const BLUE_MAGIC_REF: BlueRef[] = [
       { type: "Mission", name: "A Lost Ring (#049)" },
     ],
     notes:
-      "Only learnable from Goblins in #032, #037, #044, and #049 (the Lv. 7 Goblin in White Flowers #055 has no A-abilities and is capture-only). If co-op is available, “Newbie Hunt” works. A Paladin in “The Dark Blade” (#097) also knows it.",
+      "Only learnable from Goblins in #032, #037, #044, and #049 (the Lv. 6 Goblin in White Flowers #055 has no A-abilities and is capture-only). If co-op is available, “Newbie Hunt” works. A Paladin in “The Dark Blade” (#097) also knows it.",
   },
   {
     name: "Magic Hammer",

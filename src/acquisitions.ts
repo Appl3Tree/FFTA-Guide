@@ -103,7 +103,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Blue Magic",
     missable: ["Goblin Punch"],
     warning: "Blue Goblins disappear once their finite missions are completed.",
-    note: "Learn early in Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), or A Lost Ring (#049). White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, Herb Picking (#001) occurs before Blue Mage is available, and the Paladin in The Dark Blade (#097) is an unreliable one-time fight.",
+    note: "Learn early in Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), or A Lost Ring (#049). White Flowers (#055) has a capture-only Lv. 6 Goblin with no A-abilities, Herb Picking (#001) occurs before Blue Mage is available, and the Paladin in The Dark Blade (#097) is an unreliable one-time fight.",
     mission: [49, 44, 37, 32],
   },
   {
@@ -246,8 +246,8 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     id: 31,
     type: "Important Steals",
     missable: ["Genji Armor"],
-    warning: "Target: Paladin",
-    note: "Can be obtained in Scouring Time (#015).",
+    warning: "Target: Templar",
+    note: "Can be obtained from the Templar carrying Dragon Whisker in Scouring Time (#015).",
     mission: [15],
   },
   {
@@ -375,7 +375,7 @@ export const GLOBAL_MISSABLES: GlobalMissable[] = [
     type: "Important Steals",
     missable: ["Save the Queen", "Maximillian", "Bangaa Helm"],
     warning: "Target: Llednar",
-    note: "Can be obtained in Quiet Sands (#018). Six-unit battle that ends after about two rounds when Cid Red-Cards Llednar — steal quickly. Bangaa Helm is a fixed reward of Sorry, Friend (#094); Maximillian is repeatable Type 7; Save the Queen is repeatable Type 5 and #057.",
+    note: "Can be obtained in Quiet Sands (#018). Six-unit battle (Marche plus five clan members) that ends after about two rounds when Cid Red-Cards Llednar — steal quickly. Bangaa Helm is a fixed reward of Sorry, Friend (#094); Maximillian is repeatable Type 7; Save the Queen is repeatable Type 5 and #057.",
     mission: [18],
   },
   {
@@ -750,10 +750,10 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
   },
   "goblin-punch": {
     instruction: "Have a Blue Mage (with Learning) learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are gone.",
-    note: "Use Beastmaster Control (Goblin) or Charm to prompt Goblin Punch reliably. The Lv. 7 Goblin in White Flowers (#055) has no A-abilities and is capture-only.",
+    note: "Use Beastmaster Control (Goblin) or Charm to prompt Goblin Punch reliably. The Lv. 6 Goblin in White Flowers (#055) has no A-abilities and is capture-only.",
     details: [
       "Learnable + capturable: Tower Ruins (#032), Village Hunt (#037), Snow in Lutia (#044), A Lost Ring (#049).",
-      "Capture-only (no Goblin Punch): Herb Picking (#001, pre-Blue Mage) and White Flowers (#055, Lv. 7 Goblin has no A-abilities).",
+      "Capture-only (no Goblin Punch): Herb Picking (#001, pre-Blue Mage) and White Flowers (#055, Lv. 6 Goblin has no A-abilities).",
       "The Paladin in The Dark Blade (#097) knows Goblin Punch, but that is a one-time No-Flee fight and hard to rely on.",
     ],
   },
@@ -828,7 +828,7 @@ const playerGuidance: Partial<Record<string, EditorialGuidance>> = {
     note: "Great early grab; also Babus's starting gear (re-recruitable), in repeatable Type 6 rewards (#057, #117, #119, #236), and recurring Clan League (#043).",
   },
   "mirror-mail": {
-    note: "Good armor steal; later available in repeatable Type 5 rewards (#203, #239) and postgame missions (#J04, #J10).",
+    note: "Good armor steal; later available in repeatable Type 5 rewards (#203, #239) and postgame Immunity Pass (#J04).",
   },
   "nike-bow": {
     note: "Good early bow; later available in repeatable Type 6 rewards (#057, #117, #119, #236), Shadow Clan (#096), and roaming clans.",
@@ -1040,7 +1040,7 @@ const postgameSteal = (locationLabel: string, target: string, note: string): Acq
 const extraDirectSources: Record<string, AcquisitionSource[]> = {
   "angel-rings": [postgameSteal("Immunity Pass (#J04)", "Corrupt Judge (Mike)", "Take the Angel Ring before the boss KO, which ends the encounter.")],
   "genji-helm": [postgameSteal("Favoritism (#J07)", "Corrupt Judge (Reinhold)", "Use Steal: Helm before defeating the Judge.")],
-  "mirror-mail": [postgameSteal("Decision Time (#J10)", "Corrupt Judges", "Take Mirror Mail before the last Judge falls.")],
+  "mirror-mail": [postgameSteal("Immunity Pass (#J04)", "Sage", "Take Mirror Mail before finishing the battle.")],
   "lordly-robe": [postgameSteal("No Jumping (#J09)", "Enemy formation", "Inspect the robe slots and take Lordly Robe before the final KO.")],
   "genji-armor": [{
     missions: [98],
@@ -1051,10 +1051,10 @@ const extraDirectSources: Record<string, AcquisitionSource[]> = {
   }, postgameSteal("Favoritism (#J07)", "Corrupt Judge (Reinhold)", "Use Steal: Armor before defeating the Judge.")],
   "genji-shield": [{
     missions: [96],
-    target: "Ninja (Hanzou)",
+    target: "Assassin",
     method: "Steal",
     availability: "One-time listed encounter",
-    note: "Steal Genji Shield from Ninja (Hanzou) in Shadow Clan (#096).",
+    note: "Steal Genji Shield from the Kikuichimonji Assassin in Shadow Clan (#096) before defeating Hanzou.",
   }, postgameSteal("Favoritism (#J07)", "Corrupt Judge (Reinhold)", "Use Steal: Shield before defeating the Judge.")],
   "zeus-mace": [{
     missions: [],
@@ -1088,7 +1088,7 @@ const assessments: Record<string, Assessment> = {
   quin: assessment("permanent", "permanent", "essential", "verified", "Recruit during Missing Prof (#063); sole recruitment chance.", ["The join offer is random; save before #063 and reset if Quin does not offer to join."], ["No later recruitment mission exists."], "Single non-repeatable recruitment opportunity.", ["quest", "chars", "guild"]),
   ezel: assessment("conditional", "recoverable", "strongly-recommended", "verified", "Complete Reconciliation at Koringwood (great before #024, and also remains available postgame).", ["After To Ambervale (#022), complete Resistance (#106) and New Antilaw (#056), choose Gossip at Cadoan's Card Shop, and finish Reconciliation.", "No pre-#024 lockout exists — Reconciliation stays available in the postgame as well, though recruiting Ezel early is very useful."], ["Remains available postgame; Bored! in Sagemoon re-recruits Ezel anytime after clearing Reconciliation."], "Confirmed available both before #024 and in postgame (legacy pre-#024 cutoff rumor cleared).", ["chars", "quest", "guild"]),
   goblin: assessment("permanent", "permanent", "essential", "verified", "Capture a blue Goblin before its finite missions are exhausted.", ["Capturable in #032, #037, #044, #049, and #055.", "Herb Picking (#001) also has Goblins before Hunter is unlocked."], ["No repeatable single-player Goblin encounter exists after those missions."], "Goblins go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
-  "goblin-punch": assessment("permanent", "permanent", "essential", "verified", "Learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are exhausted.", ["Available in #032, #037, #044, and #049. White Flowers (#055) has a capture-only Lv. 7 Goblin with no A-abilities, and Herb Picking (#001) is pre-Blue Mage.", "The Paladin in The Dark Blade (#097) knows it, but that is a one-time No-Flee fight and unreliable."], ["Finite Goblin missions (#032, #037, #044, #049); #097 Paladin is not a dependable safeguard."], "Blue Goblins with Goblin Punch go extinct once #032, #037, #044, and #049 are cleared.", ["guild", "blue", "wiki"]),
+  "goblin-punch": assessment("permanent", "permanent", "essential", "verified", "Learn Goblin Punch from a blue Goblin in #032, #037, #044, or #049 before those missions are exhausted.", ["Available in #032, #037, #044, and #049. White Flowers (#055) has a capture-only Lv. 6 Goblin with no A-abilities, and Herb Picking (#001) is pre-Blue Mage.", "The Paladin in The Dark Blade (#097) knows it, but that is a one-time No-Flee fight and unreliable."], ["Finite Goblin missions (#032, #037, #044, #049); #097 Paladin is not a dependable safeguard."], "Blue Goblins with Goblin Punch go extinct once #032, #037, #044, and #049 are cleared.", ["guild", "blue", "wiki"]),
   thundrake: assessment("permanent", "permanent", "essential", "verified", "Capture a Thundrake in one of its 5 capturable missions before they are exhausted.", ["Capturable in #011 Pale Company, #022 To Ambervale, #031 Ruby Red, #066 A Dragon's Aid, and #102 Wyrms Awaken.", "Thundrakes in #034 Magewyrm, #079 Wind Sigil, and #088 The Worldwyrm wear class ribbons and cannot be captured."], ["No repeatable single-player Thundrake encounter exists."], "Thundrakes go extinct once their finite missions are cleared.", ["quest", "guild", "blue"]),
   "dragon-force": assessment("permanent", "permanent", "essential", "verified", "Learn Dragon Force before its finite missions (#031, #034, #066, #079, #088, #102) are exhausted.", ["Capturable + teaches Dragon Force: A Dragon's Aid (#066) and Wyrms Awaken (#102).", "Learnable from enemy Human Blue Mage (Thundrake is capture-only): Ruby Red (#031).", "Capturable-only Thundrakes (no Dragon Force): Pale Company (#011) and To Ambervale (#022).", "Learnable-only Thundrakes (class ribbon blocks capture): Magewyrm (#034), Wind Sigil (#079), The Worldwyrm (#088)."], ["Finite Dragon Force missions only."], "Dragon Force teachers disappear once their finite missions are cleared.", ["guild", "blue", "wiki"]),
   "iceprism-sword": assessment("permanent", "permanent", "essential", "verified", "Negotiate in Snow Fairy (#109) with Cyril Ice from repeatable Malboro Hunt (#225) to receive Iceprism.", ["Iceprism is a Greatsword (ATK 45, Ice element, nulls Fire & Silence).", "Requires trading Cyril Ice (NOT 'Ice Cream'), obtained from repeatable dispatch #225 Malboro Hunt."], ["No other single-player source exists."], "Single-player exclusive to the #109 Snow Fairy negotiation.", ["quest", "guild", "wiki"]),
@@ -1144,7 +1144,7 @@ const assessments: Record<string, Assessment> = {
   "max-s-oathbow": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #023; recurring Clan League (#043C) and #J09.", ["Stealable from Brown Rabbits in recurring Clan League (#043C)."], ["Recurring Clan League (#043C) and postgame No Jumping (#J09)."], "Verified renewable via recurring Clan League.", ["guild", "quest"]),
   maximillian: assessment("recommended", "recoverable", "recommended", "verified", "Short Llednar steals in #018 and #020 Battle 2; repeatable Type 7 rewards (#043, #116, #118).", ["#018 Quiet Sands ends after ~2 rounds when Cid Red-Cards Llednar; #020 Battle 2 is Marche solo."], ["Repeatable Type 7 rewards (#043, #116, #118) and late-game steals."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
   "mirage-vest": assessment("recommended", "recoverable", "recommended", "verified", "Early steals (#010, #012, #019, #021); Babus's starting gear and repeatable Type 6 rewards.", ["Also stealable in recurring Clan League (#043C) and Mythril Rush (#103)."], ["Babus's starting gear (re-recruitable), repeatable Type 6 (#057, #117, #119, #236), recurring #043C/#103."], "Multiple verified renewable sources.", ["guild", "chars", "prizes"]),
-  "mirror-mail": assessment("recommended", "recoverable", "recommended", "verified", "Mid-game steal in #017; repeatable Type 5 rewards (#203, #239).", ["Also stealable in postgame #J04 and #J10."], ["Repeatable Type 5 rewards (#203, #239) and postgame #J04/#J10."], "Verified in repeatable Type 5 pool.", ["guild", "prizes", "quest"]),
+  "mirror-mail": assessment("recommended", "recoverable", "recommended", "verified", "Mid-game steal in #017; repeatable Type 5 rewards (#203, #239).", ["Also stealable in postgame Immunity Pass (#J04)."], ["Repeatable Type 5 rewards (#203, #239) and postgame #J04."], "Verified in repeatable Type 5 pool.", ["guild", "prizes", "quest"]),
   "nike-bow": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #019; repeatable Type 6 rewards (#057, #117, #119, #236).", ["Also stealable in Shadow Clan (#096), postgame #J03, and roaming clans."], ["Repeatable Type 6 rewards (#057, #117, #119, #236), #096, #J03, and roaming clans."], "Verified in repeatable Type 6 pool.", ["guild", "prizes", "quest"]),
   "nirvana-staff": assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #023; repeatable Type 7 rewards (#043, #116, #118).", ["Also available via 2 Caves + 2 Jagds Treasure Hunt (+CCJJ)."], ["Repeatable Type 7 rewards (#043, #116, #118) and 2 Caves + 2 Jagds Treasure Hunt."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
   orichalcum: assessment("recommended", "recoverable", "recommended", "verified", "Late-story steal in #021; repeatable Type 7 rewards (#043, #116, #118).", ["Also stealable in Moogle Bride (#089) and roaming clans."], ["Repeatable Type 7 rewards (#043, #116, #118), #089, and roaming clans."], "Verified in repeatable Type 7 pool.", ["guild", "prizes", "quest"]),
@@ -1427,7 +1427,7 @@ const sourceAvailability = (record: GlobalMissable): string => {
   if (record.id === 11) return "Postgame mission unlocked after all 300 numbered missions; re-recruitable";
   if (record.id === 1 || record.id === 2 || record.id === 3 || record.id === 5) return "Carried mission-item recruitment trigger";
   if (record.id === 4) return "One-time mission; random join offer";
-  if (record.id === 7) return "One-time late-story recruitment mission (before #024 Royal Valley)";
+  if (record.id === 7) return "Unnumbered recruitment mission (recommended before #024 Royal Valley; also available postgame)";
   return "One-time listed encounter";
 };
 

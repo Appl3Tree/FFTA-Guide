@@ -54,6 +54,7 @@ type BestiaryFilter =
   | "all"
   | "monsters"
   | "bosses"
+  | "jobs"
   | "capturable"
   | "blue-magic"
   | "missable";
@@ -68,11 +69,18 @@ type EquipmentFilter =
 
 type JobFilter = "all" | JobRace;
 
-const LATE_STORY_BOSS_IDS: Readonly<Record<string, true>> = {
-  "queen-remedi": true,
-  "li-grim": true,
+const SPOILER_ENTRY_IDS = new Set(
+  BESTIARY.filter((entry) => entry.spoiler).map((entry) => entry.id),
+);
+const LATE_STORY_BOSS_COUNT = SPOILER_ENTRY_IDS.size;
+const REDACTED_SPOILER_SEARCH_TEXT =
+  "final boss #024 024 royal valley postgame story spoiler boss";
+const BESTIARY_CATEGORY_LABEL: Record<BestiaryEntry["category"], string> = {
+  monster: "Monster",
+  totema: "Totema",
+  boss: "Boss",
+  job: "Enemy Job",
 };
-const LATE_STORY_BOSS_COUNT = Object.keys(LATE_STORY_BOSS_IDS).length;
 const EQUIPMENT_PAGE_SIZE = 80;
 
 const TAB_CONFIG: readonly {
@@ -90,6 +98,7 @@ const BESTIARY_FILTERS: readonly { id: BestiaryFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "monsters", label: "Monsters" },
   { id: "bosses", label: "Totemas & Bosses" },
+  { id: "jobs", label: "Enemy Jobs" },
   { id: "capturable", label: "Capturable" },
   { id: "blue-magic", label: "Teaches Blue Magic" },
   { id: "missable", label: "Missable" },
@@ -167,7 +176,7 @@ type IndexedTier = {
 const INDEXED_BESTIARY: readonly IndexedBestiary[] = BESTIARY.map((entry) => ({
   entry,
   nameLower: entry.name.toLowerCase(),
-  isLateBoss: Boolean(LATE_STORY_BOSS_IDS[entry.id]),
+  isLateBoss: Boolean(entry.spoiler),
   searchText: [
     entry.name,
     entry.family,
@@ -319,12 +328,14 @@ const BestiaryCard = memo(function BestiaryCard({
           <span className="text-base font-bold text-ink">
             {entry.name}
           </span>
-          <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs font-medium text-ink-soft">
-            {entry.family}
-          </span>
+          {entry.family.toLowerCase() !== BESTIARY_CATEGORY_LABEL[entry.category].toLowerCase() && (
+            <span className="rounded-[3px] border border-brass-rule bg-folio-alt px-2 py-0.5 font-mono text-xs font-medium text-ink-soft">
+              {entry.family}
+            </span>
+          )}
           {entry.category !== "monster" && (
-            <span data-tone="gold" className="law-badge">
-              {entry.category === "totema" ? "Totema" : "Boss"}
+            <span data-tone={entry.category === "job" ? "slate" : "gold"} className="law-badge">
+              {BESTIARY_CATEGORY_LABEL[entry.category]}
             </span>
           )}
           {entry.capturable && (
@@ -368,10 +379,12 @@ const BestiaryCard = memo(function BestiaryCard({
                 <strong className="font-serif text-ink">Evade:</strong> {entry.evade}
               </span>
             )}
-            <span>
-              <strong className="font-serif text-ink">Capturable:</strong>{" "}
-              {entry.capturable ? "Yes (Hunter)" : "No"}
-            </span>
+            {entry.category !== "job" && (
+              <span>
+                <strong className="font-serif text-ink">Capturable:</strong>{" "}
+                {entry.capturable ? "Yes (Hunter)" : "No"}
+              </span>
+            )}
           </div>
 
           {(entry.weaknesses.length > 0 ||
@@ -433,7 +446,9 @@ const BestiaryCard = memo(function BestiaryCard({
 
           {entry.abilities.length > 0 && (
             <div>
-              <strong className="text-ink">Abilities: </strong>
+              <strong className="text-ink">
+                {entry.category === "job" ? "Possible Moves: " : "Abilities: "}
+              </strong>
               <span>{entry.abilities.join(", ")}</span>
             </div>
           )}
@@ -874,16 +889,20 @@ export function EncyclopediaView({
       ) {
         continue;
       }
+      if (bestiaryFilter === "jobs" && entry.category !== "job") continue;
       if (bestiaryFilter === "capturable" && !entry.capturable) continue;
       if (bestiaryFilter === "blue-magic" && !entry.blueMagic) continue;
       if (bestiaryFilter === "missable" && !entry.missableWarning) continue;
       if (bestiaryFamily !== "all" && entry.family !== bestiaryFamily) continue;
-      if (!matchesTokens(item.searchText, queryTokens)) continue;
 
       if (!showLateBosses && item.isLateBoss) {
-        hiddenLateBossCount += 1;
+        if (matchesTokens(REDACTED_SPOILER_SEARCH_TEXT, queryTokens)) {
+          hiddenLateBossCount += 1;
+        }
         continue;
       }
+
+      if (!matchesTokens(item.searchText, queryTokens)) continue;
       visible.push(item);
     }
 
@@ -1035,7 +1054,7 @@ export function EncyclopediaView({
         (currentTab === "shops"
           ? document.getElementById(`encyclopedia-shops-shop-${targetId}`)
           : null) ??
-        (currentTab === "bestiary" && !showLateBosses && Boolean(LATE_STORY_BOSS_IDS[targetId])
+        (currentTab === "bestiary" && !showLateBosses && SPOILER_ENTRY_IDS.has(targetId)
           ? document.getElementById("encyclopedia-bestiary-spoiler-card")
           : null);
 
@@ -1075,7 +1094,7 @@ export function EncyclopediaView({
     : BESTIARY.length - LATE_STORY_BOSS_COUNT;
 
   const targetIsHiddenLateBoss =
-    !showLateBosses && targetId !== undefined && Boolean(LATE_STORY_BOSS_IDS[targetId]);
+    !showLateBosses && targetId !== undefined && SPOILER_ENTRY_IDS.has(targetId);
 
   const spoilerCard = !showLateBosses && (hiddenLateBossCount > 0 || targetIsHiddenLateBoss) && (
     <div
@@ -1086,12 +1105,12 @@ export function EncyclopediaView({
     >
       <div className="space-y-0.5">
         <p className="font-display text-sm font-bold text-ink">
-          Late-story bosses (#024 Royal Valley) hidden
+          Late-story &amp; postgame bosses hidden
         </p>
         <p className="text-ink-soft">
           {hiddenLateBossCount > 0
-            ? `${hiddenLateBossCount} final-battle ${hiddenLateBossCount === 1 ? "entry is" : "entries are"} concealed to avoid story spoilers.`
-            : "Final-battle boss guides stay concealed until Mission #024 is complete or revealed."}
+            ? `${hiddenLateBossCount} late-story/postgame boss ${hiddenLateBossCount === 1 ? "entry is" : "entries are"} concealed to avoid story spoilers.`
+            : "Late-story and postgame boss entries stay concealed until Mission #024 is complete or revealed."}
         </p>
       </div>
       <button
@@ -1101,7 +1120,7 @@ export function EncyclopediaView({
         className="clan-btn shrink-0"
       >
         <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>Show late-story bosses (#024)</span>
+        <span>Show late-story &amp; postgame bosses</span>
       </button>
     </div>
   );
@@ -1237,7 +1256,7 @@ export function EncyclopediaView({
                   ) : (
                     <EyeOff className="mr-1.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   )}
-                  <span>Show late-story bosses (#024)</span>
+                  <span>Show late-story &amp; postgame bosses</span>
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -1267,7 +1286,7 @@ export function EncyclopediaView({
             <div role="status" className="font-mono text-xs font-medium text-ink-soft">
               Showing {filteredBestiary.length} of {totalVisibleBestiary} bestiary entries
               {!showLateBosses && hiddenLateBossCount > 0
-                ? ` · ${hiddenLateBossCount} late-story ${hiddenLateBossCount === 1 ? "boss" : "bosses"} hidden`
+                ? ` · ${hiddenLateBossCount} late-story/postgame ${hiddenLateBossCount === 1 ? "boss" : "bosses"} hidden`
                 : ""}
             </div>
 

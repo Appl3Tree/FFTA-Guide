@@ -117,6 +117,9 @@ const LazyCommandPalette = lazy(() =>
 const LazyMissionEnemyDossiers = lazy(() =>
   import("./components/InlineDossiers").then((m) => ({ default: m.MissionEnemyDossiers })),
 );
+const LazyMissionBattleBriefDossier = lazy(() =>
+  import("./components/InlineDossiers").then((m) => ({ default: m.MissionBattleBriefDossier })),
+);
 const LazyMissionEquipmentDossiers = lazy(() =>
   import("./components/InlineDossiers").then((m) => ({ default: m.MissionEquipmentDossiers })),
 );
@@ -1279,7 +1282,13 @@ const specialMissionGroups = [
   ["judges", "Corrupt Judge Campaign"],
 ] as const;
 
-function SpecialMissionRow({ mission }: { mission: SpecialMissionRef }) {
+function SpecialMissionRow({
+  mission,
+  storyCompleted,
+}: {
+  mission: SpecialMissionRef;
+  storyCompleted: boolean;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <li className="folio-item">
@@ -1301,6 +1310,13 @@ function SpecialMissionRow({ mission }: { mission: SpecialMissionRef }) {
             {renderStrategyBlocks(mission.strategy, mission.id)}
             <BulletList l="Rewards" a={mission.reward} />
             <KV l="Recruit" v={mission.recruit} />
+            <Suspense fallback={null}>
+              <LazyMissionBattleBriefDossier missionKey={mission.id} />
+              <LazyMissionEnemyDossiers
+                enemies={mission.enemies}
+                revealLateBosses={storyCompleted}
+              />
+            </Suspense>
           </div>
         )}
       </details>
@@ -1328,7 +1344,13 @@ function SpecialMissionSection({ ids, storyCompleted }: { ids?: readonly string[
               <div key={group} role="group" aria-label={label}>
                 <p className="mb-1 font-display text-xs font-bold uppercase text-gold">{label}</p>
                 <ul className="space-y-1.5">
-                  {rows.map((mission) => <SpecialMissionRow key={mission.id} mission={mission} />)}
+                  {rows.map((mission) => (
+                    <SpecialMissionRow
+                      key={mission.id}
+                      mission={mission}
+                      storyCompleted={storyCompleted}
+                    />
+                  ))}
                 </ul>
               </div>
             );
@@ -1347,15 +1369,18 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
   isChecked,
   acqMask,
   setCheck,
+  storyCompleted,
 }: {
   mission: QuestRef;
   isChecked: boolean;
   acqMask: string;
   setCheck: (key: string, next?: boolean) => void;
+  storyCompleted: boolean;
 }) {
   const inputId = useId();
   const storeKey = questKeyByNumber.get(mission.number) ?? keyify(`quest-global:${mission.number}`);
   const itemDossierNames = missionItemDossierNamesByNumber.get(mission.number);
+  const hideFinaleSpoilers = mission.number === 24 && !storyCompleted && !isChecked;
 
   const detailsBody = (
     <>
@@ -1376,15 +1401,39 @@ const GlobalMissionRow = memo(function GlobalMissionRow({
         <KV l="Required Skill" v={mission.req_skill} />
         <BulletList l="Prerequisites" a={mission.prerequisites} />
         <BulletList l="Required Items" a={mission.req_items} />
-        <BulletList l="Rewards" a={mission.reward} />
-        <BulletList l="Enemies" a={mission.enemies} />
+        {!hideFinaleSpoilers && <BulletList l="Rewards" a={mission.reward} />}
+        {!hideFinaleSpoilers && <BulletList l="Enemies" a={mission.enemies} />}
         {mission.number >= 25 && mission.strategy && renderStrategyBlocks(mission.strategy, mission.number)}
       </div>
-      <Suspense fallback={null}>
-        <LazyMissionEnemyDossiers enemies={mission.enemies} missionNumber={mission.number} />
-        <LazyMissionEquipmentDossiers items={itemDossierNames} title="Items & Rewards" />
-        <LazyMissionJobDossiers reqJob={mission.req_job} forbiddenJob={mission.forbidden_job} />
-      </Suspense>
+      {hideFinaleSpoilers ? (
+        <details className="folio-recess mt-2.5 p-2.5">
+          <summary className="inline-flex min-h-10 cursor-pointer items-center font-display text-xs font-bold uppercase tracking-wider text-cobalt underline underline-offset-3 dark:text-gold">
+            Reveal #024 enemy &amp; final-boss info
+          </summary>
+          <div className="mt-2 space-y-1.5 text-sm text-ink">
+            <BulletList l="Enemies" a={mission.enemies} />
+            <Suspense fallback={null}>
+              <LazyMissionBattleBriefDossier missionKey={mission.number} />
+              <LazyMissionEnemyDossiers
+                enemies={mission.enemies}
+                missionNumber={mission.number}
+                revealLateBosses={true}
+              />
+            </Suspense>
+          </div>
+        </details>
+      ) : (
+        <Suspense fallback={null}>
+          <LazyMissionBattleBriefDossier missionKey={mission.number} />
+          <LazyMissionEnemyDossiers
+            enemies={mission.enemies}
+            missionNumber={mission.number}
+            revealLateBosses={storyCompleted}
+          />
+          <LazyMissionEquipmentDossiers items={itemDossierNames} title="Items & Rewards" />
+          <LazyMissionJobDossiers reqJob={mission.req_job} forbiddenJob={mission.forbidden_job} />
+        </Suspense>
+      )}
       <MissionAcquisitionList
         missionNumber={mission.number}
         acqMask={acqMask}
@@ -1483,6 +1532,7 @@ const SideMissionRow = memo(function SideMissionRow({
         <BulletList l="Enemies" a={mission.enemies} />
         {mission.strategy && renderStrategyBlocks(mission.strategy, num)}
         <Suspense fallback={null}>
+          <LazyMissionBattleBriefDossier missionKey={num} />
           <LazyMissionEnemyDossiers
             enemies={mission.enemies}
             missionNumber={num}
@@ -2186,16 +2236,17 @@ const FFTAProgressionGuide: React.FC = () => {
     if (!q) return numberedMissions;
     return numberedMissions.filter((m) => {
       const numStr = `#${String(m.number).padStart(3, "0")}`;
+      const redactFinale = m.number === 24 && !storyCompleted;
       return (
         numStr.includes(q) ||
         String(m.number) === q ||
         m.name.toLowerCase().includes(q) ||
         (m.location?.toLowerCase().includes(q) ?? false) ||
-        (m.reward?.some((r) => r.toLowerCase().includes(q)) ?? false) ||
-        (m.enemies?.some((e) => e.toLowerCase().includes(q)) ?? false)
+        (!redactFinale && (m.reward?.some((r) => r.toLowerCase().includes(q)) ?? false)) ||
+        (!redactFinale && (m.enemies?.some((e) => e.toLowerCase().includes(q)) ?? false))
       );
     });
-  }, [globalMissionQuery]);
+  }, [globalMissionQuery, storyCompleted]);
 
   const visibleGlobalMissions = showAllGlobalMissions
     ? filteredGlobalMissions
@@ -2764,6 +2815,7 @@ const FFTAProgressionGuide: React.FC = () => {
                     isChecked={!!checked[questKeyByNumber.get(mission.number) ?? ""]}
                     acqMask={missionAcquisitionMask(mission.number, checked)}
                     setCheck={setCheck}
+                    storyCompleted={storyCompleted}
                   />
                 ))}
               </ul>
@@ -3278,18 +3330,22 @@ const FFTAProgressionGuide: React.FC = () => {
                                           </summary>
                                           <div className="mt-2">
                                             <Suspense fallback={null}>
+                                              <LazyMissionBattleBriefDossier missionKey={num} />
                                               <LazyMissionEnemyDossiers
                                                 enemies={q.enemies}
                                                 missionNumber={num}
+                                                revealLateBosses={true}
                                               />
                                             </Suspense>
                                           </div>
                                         </details>
                                       ) : (
                                         <Suspense fallback={null}>
+                                          <LazyMissionBattleBriefDossier missionKey={num} />
                                           <LazyMissionEnemyDossiers
                                             enemies={q.enemies}
                                             missionNumber={num}
+                                            revealLateBosses={storyCompleted}
                                           />
                                           <LazyMissionEquipmentDossiers
                                             items={q.reward}

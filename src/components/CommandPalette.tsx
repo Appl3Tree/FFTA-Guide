@@ -152,11 +152,7 @@ type SearchItem = {
 };
 
 const MAX_RESULTS = 30;
-const LATE_STORY_BOSS_IDS: Readonly<Record<string, true>> = {
-  "queen-remedi": true,
-  "li-grim": true,
-};
-const LATE_BOSS_REDACTED_TITLE = "Final Boss (#024 — Story Spoiler)";
+const LATE_BOSS_REDACTED_TITLE = "Late-Story Boss (Story Spoiler)";
 
 const CATEGORY_META: Record<
   SearchCategory,
@@ -316,11 +312,12 @@ export function CommandPalette({
       const subtitleParts = [
         mission.location,
         mission.type,
-        mission.reward && mission.reward.length > 0
+        !(mission.number === 24 && !revealLateBosses) && mission.reward && mission.reward.length > 0
           ? `Reward: ${mission.reward.slice(0, 2).join(", ")}`
           : undefined,
       ].filter(Boolean);
 
+      const redactMissionSpoilers = mission.number === 24 && !revealLateBosses;
       const searchText = [
         code,
         padded,
@@ -328,8 +325,8 @@ export function CommandPalette({
         mission.name,
         mission.location ?? "",
         mission.type ?? "",
-        ...(mission.enemies ?? []),
-        ...(mission.reward ?? []),
+        ...(redactMissionSpoilers ? [] : (mission.enemies ?? [])),
+        ...(redactMissionSpoilers ? [] : (mission.reward ?? [])),
         ...(mission.req_items ?? []),
         mission.req_job ?? "",
         mission.forbidden_job ?? "",
@@ -545,10 +542,10 @@ export function CommandPalette({
 
     // 7. Bestiary
     for (const entry of BESTIARY) {
-      const redactSpoiler = !revealLateBosses && Boolean(LATE_STORY_BOSS_IDS[entry.id]);
+      const redactSpoiler = !revealLateBosses && Boolean(entry.spoiler);
       const title = redactSpoiler ? LATE_BOSS_REDACTED_TITLE : entry.name;
       const subtitle = redactSpoiler
-        ? "Mission #024 Royal Valley · Hidden to avoid story spoilers"
+        ? "Late-story / postgame boss · Hidden to avoid story spoilers"
         : [
             entry.family,
             entry.weaknesses.length > 0 ? `Weak: ${entry.weaknesses.join(", ")}` : undefined,
@@ -558,7 +555,7 @@ export function CommandPalette({
             .join(" · ");
 
       const searchText = redactSpoiler
-        ? ["final boss", "#024", "024", "royal valley", "story spoiler", "boss", entry.name]
+        ? ["final boss", "#024", "024", "royal valley", "postgame", "story spoiler", "boss"]
             .join(" ")
             .toLowerCase()
         : [
@@ -583,12 +580,15 @@ export function CommandPalette({
         category: "bestiary",
         title,
         subtitle,
-        badgeText:
-          entry.category === "monster"
+        badgeText: redactSpoiler
+          ? "Boss"
+          : entry.category === "monster"
             ? "Bestiary"
             : entry.category === "totema"
               ? "Totema"
-              : "Boss",
+              : entry.category === "job"
+                ? "Enemy Job"
+                : "Boss",
         titleLower: title.toLowerCase(),
         exactCodes: [],
         searchText,

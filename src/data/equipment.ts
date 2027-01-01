@@ -1865,7 +1865,7 @@ const catalog: readonly EquipmentCategory[] = [
       stats: "Weapon Def +36 · Magic Res +8",
       effects: ["Auto-Reflect"],
       rewardType: 5,
-      sources: ["Clan skill reward: All Clan Skills Lv. 7.", "Steal from a Soldier in #017 Desert Patrol, or from the opposition in #J04 Immunity Pass and #J10 Decision Time."],
+      sources: ["Clan skill reward: All Clan Skills Lv. 7.", "Steal from a Soldier in #017 Desert Patrol or in postgame #J04 Immunity Pass."],
       missable: "recommended",
     },
     {
@@ -1880,7 +1880,7 @@ const catalog: readonly EquipmentCategory[] = [
       stats: "Weapon Def +46 · Magic Res +12",
       teaches: [["Paladin", "Reflex", 300]],
       treasureHunt: "2 woods and 2 caves",
-      sources: ["Steal from Paladin in #015 Scouring Time, Dragoon in #066 A Dragon's Aid, Templar in #098 The Hero Blade, and Judge in #J07 Favoritism."],
+      sources: ["Steal from Templar in #015 Scouring Time, Dragoon in #066 A Dragon's Aid, Templar in #098 The Hero Blade, and Judge in #J07 Favoritism."],
       missable: "conditional",
     },
     {

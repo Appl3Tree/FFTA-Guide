@@ -9,6 +9,7 @@ import {
 import { BESTIARY } from "../src/data/bestiary.ts";
 import { EQUIPMENT, lookupEquipmentByName } from "../src/data/equipment.ts";
 import { JOBS } from "../src/data/jobs.ts";
+import { MISSION_BATTLE_BRIEFS } from "../src/data/missionBattleBriefs.ts";
 import { SHOP_NOTES, SHOP_UPGRADE_TIERS, TOWN_SHOPS } from "../src/data/shops.ts";
 import { ROUTE_STOPS, SPECIAL_MISSION_REF } from "../src/data/guide.ts";
 
@@ -366,13 +367,38 @@ function auditEntries(rows, label, fields) {
   for (const row of rows) checkFields(row, ["id", "name", ...fields], `${label} ${row.id}`);
 }
 
-count(BESTIARY, 38, "Bestiary", true);
+count(BESTIARY, 91, "Bestiary", true);
 auditEntries(BESTIARY, "Bestiary", ["family", "tacticalTip"]);
 unique(BESTIARY.map((entry) => normalized(entry.name)), "Bestiary names");
-count(BESTIARY.filter((entry) => entry.category === "monster"), 28, "Bestiary monsters", true);
-count(BESTIARY.filter((entry) => entry.category === "totema"), 5, "Bestiary Totema");
-count(BESTIARY.filter((entry) => entry.category === "boss"), 5, "Bestiary bosses", true);
+count(BESTIARY.filter((entry) => entry.category === "monster"), 32, "Bestiary monsters", true);
+count(BESTIARY.filter((entry) => entry.category === "totema"), 8, "Bestiary Totema");
+count(BESTIARY.filter((entry) => entry.category === "boss"), 17, "Bestiary bosses", true);
+count(BESTIARY.filter((entry) => entry.category === "job"), 34, "Bestiary enemy jobs");
 for (const entry of BESTIARY) checkStrings(entry.locations, `Bestiary ${entry.id} locations`);
+
+const specialMissionIdSet = new Set(SPECIAL_MISSION_REF.map((mission) => mission.id));
+const briefEntries = Object.entries(MISSION_BATTLE_BRIEFS);
+count(briefEntries, 60, "Mission battle briefs", true);
+for (const [key, brief] of briefEntries) {
+  const numKey = /^-?\d+$/.test(key) ? Number(key) : null;
+  if (numKey !== null) {
+    if (!missionNames.has(numKey)) {
+      errors.push(`Mission battle brief ${key}: unknown mission number`);
+    }
+  } else if (!specialMissionIdSet.has(key)) {
+    errors.push(`Mission battle brief ${key}: unknown special mission ID`);
+  }
+  if (brief.law) checkStrings([brief.law], `Mission battle brief ${key} law`);
+  if (brief.warnings) checkStrings(brief.warnings, `Mission battle brief ${key} warnings`);
+  for (const steal of brief.steals ?? []) {
+    if (steal.target) checkStrings([steal.target], `Mission battle brief ${key} steal target`);
+    if (steal.gear) checkStrings(steal.gear, `Mission battle brief ${key} steal gear`);
+    if (steal.skills) checkStrings(steal.skills, `Mission battle brief ${key} steal skills`);
+    if (steal.reserve) {
+      checkStrings([steal.reserve.equipped, steal.reserve.item], `Mission battle brief ${key} reserve`);
+    }
+  }
+}
 const babus = BESTIARY.find((entry) => entry.id === "babus");
 if (babus && /\bNinja Tabi\b/i.test(babus.tacticalTip)) {
   errors.push("Bestiary babus: Ninja Tabi does not grant Stop protection");

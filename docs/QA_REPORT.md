@@ -30,3 +30,25 @@
 - **`Ctrl+K` Command Palette & Deep-Link Auto-Open**: Pressed `Ctrl+K`, searched `"Estreledge"`, pressed `Enter`, confirmed `#encyclopedia-equipment-estreledge` auto-opened and scrolled into focus (`05-command-palette.png`, `06-encyclopedia-equipment.png`).
 - **Encyclopedia WAI-ARIA Tablist & Shops**: Verified `ArrowLeft` keyboard tab navigation (`equipment` → `bestiary`) and Shop Upgrade Tier 7 = `Estreledge` @ `Cyril`.
 - **JSON v2 Import Confirmation Round-Trip**: Uploaded a `ffta-progress-v2` save file, verified `"Restore Progress Backup?"` modal confirmation appeared before applying, confirmed replacement, verified `quest-global-2`, `acquired-cinqueda`, and `blue-goblin-punch` persisted, and confirmed checked `Goblin Punch` retained `"Show spell sources & enemy dossier"` disclosure without unchecking.
+
+---
+
+## 3. T2-06 GameFAQs Loop Verification & 4-Viewport Chromium QA (All Green After Final Edit)
+
+### Automated Gates
+- `npm run audit:acquisitions`: **PASSED** (`docs/acquisition-audit.md` regenerated)
+- `npm run typecheck` (`tsc -b`): **0 errors**
+- `npm run lint` (`eslint .`): **0 errors, 0 warnings**
+- `npm test`: **58/58 passed** (`0` failures — added `test/bestiary.test.mjs` 6/6 and `test/battle-briefs.test.mjs` 3/3 alongside existing `acquisitions`, `companion`, `progress-save`, and `progress-sync` suites)
+- `npm run audit:data`: **PASSED** (`78 acquisition goals, 91 bestiary entries, 45 jobs, 375 items, 5 shops, and 300 numbered missions`, plus `60+` validated `MISSION_BATTLE_BRIEFS`)
+- `npm run build`: **PASSED** (`2.87s`, `dist/404.html` copied; `InlineDossiers` + `missionBattleBriefs.ts` + `encyclopedia-data` lazy-loaded off initial critical path)
+- `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFTA-Guide --check`: **0 copy candidates**
+
+### Real Headless Chromium 4-Viewport QA (`vite preview`)
+- **Viewports Checked (Zero Horizontal Overflow & Zero Clipped Tabs):** `1440x900` (`1425/1440`), `1280x800` (`1265/1280`), `1024x768` (`1009/1024`, all 4 Encyclopedia tabs unclipped), `768x1024` (`753/768`), `390x844` (`390/390`, dark & light mode).
+- **Console / Page / Network Errors:** **0 console errors, 0 uncaught page errors, 0 failed local requests.**
+- **Spoiler Safety Verified Live:**
+  - `CommandPalette`: `"Remedi"` & `"Li-Grim"` return `0` spoiler leaks; `"final boss"` shows redacted `"Late-Story Boss (Story Spoiler)"` with `"Boss"` badge (no `"Totema"` leak); `"Soldier"` displays `"Enemy Job"` badge.
+  - `EncyclopediaView`: `85` visible entries before reveal (`0` leaks across all 6 spoiler IDs); searching `"Remedi"` or `"Famfrit"` does not trigger the hidden-boss banner; `"Enemy Jobs"` filter shows exact `34` job archetypes (`Soldier` renders `"Possible Moves:"` without `"Capturable:"`); reveal button expands to all `91` entries; visual screenshot verified single `[Boss]` badge on `Hanzou`, `Celia & Redy`, `Grissom`, `Dread Raven`, and `Diaghilev`.
+  - `Mission Reference` (`#global-missions-panel`): searching `"Remedi"` does not surface `#024`; `#024` conceals final bosses behind `"Reveal #024 enemy & final-boss info"` and expands cleanly on click.
+- **Inline Battle Rules & Steals + Persistence Verified Live:** Verified `#015` (`Templar` `Genji Armor`), `#017` (`2 Hidden Weapons`, `Ragnarok` → `Arch Sword`), and `#096` (`Jagd Ahli` no-law badge, permadeath + Hanzou-KO warnings, `Assassin` `Genji Shield`) visually in Desktop Dark, Desktop Light, and Mobile `390x844` Light screenshots, plus verified `#096` checkbox state persisted across full page reload.
